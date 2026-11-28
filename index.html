@@ -1,0 +1,4353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead</title>
+  <meta name="description" content="Interactive portfolio of Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead operating web platforms, cloud APIs, AI workflows, and ~7,000 live screens." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+
+  <style>
+    :root {
+      --bg: #08090a;
+      --surface: #0d0e11;
+      --surface-hi: #14161b;
+      --ink: #ededeb;
+      --ink-muted: #9a9fa8;
+      --cyan: #67d3ff;
+      --green: #7ae5a8;
+      --accent: #ff6b1a;
+      --accent-soft: #ff8c42;
+      --accent-ink: #090502;
+      --rule: rgba(255, 255, 255, 0.13);
+      --rule-strong: rgba(255, 255, 255, 0.28);
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------------- Clean Exposed-Grid Top & Bottom Chrome (from v2) ---------------- */
+    .topbar,
+    .bottombar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      min-height: 48px;
+      background: var(--bg);
+      z-index: 20;
+      transition: opacity 0.22s ease;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .bottombar {
+      border-top: 1px solid var(--rule);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      min-height: 46px;
+    }
+
+    body.hud-hidden .topbar,
+    body.hud-hidden .bottombar {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-role {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ver-tabs {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .ver-tabs[hidden] {
+      display: none;
+    }
+
+    .ver-tab {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--rule);
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .ver-tab:last-child {
+      border-right: none;
+    }
+
+    .ver-tab:hover {
+      color: var(--ink);
+      background: var(--surface-hi);
+    }
+
+    .ver-tab[aria-selected="true"] {
+      background: rgba(255, 107, 26, 0.16);
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .ver-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .top-end-actions {
+      display: none;
+      align-items: center;
+      gap: 14px;
+    }
+
+    body.is-outro .top-end-actions {
+      display: flex;
+      animation: outroRise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .icon-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink-muted);
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+      background: var(--surface-hi);
+    }
+
+    .icon-btn[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .icon-btn:focus-visible,
+    .side-arrow:focus-visible,
+    .ind-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .link-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 6px 2px;
+      border-bottom: 1px solid transparent;
+      white-space: nowrap;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .link-btn:hover {
+      color: var(--ink);
+      border-bottom-color: var(--rule-strong);
+    }
+
+    .link-btn[aria-pressed="true"] {
+      color: var(--ink);
+    }
+
+    .link-btn:focus-visible,
+    .btn-flat:focus-visible,
+    .tab-item:focus-visible,
+    .modal-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-flat {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-flat:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--surface-hi);
+    }
+
+    .btn-flat:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .btn-flat.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .btn-flat.accent:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    /* ---------------- Full-Stage Deck Viewport (from v1) ---------------- */
+    .deck-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .stage-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+
+    .stage-layer[hidden] {
+      display: none;
+    }
+
+    .stage-frame {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      flex-shrink: 0;
+      transform-origin: center center;
+    }
+
+    .stage-canvas {
+      display: block;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* ---------------- Slide 07 Sign-Off Overlay (v2 Clean Restraint inside v1 Stage) ---------------- */
+    .outro-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .outro-panel.is-active {
+      display: block;
+    }
+
+    .outro-wrap {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      width: 1040px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      pointer-events: auto;
+      transition: opacity 0.35s ease;
+    }
+
+    .outro-wrap.is-v2 {
+      top: 47%;
+      width: min(1120px, 86%);
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      align-items: stretch;
+      text-align: left;
+      gap: 0;
+      background: rgba(11, 13, 17, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 2px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    .outro-wrap.is-v2::before,
+    .outro-wrap.is-v2::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .outro-wrap.is-v2::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    .outro-wrap.is-v2::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid var(--cyan);
+      border-right: 2px solid var(--cyan);
+    }
+
+    .outro-main {
+      padding: 44px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .outro-rail {
+      padding: 44px 40px;
+      border-left: 1px solid var(--rule);
+      background: rgba(16, 19, 25, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .outro-email-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .outro-wrap.is-v2 .outro-copy-btn {
+      width: auto;
+      justify-content: center;
+      padding: 15px 16px;
+      white-space: nowrap;
+      color: var(--cyan);
+      border-color: rgba(103, 211, 255, 0.35);
+    }
+
+    .outro-wrap.is-v2 .outro-copy-btn:hover {
+      transform: none;
+      border-color: var(--cyan);
+      background: rgba(103, 211, 255, 0.12);
+    }
+
+    .outro-wrap.is-v2 .outro-copy-btn.is-copied {
+      color: #7ae5a8;
+      border-color: rgba(122, 229, 168, 0.55);
+      background: rgba(122, 229, 168, 0.1);
+    }
+
+    .outro-rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .outro-rail-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .outro-rail-foot strong {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .outro-wrap.is-v2 .outro-headline {
+      font-size: 56px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .outro-wrap.is-v2 .outro-copy {
+      font-size: 19.5px;
+      line-height: 1.54;
+      max-width: 48ch;
+    }
+
+    .outro-pillars {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .outro-pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .outro-pillar-num {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .outro-pillar-text {
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.38;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .outro-wrap:not(.is-v2) .outro-pillars {
+      display: none;
+    }
+
+    .outro-wrap.is-standby-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .outro-wrap.is-v2 .outro-bar {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 0;
+    }
+
+    .outro-wrap.is-v2 .outro-btn {
+      width: 100%;
+      justify-content: space-between;
+      padding: 15px 18px;
+      font-size: 15.5px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .outro-wrap.is-v2 .outro-btn:hover {
+      transform: translateX(3px);
+    }
+
+    .outro-btn-meta {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      letter-spacing: 0.05em;
+      opacity: 0.82;
+    }
+
+    .outro-wrap:not(.is-v2) .outro-main {
+      padding: 0;
+      align-items: center;
+      width: 100%;
+    }
+
+    .outro-wrap:not(.is-v2) .outro-rail {
+      padding: 0;
+      border-left: none;
+      background: transparent;
+      width: 100%;
+    }
+
+    .outro-wrap:not(.is-v2) .outro-rail-head,
+    .outro-wrap:not(.is-v2) .outro-rail-foot,
+    .outro-wrap:not(.is-v2) .outro-btn-meta {
+      display: none;
+    }
+
+    .outro-avail {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .outro-avail[hidden],
+    .outro-eyebrow[hidden] {
+      display: none;
+    }
+
+    .avail-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 2px;
+      border: 1px solid rgba(122, 229, 168, 0.38);
+      background: rgba(122, 229, 168, 0.08);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: #7ae5a8;
+      letter-spacing: 0.06em;
+    }
+
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7ae5a8;
+      flex-shrink: 0;
+    }
+
+    .avail-pill {
+      padding: 5px 11px;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    @keyframes outroConsoleIn {
+      from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(0.985); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes outroRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .outro-wrap.is-entering {
+      animation: outroConsoleIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .outro-wrap.is-entering .outro-eyebrow,
+    .outro-wrap.is-entering .outro-avail,
+    .outro-wrap.is-entering .outro-headline,
+    .outro-wrap.is-entering .outro-copy,
+    .outro-wrap.is-entering .outro-pillars,
+    .outro-wrap.is-entering .outro-rail-head,
+    .outro-wrap.is-entering .outro-bar > *,
+    .outro-wrap.is-entering .outro-rail-foot {
+      animation: outroRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .outro-wrap.is-entering .outro-eyebrow { animation-delay: 0.06s; }
+    .outro-wrap.is-entering .outro-avail { animation-delay: 0.08s; }
+    .outro-wrap.is-entering .outro-headline { animation-delay: 0.14s; }
+    .outro-wrap.is-entering .outro-copy { animation-delay: 0.21s; }
+    .outro-wrap.is-entering .outro-pillars { animation-delay: 0.28s; }
+    .outro-wrap.is-entering .outro-rail-head { animation-delay: 0.14s; }
+    .outro-wrap.is-entering .outro-bar > :nth-child(1) { animation-delay: 0.20s; }
+    .outro-wrap.is-entering .outro-bar > :nth-child(2) { animation-delay: 0.26s; }
+    .outro-wrap.is-entering .outro-bar > :nth-child(3) { animation-delay: 0.32s; }
+    .outro-wrap.is-entering .outro-bar > :nth-child(4) { animation-delay: 0.38s; }
+    .outro-wrap.is-entering .outro-bar > :nth-child(5) { animation-delay: 0.44s; }
+    .outro-wrap.is-entering .outro-rail-foot { animation-delay: 0.50s; }
+
+    .outro-eyebrow {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+    }
+
+    .outro-headline {
+      margin: 0;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 62px;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .outro-headline span {
+      color: var(--cyan);
+    }
+
+    .outro-copy {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 21px;
+      line-height: 1.55;
+      color: #c4cad4;
+      max-width: 700px;
+    }
+
+    .outro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .outro-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 2px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .outro-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-hi);
+    }
+
+    .outro-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .outro-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .outro-btn.primary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+    }
+
+    .outro-powered-off {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+      pointer-events: auto;
+      z-index: 5;
+    }
+
+    .outro-powered-off.is-visible {
+      display: flex;
+    }
+
+    /* ---------------- Slide 8: Selected Projects Showcase Overlay ---------------- */
+    .projects-panel {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 106px 110px 256px;
+      pointer-events: none;
+    }
+
+    .projects-panel.is-active {
+      display: flex;
+    }
+
+    @keyframes projCardIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .projects-panel.is-entering .proj-stage-top {
+      animation: outroRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+    }
+
+    .projects-panel.is-entering .proj-card {
+      animation: projCardIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .projects-panel.is-entering .proj-card:nth-child(1) { animation-delay: 0.09s; }
+    .projects-panel.is-entering .proj-card:nth-child(2) { animation-delay: 0.17s; }
+    .projects-panel.is-entering .proj-card:nth-child(3) { animation-delay: 0.25s; }
+    .projects-panel.is-entering .proj-card:nth-child(4) { animation-delay: 0.33s; }
+
+    .proj-stage-wrap {
+      width: 100%;
+      max-width: 1580px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      pointer-events: auto;
+    }
+
+    .proj-stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .proj-stage-top a {
+      color: var(--cyan);
+      text-decoration: none;
+      border: 1px solid rgba(103, 211, 255, 0.35);
+      background: rgba(17, 19, 23, 0.85);
+      padding: 7px 14px;
+      border-radius: 2px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .proj-stage-top a:hover {
+      border-color: var(--cyan);
+      background: rgba(103, 211, 255, 0.12);
+    }
+
+    .proj-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .proj-card {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      background: rgba(17, 19, 23, 0.92);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+      text-align: left;
+      transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .proj-card:hover {
+      border-color: var(--cyan);
+      background: rgba(23, 26, 32, 0.96);
+      transform: translateY(-4px);
+    }
+
+    .proj-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .proj-thumb-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #151820;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .proj-chrome-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .proj-chrome-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .proj-chrome-dots span:first-child {
+      background: rgba(255, 107, 26, 0.8);
+    }
+
+    .proj-screen-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+    }
+
+    .proj-thumb-box {
+      position: relative;
+      height: 208px;
+      background: #0b0d12;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proj-thumb-box.is-mobile {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(103, 211, 255, 0.14), transparent 68%),
+        #0b0d12;
+      padding: 12px;
+    }
+
+    .proj-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      display: block;
+    }
+
+    .proj-thumb-box.is-diagram img {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .proj-thumb-box.is-mobile img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 3px solid #262b36;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .proj-card-body {
+      flex: 1 1 auto;
+      padding: 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .proj-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .proj-idx {
+      color: var(--ink-muted);
+    }
+
+    .proj-priv {
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid var(--rule);
+    }
+
+    .proj-priv.amber { color: var(--accent-soft); border-color: rgba(255, 140, 66, 0.42); background: rgba(255, 107, 26, 0.1); }
+    .proj-priv.cyan { color: var(--cyan); border-color: rgba(103, 211, 255, 0.4); background: rgba(103, 211, 255, 0.1); }
+    .proj-priv.green { color: #7ae5a8; border-color: rgba(122, 229, 168, 0.42); background: rgba(122, 229, 168, 0.1); }
+
+    .proj-card-title {
+      margin: 0;
+      min-height: 60px;
+      font-family: var(--sans);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .proj-card-company {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      color: var(--cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .proj-card-desc {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.46;
+      color: #c4cad4;
+    }
+
+    .proj-card-cta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ---------------- Project Case Study & Screenshot Lightbox ---------------- */
+    .plb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 7, 10, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .plb-backdrop[hidden] { display: none; }
+
+    .plb-dialog {
+      width: min(1180px, 100%);
+      max-height: calc(100dvh - 36px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      overflow: hidden;
+      user-select: text;
+    }
+
+    .plb-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      background: #14171e;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plb-head h2 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .plb-sub {
+      margin: 2px 0 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .plb-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+
+    .plb-media {
+      padding: 16px 18px;
+      background: #0a0c10;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .plb-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-height: 44dvh;
+      background: #08090d;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .plb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 3px;
+    }
+
+    .plb-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .plb-screen-title {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .plb-screen-cap {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #c4cad4;
+    }
+
+    .plb-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .plb-thumb {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      flex: 0 0 84px;
+      height: 50px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: #0c0e13;
+      overflow: hidden;
+      opacity: 0.65;
+      transition: opacity 0.14s ease, border-color 0.14s ease;
+    }
+
+    .plb-thumb:hover { opacity: 1; }
+    .plb-thumb[aria-current="true"] { opacity: 1; border-color: var(--accent); }
+    .plb-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .plb-thumb.is-mobile img { object-fit: contain; padding: 2px; }
+
+    .plb-details {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .plb-block h3 {
+      margin: 0 0 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .plb-block p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #c4cad4;
+    }
+
+    .plb-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plb-stack span {
+      padding: 3px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #c4cad4;
+    }
+
+    .plb-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .mc-projects-list {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .mc-proj-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: var(--bg);
+    }
+
+    .mc-proj-btn img {
+      width: 100%;
+      height: 68px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 2px;
+      background: #0b0d12;
+    }
+
+    .mc-proj-btn.is-mobile img { object-fit: contain; }
+
+    .mc-proj-btn strong {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .mc-proj-btn span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    @media (max-width: 900px) {
+      .plb-body {
+        grid-template-columns: 1fr;
+      }
+      .plb-media {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+
+    /* ---------------- Floating Side Edge Navigation Arrows ---------------- */
+    .side-arrow {
+      all: unset;
+      box-sizing: border-box;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 18;
+      width: 42px;
+      height: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(13, 14, 17, 0.72);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--ink-muted);
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .side-arrow:hover:not(:disabled) {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--surface-hi);
+    }
+
+    .side-arrow.side-prev { left: 14px; }
+    .side-arrow.side-next { right: 14px; }
+
+    .side-arrow:disabled,
+    body.is-booting .side-prev {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.hud-hidden .side-arrow {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ---------------- Minimal Square Indicators Strip (Bottom) ---------------- */
+    .bottombar {
+      justify-content: center;
+    }
+
+    .ind-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0;
+    }
+
+    .ind-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      line-height: 0;
+      font-size: 0;
+      border-radius: 2px;
+      color: var(--ink-muted);
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .ind-btn:hover {
+      transform: scale(1.15);
+      color: var(--ink);
+    }
+
+    .ind-sq {
+      display: block;
+      box-sizing: border-box;
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      background: transparent;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ind-btn:hover .ind-sq {
+      border-color: var(--ink);
+    }
+
+    .ind-btn.is-visited .ind-sq {
+      border-color: rgba(237, 237, 235, 0.52);
+    }
+
+    .ind-btn[aria-current="true"] .ind-sq {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ---------------- Mobile & Portrait Tablet Card ---------------- */
+    .mobile-card {
+      display: none;
+    }
+
+    /* ---------------- Quick Links Modal ([V]) ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 9, 10, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    .modal {
+      width: min(820px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      user-select: text;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      margin: 4px 0 0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .modal-close {
+      all: unset;
+      cursor: pointer;
+      padding: 6px 11px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .modal-close:hover { border-color: var(--rule-strong); background: var(--surface-hi); }
+    .modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .m-box {
+      border: 1px solid var(--rule);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-content: start;
+      gap: 8px;
+      background: var(--bg);
+    }
+
+    .m-box h3 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+    }
+
+    .m-box p, .m-box a {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .m-box a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--rule-strong);
+      text-underline-offset: 3px;
+    }
+    .m-box a:hover { text-decoration-color: var(--accent); }
+
+    /* ---------------- Responsive Tablet & Mobile ---------------- */
+    @media (max-width: 1180px) {
+      .brand-role { display: none; }
+    }
+
+    @media (max-width: 900px), ((max-width: 1024px) and (orientation: portrait)) {
+      .deck-viewport {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 10px 14px;
+      }
+      .side-arrow {
+        top: min(28vw, 22dvh);
+        width: 38px;
+        height: 48px;
+      }
+      .side-arrow.side-prev { left: 8px; }
+      .side-arrow.side-next { right: 8px; }
+      .stage-layer {
+        position: relative;
+        inset: auto;
+        flex: 0 0 auto;
+        width: 100%;
+        height: min(56.25vw, 44dvh);
+        min-height: 175px;
+        max-height: 460px;
+        padding-bottom: 10px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--rule);
+      }
+      #layer-out {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 10px;
+      }
+      .stage-overlay { display: none; }
+      .mobile-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1 1 auto;
+        min-height: 0;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        padding: 20px 22px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      }
+      .mobile-card-tag {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--accent-soft);
+        letter-spacing: 0.06em;
+      }
+      .mobile-card h2 {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .mobile-card p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.55;
+        color: #c4cad4;
+      }
+      .mobile-card-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      body:not(.is-outro):not(.is-projects) .mobile-card-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 8px 14px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .bottombar { padding: 6px 14px; }
+      .top-actions { gap: 8px; }
+      .top-end-actions .btn-flat,
+      .top-end-actions a.link-btn { display: none; }
+      .side-arrow { top: 15.5dvh; width: 34px; height: 46px; }
+      .stage-layer { height: 30dvh; max-height: 270px; }
+      .mobile-card { padding: 16px 16px; }
+      .mc-proj-btn img { height: 54px; }
+    }
+
+    @media (pointer: coarse) {
+      .ind-btn { width: 36px; height: 40px; }
+      .icon-btn { width: 40px; height: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body class="is-booting">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1 class="brand-title">MIKOO SAGUINDANG</h1>
+      <span class="brand-role">&middot; Full-Stack AI &amp; Systems Lead</span>
+    </div>
+    <nav class="top-actions" aria-label="Header utilities">
+      <div class="ver-tabs" id="ver-tabs" role="tablist" aria-label="Slide version comparison"></div>
+      <div class="top-end-actions">
+        <button type="button" class="link-btn" id="btn-overview">Links</button>
+        <a class="link-btn" href="projects.html">Projects</a>
+        <a class="link-btn" href="resume.html">Resume</a>
+        <a class="btn-flat accent" href="mailto:ping@mikoo.dev">Contact</a>
+      </div>
+      <button type="button" class="icon-btn" id="btn-audio" aria-pressed="true" aria-label="Toggle audio" title="Toggle audio [M]"></button>
+    </nav>
+  </header>
+
+  <main class="deck-viewport" id="viewport" aria-live="polite">
+    <button type="button" class="side-arrow side-prev" id="btn-prev" aria-label="Previous slide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="side-arrow side-next" id="btn-next" aria-label="Next slide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+    </button>
+
+    <div class="stage-layer" id="layer-main">
+      <div class="stage-frame" id="frame-main">
+        <canvas class="stage-canvas" id="cv" width="1920" height="1080"></canvas>
+        <div class="stage-overlay">
+          <section class="projects-panel" id="projects-panel" aria-label="Selected Projects and Dashboards">
+            <div class="proj-stage-wrap">
+              <div class="proj-stage-top">
+                <span>CLICK ANY PROJECT TO INSPECT LIVE SCREENS &amp; CASE STUDY</span>
+                <a href="projects.html" target="_blank" rel="noopener noreferrer">OPEN FULL PROJECTS PAGE &nearr;</a>
+              </div>
+              <div class="proj-grid" id="proj-grid"></div>
+            </div>
+          </section>
+          <section class="outro-panel" id="outro-panel" aria-label="Sign-Off and Contact">
+            <div class="outro-wrap is-v2" id="outro-wrap">
+              <div class="outro-main">
+                <div class="outro-eyebrow" id="outro-eyebrow" hidden>SYS.09 / 09 &middot; END OF TRANSMISSION</div>
+                <div class="outro-avail" id="outro-avail">
+                  <span class="avail-status"><span class="avail-dot" aria-hidden="true"></span>AVAILABLE FOR WORK &amp; CONSULTATION</span>
+                </div>
+                <h2 class="outro-headline" id="outro-headline">Let's build what <br /><span>your business needs</span></h2>
+                <p class="outro-copy" id="outro-copy">Hands-on full-stack, AI, and systems engineering. Email me about a role on your team or help with an active project.</p>
+                <div class="outro-pillars" aria-label="Core capabilities summary">
+                  <div class="outro-pillar">
+                    <span class="outro-pillar-num">01 · BUILD</span>
+                    <span class="outro-pillar-text">Web, APIs &amp; offline systems</span>
+                  </div>
+                  <div class="outro-pillar">
+                    <span class="outro-pillar-num">02 · AI OPS</span>
+                    <span class="outro-pillar-text">Fault sentries &amp; quality gates</span>
+                  </div>
+                  <div class="outro-pillar">
+                    <span class="outro-pillar-num">03 · SHIP</span>
+                    <span class="outro-pillar-text">Safe rollouts &amp; tech leadership</span>
+                  </div>
+                </div>
+              </div>
+              <div class="outro-rail">
+                <div class="outro-bar" id="outro-bar"></div>
+                <div class="outro-rail-foot">
+                  <span>FULL-STACK &middot; AI &middot; SYSTEMS</span>
+                </div>
+              </div>
+            </div>
+            <div class="outro-powered-off" id="outro-off-card">
+              <div class="outro-bar">
+                <button type="button" class="outro-btn primary" id="btn-crt-wake">Wake Display</button>
+                <a class="outro-btn" href="resume.html" target="_blank" rel="noopener noreferrer">View Resume &nearr;</a>
+                <button type="button" class="outro-btn" id="btn-off-replay">REBOOT</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="stage-layer" id="layer-out" hidden>
+      <canvas class="stage-canvas" id="cv-out" width="1920" height="1080"></canvas>
+    </div>
+
+    <section class="mobile-card" id="mobile-card" aria-label="Slide details">
+      <span class="mobile-card-tag" id="mc-tag"></span>
+      <h2 id="mc-title"></h2>
+      <p id="mc-sub"></p>
+      <p id="mc-detail"></p>
+      <div class="mobile-card-links" id="mc-links"></div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <nav class="ind-strip" id="ind-strip" aria-label="Slide navigation indicators"></nav>
+  </footer>
+
+  <!-- Quick Links Modal ([V]) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Mikoo Saguindang</h2>
+          <p class="modal-sub">Full-Stack AI Engineer &amp; Technical Lead &middot; 10 Years Experience &middot; ~7,000 Live Endpoints</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-modal-close">[Esc] Close</button>
+      </div>
+      <div class="modal-grid">
+        <div class="m-box">
+          <h3>Resume &amp; Profiles</h3>
+          <p><a href="projects.html">Selected Projects &amp; Dashboards</a></p>
+          <p><a href="resume.html">Open Themed Resume</a></p>
+          <p><a href="Mikoo-Saguindang-Resume-Full-Stack-AI.pdf" target="_blank" rel="noopener noreferrer">Download ATS PDF&nbsp;&nearr;</a></p>
+          <p><a href="https://github.com/msaguindang" target="_blank" rel="noopener noreferrer">GitHub Profile&nbsp;&nearr;</a></p>
+          <p><a href="https://linkedin.com/in/msaguindang" target="_blank" rel="noopener noreferrer">LinkedIn Profile&nbsp;&nearr;</a></p>
+          <p>Email: <a href="mailto:ping@mikoo.dev">ping@mikoo.dev</a></p>
+          <p>WhatsApp: +63 917 650 8513</p>
+        </div>
+        <div class="m-box">
+          <h3>Core Stack</h3>
+          <p><strong>Backend &amp; APIs:</strong> Node.js (TypeScript), NestJS, C#/.NET 8, PHP/Laravel, REST, Socket.IO</p>
+          <p><strong>Frontend:</strong> Angular, Ionic (SQLite offline sync), React (working knowledge)</p>
+          <p><strong>AI &amp; Agents:</strong> Claude Code, Codex, Antigravity (Agy), pi.dev, LLM API fault triage</p>
+          <p><strong>Cloud &amp; Data:</strong> AWS (Lambda, SQS, RDS, S3, EC2, ALB), PostgreSQL, MySQL, DB2, Docker, PM2</p>
+        </div>
+        <div class="m-box">
+          <h3>Architecture Gists</h3>
+          <p><a href="https://gist.github.com/msaguindang/5e3e035af31bd3edb669e83d51e4e225" target="_blank" rel="noopener noreferrer">Edge Telemetry Batching&nbsp;&nearr;</a></p>
+          <p><a href="https://gist.github.com/msaguindang/d2c68b64bd8d1aa805098c02e05c749f" target="_blank" rel="noopener noreferrer">Resilient Legacy Linux Updates&nbsp;&nearr;</a></p>
+          <p><a href="https://gist.github.com/msaguindang/ef1329ac87d16d59b54bef38ddacf048" target="_blank" rel="noopener noreferrer">Fleet DB Bottleneck Diagnosis&nbsp;&nearr;</a></p>
+          <p><a href="https://gist.github.com/msaguindang/cc81856706eac45240961ca931aabfb7" target="_blank" rel="noopener noreferrer">Multi-Agent AI Dev Harness&nbsp;&nearr;</a></p>
+          <p><a href="https://gist.github.com/msaguindang/93cfac5b127c948685e1942a15b6cf78" target="_blank" rel="noopener noreferrer">Update Status Log Schema&nbsp;&nearr;</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Case Study & Screenshot Lightbox -->
+  <div class="plb-backdrop" id="plb-backdrop" hidden>
+    <div class="plb-dialog" role="dialog" aria-modal="true" aria-labelledby="plb-title">
+      <div class="plb-head">
+        <div>
+          <h2 id="plb-title"></h2>
+          <p class="plb-sub" id="plb-sub"></p>
+        </div>
+        <button type="button" class="modal-close" id="btn-plb-close">[Esc] Close</button>
+      </div>
+      <div class="plb-body">
+        <div class="plb-media">
+          <div class="plb-stage"><img id="plb-img" src="images/projects/curated/iot-fleet-dashboard.webp" alt="Project screenshot preview" /></div>
+          <div class="plb-nav-row">
+            <span class="plb-screen-title" id="plb-screen-title"></span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn-flat" id="plb-prev">&larr; Prev</button>
+              <span style="font-family:var(--mono);font-size:12px;color:var(--cyan);" id="plb-counter"></span>
+              <button type="button" class="btn-flat" id="plb-next">Next &rarr;</button>
+            </div>
+          </div>
+          <p class="plb-screen-cap" id="plb-screen-cap"></p>
+          <div class="plb-thumbs" id="plb-thumbs"></div>
+        </div>
+        <div class="plb-details">
+          <div class="plb-block"><h3>The Problem</h3><p id="plb-problem"></p></div>
+          <div class="plb-block"><h3>What I Built</h3><p id="plb-built"></p></div>
+          <div class="plb-block"><h3>Outcome</h3><p id="plb-outcome"></p></div>
+          <div class="plb-block"><h3>Stack</h3><div class="plb-stack" id="plb-stack"></div></div>
+          <div class="plb-links" id="plb-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects-data.js"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    const W = 1920, H = 1080, CX = 960, CY = 500;
+    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+    const cvOut = document.getElementById("cv-out"), ctxOut = cvOut.getContext("2d");
+    const frameMain = document.getElementById("frame-main");
+    const layerMain = document.getElementById("layer-main");
+    const layerOut = document.getElementById("layer-out");
+
+    const MONO = '"IBM Plex Mono", ui-monospace, monospace';
+    const SANS = '"IBM Plex Sans", system-ui, sans-serif';
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function rng(s) {
+      return () => {
+        s |= 0; s = (s + 0x6D2B79F5) | 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const R = rng(7);
+    const rnd = Array.from({ length: 8000 }, () => [R(), R(), R(), R()]);
+    const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const A = (t, s, d) => ease(clamp((t - s) / d));
+    const rot = (x, y, z, ay, ax) => {
+      let c = Math.cos(ay), s = Math.sin(ay);
+      [x, z] = [x * c + z * s, -x * s + z * c];
+      c = Math.cos(ax); s = Math.sin(ax);
+      [y, z] = [y * c - z * s, y * s + z * c];
+      return [x, y, z];
+    };
+    const bez = (p0, p1, p2, p3, u) => {
+      const m = 1 - u;
+      return [
+        m * m * m * p0[0] + 3 * m * m * u * p1[0] + 3 * m * u * u * p2[0] + u * u * u * p3[0],
+        m * m * m * p0[1] + 3 * m * m * u * p1[1] + 3 * m * u * u * p2[1] + u * u * u * p3[1]
+      ];
+    };
+    function bezPath(p0, p1, p2, p3, upto) {
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]);
+      for (let i = 1; i <= 48; i++) {
+        const q = bez(p0, p1, p2, p3, upto * i / 48);
+        ctx.lineTo(q[0], q[1]);
+      }
+    }
+
+    /* ---------------- 8-Scene Procedural Web Audio ---------------- */
+    const SCENE_AUDIO = {
+      boot: { notes: [110, 164.81, 220], cut: 700, vol: 0.044 },
+      scale: { notes: [130.81, 196.0, 293.66], cut: 940, vol: 0.048 },
+      offline: { notes: [146.83, 174.61, 220.0], cut: 800, vol: 0.048 },
+      "ai-triage": { notes: [164.81, 246.94, 392.0], cut: 1080, vol: 0.044 },
+      agents: { notes: [174.61, 261.63, 392.0, 440.0], cut: 1040, vol: 0.046 },
+      automation: { notes: [98.0, 146.83, 220.0], cut: 860, vol: 0.048 },
+      proof: { notes: [130.81, 196.0, 246.94, 329.63], cut: 1120, vol: 0.05 },
+      outro: { notes: [110.0, 164.81, 246.94, 277.18], cut: 840, vol: 0.046 }
+    };
+
+    const AudioFX = {
+      enabled: true, userMuted: false, ctx: null, master: null,
+      padFilter: null, padGain: null, padOscs: [], activeScene: "boot", fired: new Set(),
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = 0.7;
+          this.padFilter = this.ctx.createBiquadFilter();
+          this.padFilter.type = "lowpass";
+          this.padFilter.frequency.value = 800;
+          this.padGain = this.ctx.createGain();
+          this.padGain.gain.value = 0.0001;
+          this.padFilter.connect(this.padGain).connect(this.master).connect(this.ctx.destination);
+        }
+        return true;
+      },
+      unlock() {
+        if (!this.init()) return false;
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().then(() => {
+            if (this.enabled && !this.userMuted) this.setPad(this.activeScene);
+          }).catch(() => {});
+        }
+        return this.enabled && !this.userMuted && this.ctx.state === "running";
+      },
+      ensure() {
+        if (!this.enabled || this.userMuted || !this.init()) return false;
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        return this.ctx.state === "running";
+      },
+      play(fn) {
+        if (!this.enabled || this.userMuted || !this.init()) return;
+        if (this.ctx.state === "running") { fn(); return; }
+        this.ctx.resume().then(() => {
+          if (this.enabled && !this.userMuted && this.ctx.state === "running") fn();
+        }).catch(() => {});
+      },
+      noiseBurst(t, dur, vol, freq = 1800, q = 1.2) {
+        const c = this.ctx;
+        const len = Math.max(1, Math.floor(c.sampleRate * dur));
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = c.createBufferSource(); src.buffer = buf;
+        const fl = c.createBiquadFilter(); fl.type = "bandpass"; fl.frequency.value = freq; fl.Q.value = q;
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(fl).connect(g).connect(this.master);
+        src.start(t); src.stop(t + dur + 0.02);
+      },
+      stopPad() {
+        if (!this.ctx || !this.padGain) return;
+        const t = this.ctx.currentTime;
+        this.padGain.gain.cancelScheduledValues(t);
+        this.padGain.gain.setTargetAtTime(0.0001, t, 0.14);
+        const old = this.padOscs; this.padOscs = [];
+        setTimeout(() => old.forEach(o => { try { o.stop(); o.disconnect(); } catch {} }), 420);
+      },
+      setPad(id) {
+        this.activeScene = id;
+        if (!this.ensure()) return;
+        const cfg = SCENE_AUDIO[id] || SCENE_AUDIO.scale;
+        const c = this.ctx, t = c.currentTime;
+        const old = this.padOscs; this.padOscs = [];
+        this.padFilter.frequency.setTargetAtTime(cfg.cut, t, 0.25);
+        this.padGain.gain.cancelScheduledValues(t);
+        this.padGain.gain.setValueAtTime(Math.max(0.0001, this.padGain.gain.value), t);
+        this.padGain.gain.linearRampToValueAtTime(cfg.vol, t + 0.45);
+        cfg.notes.forEach((f, idx) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = idx === 0 ? "triangle" : "sine";
+          o.frequency.value = f;
+          o.detune.value = idx % 2 ? 4 : -4;
+          g.gain.value = 1 / cfg.notes.length;
+          o.connect(g).connect(this.padFilter);
+          o.start(t);
+          this.padOscs.push(o);
+        });
+        setTimeout(() => old.forEach(o => { try { o.stop(); o.disconnect(); } catch {} }), 220);
+      },
+      enterScene(id) {
+        this.fired.clear();
+        this.activeScene = id;
+        if (this.ensure()) this.setPad(id);
+      },
+      cueOnce(k, fn) {
+        if (this.fired.has(k) || !this.ensure()) return;
+        this.fired.add(k);
+        fn();
+      },
+      tone(dur, freq, type, vol, cut = 2400) {
+        if (!this.ensure()) return;
+        const c = this.ctx, t = c.currentTime;
+        const o = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain();
+        o.type = type; o.frequency.value = freq;
+        fl.type = "lowpass"; fl.frequency.value = cut;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(fl).connect(g).connect(this.master);
+        o.start(t); o.stop(t + dur + 0.04);
+      },
+      tvOn() {
+        this.play(() => {
+          const c = this.ctx, t = c.currentTime;
+          // 1. Mechanical power relay click + brief CRT static burst
+          this.noiseBurst(t, 0.045, 0.16, 2200, 1.0);
+          this.noiseBurst(t + 0.05, 0.28, 0.065, 3600, 0.9);
+          // 2. Warm low-frequency degauss coil hum
+          const hum = c.createOscillator(), hg = c.createGain();
+          hum.type = "triangle";
+          hum.frequency.setValueAtTime(58, t);
+          hum.frequency.exponentialRampToValueAtTime(165, t + 0.42);
+          hg.gain.setValueAtTime(0.0001, t);
+          hg.gain.exponentialRampToValueAtTime(0.22, t + 0.035);
+          hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.68);
+          hum.connect(hg).connect(this.master);
+          hum.start(t); hum.stop(t + 0.72);
+          // 3. Rising high-voltage flyback phosphor whine
+          const hi = c.createOscillator(), hig = c.createGain();
+          hi.type = "sine";
+          hi.frequency.setValueAtTime(2200, t + 0.03);
+          hi.frequency.exponentialRampToValueAtTime(6400, t + 0.48);
+          hig.gain.setValueAtTime(0.0001, t + 0.03);
+          hig.gain.exponentialRampToValueAtTime(0.055, t + 0.12);
+          hig.gain.exponentialRampToValueAtTime(0.0001, t + 0.56);
+          hi.connect(hig).connect(this.master);
+          hi.start(t + 0.03); hi.stop(t + 0.6);
+        });
+      },
+      tvOff() {
+        this.play(() => {
+          this.stopPad();
+          const c = this.ctx, t = c.currentTime;
+          // 1. Switch click + final pinpoint static pop
+          this.noiseBurst(t, 0.038, 0.15, 2400, 1.1);
+          this.noiseBurst(t + 0.34, 0.09, 0.08, 1600, 1.4);
+          // 2. Classic descending CRT discharge sweep
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(920, t);
+          o.frequency.exponentialRampToValueAtTime(38, t + 0.52);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.24, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.58);
+          o.connect(g).connect(this.master);
+          o.start(t); o.stop(t + 0.62);
+          // 3. Falling phosphor whistle
+          const hi = c.createOscillator(), hig = c.createGain();
+          hi.type = "sine";
+          hi.frequency.setValueAtTime(5200, t);
+          hi.frequency.exponentialRampToValueAtTime(420, t + 0.44);
+          hig.gain.setValueAtTime(0.0001, t);
+          hig.gain.exponentialRampToValueAtTime(0.06, t + 0.025);
+          hig.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+          hi.connect(hig).connect(this.master);
+          hi.start(t); hi.stop(t + 0.52);
+        });
+      },
+      click() { this.tone(0.04, 1550, "triangle", 0.032, 3600); },
+      chime(freq = 880) { this.tone(0.32, freq, "sine", 0.042, 4600); },
+      glitch() {
+        if (!this.ensure()) return;
+        for (let i = 0; i < 4; i++) setTimeout(() => this.tone(0.035, 240 + Math.random() * 1200, "square", 0.018, 3800), i * 26);
+      }
+    };
+
+    const ICON_VOL_ON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const ICON_VOL_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+
+    const syncAudioBtn = () => {
+      const on = AudioFX.enabled && !AudioFX.userMuted;
+      const b = document.getElementById("btn-audio");
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("title", on ? "Audio: On [M]" : "Audio: Off [M]");
+      b.innerHTML = on ? ICON_VOL_ON : ICON_VOL_OFF;
+    };
+    const unlockOnce = () => {
+      if (AudioFX.enabled && !AudioFX.userMuted) {
+        AudioFX.unlock();
+        if (AudioFX.ensure()) AudioFX.setPad(AudioFX.activeScene);
+      }
+      window.removeEventListener("pointerdown", unlockOnce);
+      window.removeEventListener("keydown", unlockOnce);
+    };
+    window.addEventListener("pointerdown", unlockOnce, { passive: true });
+    window.addEventListener("keydown", unlockOnce, { passive: true });
+
+    /* ---------------- Clean Ground + Cipher Canvas Primitives (v1 Graphics + v2 Hygiene) ---------------- */
+    function bg(tint = "35,55,105") {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#08090a";
+      ctx.fillRect(0, 0, W, H);
+      // Quiet architectural hairline grid (from v2)
+      ctx.strokeStyle = "rgba(255,255,255,0.026)";
+      ctx.lineWidth = 1;
+      for (let x = 96; x < W; x += 96) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 96; y < H; y += 96) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      // Subtle atmospheric depth without neon fog
+      const g = ctx.createRadialGradient(CX, CY, 80, CX, CY, 920);
+      g.addColorStop(0, `rgba(${tint},0.14)`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    function dot(x, y, hue, a = 1, s = 1.8, l = 72) {
+      ctx.fillStyle = `hsla(${hue},85%,${l}%,${a})`;
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+    function glow(x, y, r, rgb, a = 1) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${rgb},${a})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    function line(a, b, col, w = 1.5, dash) {
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    function txt(s, x, y, size, col, font = MONO, align = "left", weight = 500) {
+      ctx.font = `${weight} ${size}px ${font}`;
+      ctx.textAlign = align;
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = col;
+      ctx.fillText(s, x, y);
+    }
+    function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+    function hexPath(r, rotAng) {
+      ctx.beginPath();
+      for (let a = 0; a < 6; a++) {
+        const an = a / 6 * Math.PI * 2 + rotAng;
+        ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r);
+      }
+      ctx.closePath();
+    }
+    function wire(a, b, p, rgb, flow, t) {
+      if (p <= 0) return;
+      const e = [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
+      line(a, e, `rgba(${rgb},0.24)`, 1.5);
+      if (flow) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(${rgb},0.75)`;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([8, 14]);
+        ctx.lineDashOffset = -t * 58;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(e[0], e[1]); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    function ringFill(x, y, r, c, rgb) {
+      if (c <= 0 || c >= 1) return;
+      ctx.strokeStyle = `rgba(${rgb},0.9)`;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + c * Math.PI * 2);
+      ctx.stroke();
+    }
+    function popRing(x, y, r, p, rgb) {
+      if (p <= 0 || p >= 1) return;
+      ctx.strokeStyle = `rgba(${rgb},${1 - p})`;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(x, y, r + p * 28, 0, Math.PI * 2); ctx.stroke();
+    }
+    const add = () => { ctx.globalCompositeOperation = "lighter"; };
+    const norm = () => { ctx.globalCompositeOperation = "source-over"; };
+
+    function hudBrackets() {
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1.5;
+      [[60, 74, 1, 1], [W - 60, 74, -1, 1], [60, H - 82, 1, -1], [W - 60, H - 82, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y + dy * 28);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x + dx * 28, y);
+        ctx.stroke();
+      });
+    }
+
+    /* Clean IBM Plex Typography Caption (v2 Typography on v1 Stage) */
+    function isSplitLayout() {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      return vw <= 900 || (vw <= 1024 && vh > vw);
+    }
+
+    function caption(title, sub, _kick, alpha = 1) {
+      if (isSplitLayout()) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      let titleSz = 54;
+      ctx.font = `500 ${titleSz}px ${SANS}`;
+      const tw = ctx.measureText(title).width;
+      if (tw > 1620) {
+        titleSz = Math.max(40, Math.floor(titleSz * (1620 / tw)));
+        ctx.font = `500 ${titleSz}px ${SANS}`;
+      }
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#ededeb";
+      ctx.fillText(title, CX, H - 192);
+      txt(sub, CX, H - 130, 23.5, "#b8bec8", SANS, "center", 400);
+      ctx.restore();
+    }
+
+    /* ---------------- CRT On / Off & Glitch ---------------- */
+    function crt(vx, vy, wa) {
+      const snap = document.createElement("canvas");
+      snap.width = W; snap.height = H;
+      snap.getContext("2d").drawImage(cv, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H);
+      const w = Math.max(8, W * vx), h = Math.max(4, H * vy), x = CX - w / 2, y = H / 2 - h / 2;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.drawImage(snap, x, y, w, h);
+      if (wa > 0) { ctx.fillStyle = `rgba(240,248,255,${wa})`; ctx.fillRect(x, y, w, h); }
+      ctx.restore();
+      if (wa > 0) { add(); glow(CX, H / 2, Math.max(w, h) * 0.48 + 60, "140,210,255", 0.3 * wa); norm(); }
+    }
+    function crtOn(u) {
+      if (u <= 0) { ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H); return; }
+      if (u >= 1) return;
+      if (u < 0.3) crt(ease(u / 0.3), 0, 1);
+      else if (u < 0.65) crt(1, ease((u - 0.3) / 0.35), lerp(1, 0.25, (u - 0.3) / 0.35));
+      else crt(1, 1, lerp(0.25, 0, (u - 0.65) / 0.35));
+    }
+    function crtCollapse(u) {
+      if (u <= 0) return;
+      const snap = document.createElement("canvas");
+      snap.width = W; snap.height = H;
+      snap.getContext("2d").drawImage(cv, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H);
+      if (u >= 1) return;
+      const vy = u < 0.45 ? lerp(1, 0.012, ease(u / 0.45)) : 0.012;
+      const vx = u < 0.45 ? 1 : lerp(1, 0.01, ease((u - 0.45) / 0.45));
+      const wa = u < 0.45 ? lerp(0, 0.65, u / 0.45) : lerp(0.65, 1, (u - 0.45) / 0.55);
+      const w = Math.max(6, W * vx), h = Math.max(4, H * vy), x = CX - w / 2, y = H / 2 - h / 2;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.drawImage(snap, x, y, w, h);
+      ctx.fillStyle = `rgba(240,248,255,${wa})`; ctx.fillRect(x, y, w, h);
+      ctx.restore();
+      add(); glow(CX, H / 2, Math.max(24, Math.max(w, h) * 0.42) * (1 - u * 0.65), "255,140,66", 0.68 * (1 - u * 0.8)); norm();
+    }
+    function glitchPost(lt, seed, ring = 420, k = 1) {
+      if (k <= 0.01) return;
+      const f = Math.floor(lt * 24), r = rng(f * 131 + seed);
+      const a = document.createElement("canvas"); a.width = W; a.height = H;
+      a.getContext("2d").drawImage(cv, 0, 0);
+      const mk = c => {
+        const o = document.createElement("canvas"); o.width = W; o.height = H;
+        const q = o.getContext("2d"); q.drawImage(a, 0, 0);
+        q.globalCompositeOperation = "multiply"; q.fillStyle = c; q.fillRect(0, 0, W, H);
+        return o;
+      };
+      const dx = 20 * k;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H);
+      add(); ctx.drawImage(mk("#ff3b20"), -dx, 0); ctx.drawImage(mk("#40e890"), 0, 0); ctx.drawImage(mk("#3080ff"), dx, 0); norm();
+      const snap = document.createElement("canvas"); snap.width = W; snap.height = H;
+      snap.getContext("2d").drawImage(cv, 0, 0);
+      for (let n = 0; n < Math.round(10 * k); n++) {
+        const y = r() * H, h = 14 + r() * 80, off = (r() - 0.5) * 420 * k;
+        ctx.drawImage(snap, 0, y, W, h, off, y, W, h);
+      }
+      ctx.strokeStyle = `rgba(237,237,235,${0.75 * k})`;
+      ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(CX, CY, ring, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    /* ---------------- Point-Cloud Geometries (v1 Graphics Preserved) ---------------- */
+    function ptsGen(seed) {
+      const r = rng(seed), P = [];
+      const ring = (x, y, w, h, n, hue, s) => {
+        for (let i = 0; i < n; i++) {
+          const t = r() * 2 * (w + h); let u, v;
+          if (t < w) { u = x + t; v = y; }
+          else if (t < w + h) { u = x + w; v = y + t - w; }
+          else if (t < 2 * w + h) { u = x + w - (t - w - h); v = y + h; }
+          else { u = x; v = y + h - (t - 2 * w - h); }
+          P.push([u, v, hue, s]);
+        }
+      };
+      const fill = (x, y, w, h, n, hue, s) => {
+        for (let i = 0; i < n; i++) P.push([x + r() * w, y + r() * h, hue, s]);
+      };
+      return { P, ring, fill, r };
+    }
+    const BOARD = (() => {
+      const { P, ring, fill } = ptsGen(31);
+      ring(-280, -180, 560, 360, 520, 196, 1.8); fill(-280, -180, 560, 360, 260, 210, 1.2);
+      ring(-120, -60, 120, 120, 160, 24, 2.2); fill(-120, -60, 120, 120, 150, 24, 2);
+      ring(30, -50, 90, 70, 90, 180, 2); fill(30, -50, 90, 70, 60, 180, 1.6);
+      for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) P.push([-190 + i * 18, -165 + j * 16, 26, 3.2]);
+      ring(160, -170, 110, 110, 100, 200, 2); ring(160, 60, 110, 110, 100, 200, 2);
+      ring(-280, -70, 50, 80, 60, 150, 2);
+      return P;
+    })();
+    const TV = (() => {
+      const { P, ring, fill, r } = ptsGen(41);
+      ring(-100, -60, 200, 118, 280, 200, 1.8); fill(-94, -54, 188, 106, 130, 210, 1.2);
+      for (let i = 0; i < 42; i++) P.push([-70 + r() * 140, -38 + r() * 70, r() < 0.5 ? 24 : 196, 2.2]);
+      for (let i = 0; i < 24; i++) P.push([0, 58 + i, 200, 1.8]);
+      for (let i = 0; i < 50; i++) P.push([-36 + i * 1.44, 82, 200, 1.8]);
+      return P;
+    })();
+    const RACK = (() => {
+      const { P, ring, fill, r } = ptsGen(51);
+      for (let k = 0; k < 3; k++) {
+        ring(-80, -70 + k * 48, 160, 40, 160, 200, 1.8);
+        fill(-80, -70 + k * 48, 160, 40, 50, 210, 1.1);
+        for (let j = 0; j < 4; j++) for (let q = 0; q < 5; q++) P.push([-66 + j * 12 + r() * 3, -55 + k * 48 + r() * 3, 24, 2.4]);
+      }
+      return P;
+    })();
+    const DASH = (() => {
+      const { P, ring, fill, r } = ptsGen(61);
+      ring(-120, -78, 240, 156, 320, 200, 1.8);
+      for (let i = 0; i < 70; i++) P.push([-120 + r() * 240, -58, 200, 1.4]);
+      [38, 62, 30, 80].forEach((h, k) => fill(-96 + k * 28, 60 - h, 16, h, 45, k % 2 ? 196 : 24, 1.8));
+      for (let i = 0; i < 55; i++) { const u = i / 54; P.push([22 + u * 86, 40 - Math.sin(u * 5) * 16 - u * 40, 24, 2]); }
+      return P;
+    })();
+
+    /* ---------------- Slide 1 (Boot / REBOOT) Scenes (v1 & v2) ---------------- */
+    const BOOT_LINES_V1 = [
+      ["» ", t => {
+        const full = t >= 4.2;
+        const n = Math.floor(clamp((t - 0.15) / 4.05) * 8);
+        const blink = Math.floor(t * 4) % 2 === 0;
+        let bars = "■".repeat(n);
+        if (n < 8) bars += (blink ? "■" : "□") + "□".repeat(7 - n);
+        return "initializing portfolio" + (full ? "..." : ".".repeat(1 + Math.floor(t * 2.5) % 3).padEnd(3, " ")) + "  [" + bars + "]";
+      }, -180, "dim"],
+      ["mikoo $ ", "whoami", -112],
+      ["  › ", "Mikoo Saguindang — Full-Stack AI Engineer & Technical Lead", -44],
+      ["  › ", "10 years shipping web platforms, cloud APIs & AI workflows", 22],
+      ["  › ", "leading engineering for ~7,000 live screens across the US", 88],
+      ["  › ", "status: online · press [→], [Enter], or Next →", 154, "cursor"]
+    ];
+
+    const BOOT_LINES_V2 = [
+      ["» ", t => {
+        const full = t >= 5.2;
+        const n = Math.floor(clamp((t - 0.5) / 4.7) * 8);
+        const blink = Math.floor(t * 3.5) % 2 === 0;
+        let bars = "■".repeat(n);
+        if (n < 8) bars += (blink ? "■" : "□") + "□".repeat(7 - n);
+        return "initializing portfolio" + (full ? "..." : ".".repeat(1 + Math.floor(t * 2) % 3).padEnd(3, " ")) + "  [" + bars + "]";
+      }, -175, "dim"],
+      ["mikoo > ", "about", -105],
+      ["  › ", "Mikoo Saguindang — Full-Stack AI Engineer & Technical Lead", -35, "hl-role"],
+      ["  › ", "10 years building web apps, cloud platforms & practical AI tools", 35],
+      ["  › ", "leading engineering for ~7,000 live screens across the US", 105, "hl-fleet"],
+      ["  › ", "ready · press [→] or [Enter] to explore my work", 175, "cursor"]
+    ];
+
+    function renderBoot(t, ver = "v2") {
+      bg("30,45,82");
+      if (t >= 0.05) AudioFX.cueOnce("boot-tv", () => AudioFX.tvOn());
+      const warmDur = ver === "v2" ? 1.95 : 1.65;
+      const startAt = ver === "v2" ? 1.6 : 1.35;
+      if (t >= startAt) {
+        const lt = t - startAt;
+        const lines = ver === "v2" ? BOOT_LINES_V2 : BOOT_LINES_V1;
+        ctx.save();
+        ctx.font = `500 ${ver === "v2" ? 31 : 30}px ${MONO}`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        const step = ver === "v2" ? 1.05 : 0.72;
+        const typeDur = ver === "v2" ? 1.15 : 0.75;
+        const last = lines.reduce((m, _, k) => lt >= 0.25 + k * step ? k : m, -1);
+        const x0 = ver === "v2" ? 305 : 290;
+
+        lines.forEach(([a, b0, dy, tone], k) => {
+          const b = typeof b0 === "function" ? b0(lt) : b0;
+          const y = CY + dy;
+          const lineStart = k === 0 && ver === "v1" ? 0.08 : 0.25 + k * step;
+          const rawP = clamp((lt - lineStart) / (k === 0 && ver === "v2" ? 1.25 : typeDur));
+          if (rawP <= 0) return;
+          AudioFX.cueOnce("boot-ln-" + k, () => AudioFX.tone(0.035, 620 + k * 90, "triangle", 0.024, 2800));
+
+          if (ver === "v2") {
+            const full = a + b;
+            const len = Math.floor(rawP * full.length);
+            const shownPrefix = a.slice(0, Math.min(len, a.length));
+            const shownBody = b.slice(0, Math.max(0, len - a.length));
+            ctx.fillStyle = tone === "dim" ? "#ff8c42" : "#67d3ff";
+            ctx.fillText(shownPrefix, x0, y);
+            const w = ctx.measureText(shownPrefix).width;
+            const baseCol = tone === "dim" ? "#b8bec8" : (tone === "cursor" ? "#7ae5a8" : (a.startsWith("mikoo") ? "#ff8c42" : "#ededeb"));
+            // Highlight key skills/metrics cleanly when rendered
+            const hlTarget = tone === "hl-role" ? "Full-Stack AI Engineer & Technical Lead" : (tone === "hl-fleet" ? "~7,000 live screens" : "");
+            if (hlTarget && shownBody.includes(hlTarget.slice(0, 3))) {
+              const sIdx = b.indexOf(hlTarget);
+              const eIdx = sIdx + hlTarget.length;
+              const p1 = shownBody.slice(0, Math.min(shownBody.length, sIdx));
+              const p2 = shownBody.slice(sIdx, Math.min(shownBody.length, eIdx));
+              const p3 = shownBody.slice(eIdx);
+              let cx = x0 + w;
+              [[p1, baseCol], [p2, tone === "hl-role" ? "#67d3ff" : "#ff8c42"], [p3, baseCol]].forEach(([seg, col]) => {
+                if (!seg) return;
+                ctx.fillStyle = col; ctx.fillText(seg, cx, y); cx += ctx.measureText(seg).width;
+              });
+            } else {
+              ctx.fillStyle = baseCol;
+              ctx.fillText(shownBody, x0 + w, y);
+            }
+            const bw = ctx.measureText(shownBody).width;
+            if (k === last && (rawP < 1 || Math.floor(lt * 2) % 2 === 0)) {
+              ctx.fillStyle = "#ff6b1a";
+              ctx.fillRect(x0 + w + bw + 10, y - 15, 14, 30);
+            }
+          } else {
+            const p = tone === "dim" ? clamp((lt - 0.08) / 0.55) : rawP;
+            const shown = tone === "dim" ? b : b.slice(0, Math.floor(p * b.length));
+            ctx.fillStyle = tone === "dim" ? "#ff8c42" : "#67d3ff";
+            ctx.fillText(a, 290, y);
+            const w = ctx.measureText(a).width;
+            ctx.fillStyle = tone === "dim" ? "#9a9fa8" : (a.startsWith("mikoo") ? "#ff8c42" : "#ededeb");
+            if (tone === "cursor") ctx.fillStyle = "#7ae5a8";
+            ctx.fillText(shown, 290 + w, y);
+            const bw = ctx.measureText(shown).width;
+            if (k === last && (p < 1 || Math.floor(lt * 2) % 2 === 0)) {
+              ctx.fillStyle = "#ff6b1a";
+              ctx.fillRect(290 + w + bw + 10, y - 15, 14, 30);
+            }
+          }
+        });
+        ctx.restore();
+      }
+      hudBrackets();
+      if (t < warmDur) crtOn(clamp(t / warmDur));
+    }
+
+    /* ---------------- 8 Slides (Unified: 01 REBOOT .. 08 Sign-Off) ---------------- */
+    const MAINPI = { x: CX - 500, y: CY - 70, s: 0.62 };
+    function mainPi(u, v, t) {
+      const [x, y] = rot(u * MAINPI.s, v * MAINPI.s, 0, Math.sin(t * 0.4) * 0.25 - 0.35, -0.55);
+      return [MAINPI.x + x, MAINPI.y + y];
+    }
+
+    const SLIDES = [
+      {
+        id: "boot",
+        pill: "01 Intro",
+        tag: "INTRO · MIKOO SAGUINDANG",
+        title: "End-to-end software built to stay reliable.",
+        sub: "Full-Stack AI Engineer & Technical Lead with 10 years shipping web apps, cloud APIs, and live screen networks",
+        detail: "Use the side arrows to walk through core engineering skills and companies shipped with.",
+        links: [],
+        versions: [
+          { id: "v1", label: "v1 · Original" },
+          { id: "v2", label: "v2 · Slower · Full Typing" }
+        ],
+        defaultVer: "v2",
+        render(t, ver) { renderBoot(t, ver); }
+      },
+
+      {
+        id: "scale",
+        pill: "02 Full-Stack",
+        tag: "",
+        title: "Built software end-to-end that scales.",
+        sub: "Architected connected web dashboards, cloud APIs, and distributed edge systems powering ~7,000 live screens",
+        detail: "IoT Technical Lead directing full-stack delivery from management dashboards and real-time APIs down to connected screen devices across 4 US time zones.",
+        links: [],
+        versions: [
+          { id: "v1", label: "v1 · Original" },
+          { id: "v2", label: "v2 · Platform-Agnostic Architecture" }
+        ],
+        defaultVer: "v2",
+        render(t, ver) {
+          bg("28,45,92");
+          if (ver === "v1") {
+            const F = [
+              { k: "pi", x: CX - 20, y: CY - 240, l: "EDGE NODE" },
+              { k: "tv", x: CX + 45, y: CY - 105, l: "LIVE SCREEN" },
+              { k: "pi", x: CX - 20, y: CY + 30, l: "EDGE NODE" },
+              { k: "tv", x: CX + 45, y: CY + 155, l: "LIVE SCREEN" }
+            ];
+            const Cl = [
+              { k: "rack", x: CX + 510, y: CY - 160, l: "CLOUD API (.NET / NESTJS)" },
+              { k: "dash", x: CX + 510, y: CY + 115, l: "ANGULAR DASHBOARD" }
+            ];
+            const bob = k => Math.sin(t * 0.9 + k * 1.3) * 5;
+            const src = [MAINPI.x + 60, MAINPI.y - 20];
+            const asm = A(t, 0.05, 1.0), aF = k => A(t, 0.7 + k * 0.2, 0.4), aC = k => A(t, 1.5 + k * 0.25, 0.4);
+            const pk = (a, b, ph, rgb) => glow(lerp(a[0], b[0], ph), lerp(a[1], b[1], ph), 15, rgb, 0.9);
+            F.forEach((n, k) => {
+              const a = src, b = [n.x - 72, n.y + bob(k)], p = A(t, 0.8 + k * 0.2, 0.55);
+              wire(a, b, p, "103,211,255", p >= 1, t);
+              if (p >= 1) pk(a, b, (t * 0.5 + k * 0.21) % 1, "103,211,255");
+            });
+            F.forEach((n, k) => {
+              const a = [n.x + 78, n.y + bob(k)], b = [Cl[0].x - 86, Cl[0].y], p = A(t, 1.8 + k * 0.14, 0.55);
+              wire(a, b, p, "122,229,168", p >= 1, t);
+              if (p >= 1) pk(a, b, (t * 0.45 + k * 0.27 + 0.5) % 1, "122,229,168");
+            });
+            const ca = [Cl[0].x, Cl[0].y + 66], cb = [Cl[1].x, Cl[1].y - 70], cp = A(t, 2.3, 0.45);
+            wire(ca, cb, cp, "255,140,66", cp >= 1, t);
+            if (cp >= 1) pk(ca, cb, (t * 0.6) % 1, "255,140,66");
+
+            add();
+            BOARD.forEach(([u, v, hue, sz], i) => {
+              const q = mainPi(u, v, t), r = rnd[i % 8000];
+              dot(lerp(MAINPI.x + (r[0] - 0.5) * 700, q[0], asm), lerp(MAINPI.y + (r[1] - 0.5) * 450, q[1], asm), hue, 0.9 * (0.3 + 0.7 * asm), sz, 72);
+            });
+            const drawP = (P, cx, cy, sc, a) => P.forEach(([u, v, hue, sz]) => dot(cx + u * sc, cy + v * sc, hue, a, sz * (sc < 0.5 ? 0.9 : 1), 72));
+            F.forEach((n, k) => {
+              const a = aF(k); if (a <= 0) return;
+              const y = n.y + bob(k), q = 0.6 + 0.4 * a;
+              n.k === "pi" ? drawP(BOARD, n.x, y, 0.24 * q, 0.85 * a) : drawP(TV, n.x, y, 0.72 * q, 0.85 * a);
+            });
+            Cl.forEach((n, k) => {
+              const a = aC(k); if (a <= 0) return;
+              const q = 0.6 + 0.4 * a;
+              n.k === "rack" ? drawP(RACK, n.x, n.y, 0.95 * q, 0.9 * a) : drawP(DASH, n.x, n.y, 0.85 * q, 0.9 * a);
+            });
+            norm();
+            F.forEach((n, k) => popRing(n.x, n.y + bob(k), 70, clamp((t - (1.15 + k * 0.2)) / 0.5), "103,211,255"));
+            Cl.forEach((n, k) => popRing(n.x, n.y, 95, clamp((t - (2.0 + k * 0.25)) / 0.5), "122,229,168"));
+            ctx.save(); ctx.globalAlpha = asm; txt("~7,000 RASPBERRY PI ENDPOINTS", MAINPI.x, MAINPI.y + 185, 12, "#ededeb", MONO, "center"); ctx.restore();
+            F.forEach((n, k) => { ctx.save(); ctx.globalAlpha = aF(k); txt(n.l, n.x, n.y + bob(k) + (n.k === "pi" ? 60 : 80), 11, "#9a9fa8", MONO, "center"); ctx.restore(); });
+            Cl.forEach((n, k) => { ctx.save(); ctx.globalAlpha = aC(k); txt(n.l, n.x, n.y + (n.k === "rack" ? -96 : 102), 12, "#ededeb", MONO, "center"); ctx.restore(); });
+            [["10 YRS · TECH LEAD", MAINPI.x, 0.2], ["4 US TIME ZONES", CX + 10, 0.8], ["CLOUD + DASHBOARD", CX + 510, 1.5]].forEach(([q, x, d]) => {
+              ctx.save(); ctx.globalAlpha = A(t, d, 0.45); txt(q, x, CY - 340, 12, "#ff8c42", MONO, "center"); ctx.restore();
+            });
+            hudBrackets();
+            caption("Full-stack at fleet scale.", "// From browser dashboards to ~7,000 live screens across 4 US time zones", "SYS.02 / 08 · NODE.JS (TS) · NESTJS · ANGULAR · C#/.NET 8 · AWS", A(t, 0.15, 0.45));
+            return;
+          }
+
+          /* v2: Point-cloud Pi Fleet -> Fuzzy-dot Socket.IO & AWS -> API/DB -> Angular Dashboard (retaining v1 animation style) */
+          const SOCKCLOUD = window._SOCKCLOUD || (window._SOCKCLOUD = (() => {
+            const { P, ring, fill } = ptsGen(71);
+            // Outer rounded point-cloud container + stippled field
+            ring(-112, -52, 224, 104, 340, 24, 1.9);
+            fill(-106, -46, 212, 92, 170, 200, 1.15);
+            // Central Socket.IO double-chevron / circular relay emblem in fuzzy dots
+            for (let i = 0; i < 160; i++) {
+              const a = (i / 160) * Math.PI * 2;
+              P.push([Math.cos(a) * 30, Math.sin(a) * 30, i % 3 === 0 ? 196 : 24, 1.9]);
+            }
+            for (let i = 0; i < 42; i++) {
+              const k = i / 41;
+              // Upper lightning bolt / signal wedge
+              P.push([lerp(4, -12, k), lerp(-18, 2, k), 24, 2.2]);
+              P.push([lerp(-12, 10, k), lerp(2, 2, k), 24, 2.2]);
+              // Lower inverse signal wedge
+              P.push([lerp(-4, 12, k), lerp(18, -2, k), 196, 2.2]);
+              P.push([lerp(12, -10, k), lerp(-2, -2, k), 196, 2.2]);
+            }
+            return P;
+          })());
+
+          const AWSCLOUD = window._AWSCLOUD || (window._AWSCLOUD = (() => {
+            const { P, ring, fill } = ptsGen(81);
+            // SQS queued layers + Lambda chevron in fuzzy dots
+            ring(-106, -54, 212, 108, 300, 196, 1.85);
+            fill(-100, -48, 200, 96, 120, 210, 1.1);
+            // 3 SQS queue slots (left half)
+            for (let q = 0; q < 3; q++) {
+              ring(-84, -34 + q * 24, 86, 16, 70, 196, 1.8);
+              fill(-82, -32 + q * 24, 48 + q * 10, 12, 30, 24, 1.6);
+            }
+            // Lambda chevron (right half)
+            for (let i = 0; i < 46; i++) {
+              const k = i / 45;
+              P.push([lerp(24, 68, k), lerp(-30, 32, k), 150, 2.2]);
+              if (k > 0.35) P.push([lerp(46, 20, (k - 0.35) / 0.65), lerp(0, 32, (k - 0.35) / 0.65), 24, 2.2]);
+            }
+            return P;
+          })());
+
+          const piPos = [CX - 540, CY - 130], tvPos = [CX - 540, CY + 125];
+          const sockPos = [CX - 15, CY - 155], awsPos = [CX - 15, CY + 105];
+          const apiPos = [CX + 505, CY - 155], dashPos = [CX + 505, CY + 105];
+          const bob = k => Math.sin(t * 0.9 + k * 1.3) * 5;
+          const asm = A(t, 0.05, 1.0);
+          const aMid = k => A(t, 0.72 + k * 0.25, 0.45);
+          const aRight = k => A(t, 1.48 + k * 0.25, 0.45);
+          const pk = (a, b, ph, rgb) => glow(lerp(a[0], b[0], ph), lerp(a[1], b[1], ph), 15, rgb, 0.9);
+
+          // Wires matching v1 staggered flow timing & glow pulses
+          const w1a = [piPos[0] + 150, piPos[1] - 10], w1b = [sockPos[0] - 115, sockPos[1] + bob(0)];
+          wire(w1a, w1b, A(t, 0.75, 0.52), "255,140,66", t > 1.25, t);
+          if (t > 1.25) pk(w1a, w1b, (t * 0.55) % 1, "255,140,66");
+
+          const w2a = [tvPos[0] + 95, tvPos[1] + bob(1)], w2b = [awsPos[0] - 112, awsPos[1] + bob(2)];
+          wire(w2a, w2b, A(t, 0.95, 0.52), "103,211,255", t > 1.45, t);
+          if (t > 1.45) pk(w2a, w2b, (t * 0.48 + 0.3) % 1, "103,211,255");
+
+          const w3a = [sockPos[0] + 115, sockPos[1] + bob(0)], w3b = [apiPos[0] - 96, apiPos[1]];
+          wire(w3a, w3b, A(t, 1.45, 0.52), "255,140,66", t > 1.95, t);
+          if (t > 1.95) pk(w3a, w3b, (t * 0.52) % 1, "255,140,66");
+
+          const w4a = [awsPos[0] + 112, awsPos[1] + bob(2)], w4b = [apiPos[0] - 86, apiPos[1] + 35];
+          wire(w4a, w4b, A(t, 1.65, 0.52), "122,229,168", t > 2.15, t);
+          if (t > 2.15) pk(w4a, w4b, (t * 0.46 + 0.5) % 1, "122,229,168");
+
+          const w5a = [apiPos[0], apiPos[1] + 74], w5b = [dashPos[0], dashPos[1] - 74];
+          wire(w5a, w5b, A(t, 1.95, 0.45), "122,229,168", t > 2.4, t);
+          if (t > 2.4) pk(w5a, w5b, (t * 0.6) % 1, "122,229,168");
+
+          const w6a = [dashPos[0] - 114, dashPos[1] - 24], w6b = [sockPos[0] + 92, sockPos[1] + 52 + bob(0)];
+          wire(w6a, w6b, A(t, 2.15, 0.5), "103,211,255", t > 2.65, t);
+          if (t > 2.65) pk(w6a, w6b, (t * 0.44 + 0.2) % 1, "103,211,255");
+
+          // Fuzzy point clouds across ALL 6 nodes (v1 scatter + scale pop-in + bob)
+          add();
+          BOARD.forEach(([u, v, hue, sz], i) => {
+            const [px, py] = rot(u * 0.52, v * 0.52, 0, Math.sin(t * 0.4) * 0.25 - 0.35, -0.55);
+            const r = rnd[i % 8000];
+            dot(lerp(piPos[0] + (r[0] - 0.5) * 520, piPos[0] + px, asm), lerp(piPos[1] + (r[1] - 0.5) * 340, piPos[1] + py, asm), hue, 0.9 * (0.3 + 0.7 * asm), sz, 72);
+          });
+          const drawP = (P, cx, cy, sc, a) => P.forEach(([u, v, hue, sz]) => dot(cx + u * sc, cy + v * sc, hue, a, sz * (sc < 0.6 ? 0.9 : 1), 72));
+          if (asm > 0) drawP(TV, tvPos[0], tvPos[1] + bob(1), 0.78 * (0.65 + 0.35 * asm), 0.88 * asm);
+          if (aMid(0) > 0) drawP(SOCKCLOUD, sockPos[0], sockPos[1] + bob(0), 0.6 + 0.4 * aMid(0), 0.9 * aMid(0));
+          if (aMid(1) > 0) drawP(AWSCLOUD, awsPos[0], awsPos[1] + bob(2), 0.6 + 0.4 * aMid(1), 0.9 * aMid(1));
+          if (aRight(0) > 0) drawP(RACK, apiPos[0], apiPos[1] - 6, 0.92 * (0.6 + 0.4 * aRight(0)), 0.9 * aRight(0));
+          if (aRight(1) > 0) drawP(DASH, dashPos[0], dashPos[1], 0.88 * (0.6 + 0.4 * aRight(1)), 0.92 * aRight(1));
+          norm();
+
+          // Shockwave popRings & aligned horizontal baselines for top & bottom row labels
+          const yTopLbl = CY - 262, yBotLbl = CY + 216;
+          popRing(tvPos[0], tvPos[1] + bob(1), 70, clamp((t - 1.05) / 0.5), "103,211,255");
+          if (aMid(0) > 0) {
+            if (t >= 1.15) AudioFX.cueOnce("s2-sock", () => AudioFX.tone(0.1, 560, "sine", 0.025, 3200));
+            popRing(sockPos[0], sockPos[1] + bob(0), 90, clamp((t - 1.25) / 0.5), "255,140,66");
+            ctx.save(); ctx.globalAlpha = aMid(0);
+            txt("REAL-TIME EVENT BUS", sockPos[0], yTopLbl, 15.5, "#ff8c42", MONO, "center", 600);
+            ctx.restore();
+          }
+          if (aMid(1) > 0) {
+            if (t >= 1.35) AudioFX.cueOnce("s2-aws", () => AudioFX.tone(0.1, 660, "sine", 0.025, 3200));
+            popRing(awsPos[0], awsPos[1] + bob(2), 88, clamp((t - 1.45) / 0.5), "103,211,255");
+            ctx.save(); ctx.globalAlpha = aMid(1);
+            txt("ASYNC QUEUE + WORKERS", awsPos[0], yBotLbl, 15.5, "#67d3ff", MONO, "center", 600);
+            ctx.restore();
+          }
+          if (aRight(0) > 0) {
+            if (t >= 1.75) AudioFX.cueOnce("s2-api", () => AudioFX.chime(720));
+            popRing(apiPos[0], apiPos[1], 95, clamp((t - 1.95) / 0.5), "122,229,168");
+            ctx.save(); ctx.globalAlpha = aRight(0);
+            txt("CLOUD API · DATA LAYER", apiPos[0], yTopLbl, 15.5, "#7ae5a8", MONO, "center", 600);
+            ctx.restore();
+          }
+          if (aRight(1) > 0) {
+            if (t >= 2.1) AudioFX.cueOnce("s2-dash", () => AudioFX.chime(880));
+            popRing(dashPos[0], dashPos[1], 95, clamp((t - 2.35) / 0.5), "122,229,168");
+            ctx.save(); ctx.globalAlpha = aRight(1);
+            txt("MANAGEMENT DASHBOARD", dashPos[0], yBotLbl, 15.5, "#ededeb", MONO, "center", 600);
+            ctx.restore();
+          }
+
+          ctx.save(); ctx.globalAlpha = asm;
+          txt("~7,000 EDGE ENDPOINTS", piPos[0], yTopLbl, 15.5, "#ff8c42", MONO, "center", 600);
+          txt("LIVE SCREENS (4 US ZONES)", tvPos[0], yBotLbl, 15.5, "#c4cad4", MONO, "center", 500);
+          ctx.restore();
+
+          [["01 · LIVE DEVICES", piPos[0], 0.2, "#ff8c42"], ["02 · SYNC & QUEUES", CX - 15, 0.8, "#67d3ff"], ["03 · CLOUD & ADMIN", apiPos[0], 1.4, "#7ae5a8"]].forEach(([q, x, d, col]) => {
+            ctx.save(); ctx.globalAlpha = A(t, d, 0.45);
+            txt(q, x, CY - 328, 16, col, MONO, "center", 600);
+            ctx.restore();
+          });
+          hudBrackets();
+          caption(this.title, this.sub, "SKILL 01 · FULL-STACK SYSTEMS · REAL-TIME FLEET CONTROL · CLOUD & DASHBOARDS", A(t, 0.15, 0.45));
+        }
+      },
+
+      {
+        id: "offline",
+        pill: "03 Reporting",
+        tag: "",
+        title: "Automated reporting and built to be offline-ready.",
+        sub: "Edge device clusters buffer activity locally during network drops, then batch-sync compressed reports for fast fleet analytics",
+        detail: "Engineered local delta buffering and scheduled batch ingestion across edge clusters—preventing data loss offline while accelerating fleet-wide reporting.",
+        links: [],
+        versions: [
+          { id: "v1", label: "v1 · Original" },
+          { id: "v2", label: "v2 · Edge Cluster Reporting" }
+        ],
+        defaultVer: "v2",
+        render(t, ver) {
+          bg("25,42,84");
+          if (ver === "v1") {
+            add();
+            for (let i = 0; i < 650; i++) {
+              const y = ((rnd[i][1] * H - t * 14 * (0.5 + rnd[i][2])) % H + H) % H;
+              dot(rnd[i][0] * W, y, 200, 0.14 + 0.14 * Math.sin(t * 2 + i), 1.4);
+            }
+            norm();
+            const a1 = A(t, 0.15, 0.55), a2 = A(t, 1.6, 0.55);
+            if (a1 > 0) {
+              ctx.save(); ctx.globalAlpha = a1;
+              ctx.translate(CX - 330 - 70 * (1 - a1), CY - 125); ctx.rotate(-0.02);
+              ctx.fillStyle = "rgba(13,14,17,0.96)"; rrect(-360, -82, 720, 174, 4); ctx.fill();
+              ctx.strokeStyle = "rgba(255,107,26,0.68)"; ctx.lineWidth = 1.6; ctx.stroke();
+              txt("OFFLINE BUFFER · SQLITE", -328, -52, 12, "#ff8c42", MONO, "left", 600);
+              const p1 = clamp((t - 0.5) / 0.7), st = A(t, 1.3, 0.35), qText = "Network dropped mid-shift";
+              if (p1 > 0) txt(qText.slice(0, Math.ceil(p1 * qText.length)), -328, 6, 36, `rgba(237,237,235,${0.95 - 0.3 * st})`, SANS, "left", 500);
+              ctx.font = `500 36px ${SANS}`; const w = ctx.measureText(qText).width;
+              if (st > 0) line([-332, 4], [-332 + (w + 10) * st, 4], "#ff6b1a", 3);
+              txt("→ queued locally in SQLite without blocking branch sales", -328, 54, 14, "#9a9fa8", MONO, "left", 400);
+              ctx.restore();
+            }
+            const ar = A(t, 1.35, 0.5);
+            if (ar > 0) {
+              ctx.save(); ctx.strokeStyle = "rgba(103,211,255,0.6)"; ctx.lineWidth = 1.8; ctx.setLineDash([8, 8]); ctx.lineDashOffset = -t * 30;
+              bezPath([CX - 90, CY - 25], [CX - 10, CY + 10], [CX + 50, CY + 20], [CX + 115, CY + 65], ar);
+              ctx.stroke(); ctx.restore();
+              ctx.save(); ctx.globalAlpha = ar; txt("RECONNECT & RECONCILE", CX - 140, CY - 2, 12, "#9a9fa8", MONO, "center"); ctx.restore();
+            }
+            if (a2 > 0) {
+              const sk = A(t, 3.2, 0.25);
+              ctx.save(); ctx.globalAlpha = a2;
+              ctx.translate(CX + 185 + 70 * (1 - a2), CY + 115); ctx.rotate(0.015);
+              ctx.fillStyle = "rgba(13,14,17,0.96)"; rrect(-430, -92, 860, 200, 4); ctx.fill();
+              ctx.strokeStyle = "rgba(122,229,168,0.62)"; ctx.lineWidth = 1.6; ctx.stroke();
+              txt("CLOUD SYNC & DB TUNING", -398, -62, 12, "#7ae5a8", MONO, "left", 600);
+              const L1 = "$ sync --replay-sqlite-queue -> 200 OK", L2 = "MySQL · Postgres · DB2 heavy queries ~60% faster", L3 = "UK automotive web apps + .NET 8 / NestJS / Laravel APIs";
+              const c1 = clamp((t - 2.0) / 0.65), c2 = clamp((t - 2.55) / 0.65);
+              if (c1 > 0) txt(L1.slice(0, Math.ceil(c1 * L1.length)), -398, -18, 20, "#ededeb", MONO, "left", 500);
+              if (c2 > 0) txt(L2.slice(0, Math.ceil(c2 * L2.length)), -398, 22, 20, "#7ae5a8", MONO, "left", 500);
+              ctx.globalAlpha = a2 * A(t, 3.0, 0.4); txt(L3, -398, 66, 15, "#9a9fa8", SANS, "left", 400);
+              ctx.globalAlpha = a2;
+              if (sk > 0) {
+                ctx.save(); ctx.translate(275, -42); ctx.rotate(-0.04);
+                ctx.strokeStyle = "#7ae5a8"; ctx.lineWidth = 2.6; rrect(-82, -26, 164, 52, 2); ctx.stroke();
+                txt("SYNCED", 0, 1, 22, "#7ae5a8", MONO, "center", 600); ctx.restore();
+              }
+              ctx.restore();
+            }
+            hudBrackets();
+            caption("Web, API, and offline-first sync.", "Reliable business software that keeps working cleanly when networks drop", "", A(t, 0.15, 0.45));
+            return;
+          }
+
+          /* v2: Edge Device Clusters (Local Offline Buffer + Delta Batching) -> Cloud Queue Aggregator -> Automated Fast Reporting */
+          const Y = CY - 54;
+          const xL = CX - 555, xM = CX + 5, xR = CX + 530;
+          const podW = 324, podH = 98;
+          const midW = 320, midH = 296;
+          const repW = 350, repH = 296;
+
+          const makeCloudBox = (key, w, h, hue, seed) => window[key] || (window[key] = (() => {
+            const { P, ring, fill } = ptsGen(seed);
+            ring(-w / 2, -h / 2, w, h, Math.round((w + h) * 0.72), hue, 1.8);
+            fill(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16, Math.round((w * h) / 480), 210, 1.1);
+            return P;
+          })());
+
+          const podOnline = makeCloudBox("_S3PODO", podW, podH, 196, 101);
+          const podWarn = makeCloudBox("_S3PODW", podW, podH, 24, 107);
+          const midBox = makeCloudBox("_S3MIDB", midW, midH, 196, 113);
+          const repBox = makeCloudBox("_S3REPB", repW, repH, 150, 127);
+
+          const clusters = [
+            { name: "CLUSTER A", y: Y - 118, canDrop: false },
+            { name: "CLUSTER B", y: Y, canDrop: true },
+            { name: "CLUSTER C", y: Y + 118, canDrop: false }
+          ];
+
+          // Live offline drop -> local buffer fill -> reconnect burst sync loop on Cluster B
+          const cycle = t % 5.6;
+          const bOffline = t > 0.8 && cycle < 2.6;
+          const bReplaying = t > 0.8 && cycle >= 2.6 && cycle < 3.9;
+          const bBufFill = bOffline ? clamp(cycle / 2.4) : (bReplaying ? 1 - clamp((cycle - 2.6) / 1.1) : 0.22);
+
+          const aL = A(t, 0.08, 0.55), aM = A(t, 0.65, 0.55), aR = A(t, 1.25, 0.55);
+          if (t >= 0.45) AudioFX.cueOnce("s3-v2-q", () => AudioFX.tone(0.14, 340, "triangle", 0.026, 1600));
+          if (t >= 1.15) AudioFX.cueOnce("s3-v2-s", () => AudioFX.chime(660));
+          if (t >= 1.85) AudioFX.cueOnce("s3-v2-db", () => AudioFX.chime(880));
+
+          const bob = k => Math.sin(t * 1.05 + k * 1.4) * 3.5;
+
+          // Wires from all 3 Edge Clusters -> Cloud Batch Aggregator -> Fast Reports
+          clusters.forEach((cl, k) => {
+            const pW = A(t, 0.52 + k * 0.14, 0.48);
+            const yStart = cl.y + bob(k), yEnd = Y + (k - 1) * 58;
+            const a = [xL + podW / 2 + 6, yStart], b = [xM - midW / 2 - 6, yEnd];
+            if (cl.canDrop && bOffline) {
+              // Broken dashed amber link during offline window
+              const midPt = [lerp(a[0], b[0], 0.46), lerp(a[1], b[1], 0.46)];
+              line(a, midPt, "rgba(255,107,26,0.55)", 1.6, [6, 8]);
+              ctx.save(); ctx.globalAlpha = aL;
+              txt("✕ OFFLINE", lerp(a[0], b[0], 0.5), yStart - 16, 13, "#ff8c42", MONO, "center", 600);
+              ctx.restore();
+            } else {
+              const rgb = cl.canDrop && bReplaying ? "255,140,66" : "103,211,255";
+              wire(a, b, pW, rgb, pW >= 1, t);
+              if (pW >= 1) {
+                const ph = cl.canDrop && bReplaying ? clamp((cycle - 2.6) / 1.15) : ((t * 0.52 + k * 0.31) % 1);
+                glow(lerp(a[0], b[0], ph), lerp(a[1], b[1], ph), cl.canDrop && bReplaying ? 18 : 12, rgb, 0.92);
+              }
+            }
+          });
+
+          const wR = A(t, 1.18, 0.48);
+          wire([xM + midW / 2 + 6, Y], [xR - repW / 2 - 6, Y], wR, "122,229,168", wR >= 1, t);
+          if (wR >= 1) {
+            for (let q = 0; q < 2; q++) {
+              const ph = (t * 0.58 + q * 0.5) % 1;
+              glow(lerp(xM + midW / 2 + 6, xR - repW / 2 - 6, ph), Y, 14, "122,229,168", 0.92);
+            }
+          }
+
+          const drawCloud = (P, cx, cy, a, sc, seedIdx) => {
+            if (a <= 0) return;
+            P.forEach(([u, v, hue, sz], idx) => {
+              const r = rnd[(idx + seedIdx * 131) % 8000];
+              dot(lerp(cx + (r[0] - 0.5) * 260, cx + u * sc, a), lerp(cy + (r[1] - 0.5) * 180, cy + v * sc, a), hue, 0.86 * a, sz, 72);
+            });
+          };
+
+          add();
+          // Stage 1: 3 Edge Device Cluster Pods with live node dots + local offline buffer bars
+          clusters.forEach((cl, k) => {
+            if (aL <= 0) return;
+            const cy = cl.y + bob(k);
+            const isWarn = cl.canDrop && bOffline;
+            drawCloud(isWarn ? podWarn : podOnline, xL, cy, aL, 0.78 + 0.22 * aL, k);
+            // 6 mini edge device nodes on left of pod
+            for (let d = 0; d < 6; d++) {
+              const nx = xL - 134 + (d % 3) * 19;
+              const ny = cy - 10 + Math.floor(d / 3) * 20;
+              const tw = 0.65 + 0.35 * Math.sin(t * 3.2 + d + k * 2);
+              dot(nx, ny, isWarn ? 24 : 150, 0.92 * aL * tw, 5.2, 72);
+            }
+            // Local ring buffer dots on right of pod (fills rapidly when offline)
+            const fillRatio = cl.canDrop ? bBufFill : (0.28 + 0.22 * Math.sin(t * 2 + k));
+            const nDots = Math.max(4, Math.floor(24 * fillRatio));
+            for (let j = 0; j < nDots; j++) {
+              const bx = xL - 60 + (j / 24) * 196;
+              const by = cy + 23 + Math.sin(t * 4 + j * 0.6) * 1.4;
+              dot(bx, by, isWarn ? 24 : (cl.canDrop && bReplaying ? 24 : 196), 0.9 * aL, 2.8, 72);
+            }
+          });
+
+          // Stage 2: Decoupled Cloud Batch Aggregator (fuzzy rack + queue lanes)
+          if (aM > 0) {
+            drawCloud(midBox, xM, Y, aM, 0.78 + 0.22 * aM, 4);
+            RACK.forEach(([u, v, hue, sz], idx) => {
+              const tw = 0.74 + 0.26 * Math.sin(t * 3.8 + idx * 0.25);
+              dot(xM + u * 0.96, Y + 14 + v * 0.84, hue, 0.92 * aM * tw, sz, 72);
+            });
+          }
+
+          // Stage 3: Automated Fast Fleet Reporting (animated fuzzy point-cloud bars + live trend curve)
+          if (aR > 0) {
+            drawCloud(repBox, xR, Y, aR, 0.78 + 0.22 * aR, 7);
+            const barVals = [0.46, 0.74, 0.62, 0.88, 0.95];
+            barVals.forEach((val, b) => {
+              const bp = A(t, 1.45 + b * 0.14, 0.55);
+              const bh = (118 * val + Math.sin(t * 2.2 + b) * 6) * bp;
+              const bx = xR - 118 + b * 48;
+              const rows = Math.max(2, Math.floor(bh / 6));
+              for (let rIdx = 0; rIdx < rows; rIdx++) {
+                for (let cIdx = 0; cIdx < 3; cIdx++) {
+                  dot(bx + cIdx * 7, Y + 72 - rIdx * 6, b === 4 ? 150 : (b % 2 ? 196 : 24), 0.88 * aR, 2.5, 72);
+                }
+              }
+            });
+            // Smooth trend line hovering above bars
+            const trendP = A(t, 1.8, 0.75);
+            for (let i = 0; i < Math.floor(64 * trendP); i++) {
+              const u = i / 63;
+              const tx = lerp(xR - 122, xR + 112, u);
+              const ty = Y + 24 - u * 74 - Math.sin(u * 4.5 + t * 1.4) * 10;
+              dot(tx, ty, 150, 0.95 * aR, 2.4, 76);
+            }
+          }
+          norm();
+
+          // Arrival rings + crisp >=15px typography
+          popRing(xM, Y, 150, clamp((t - 1.15) / 0.5), "103,211,255");
+          popRing(xR, Y, 155, clamp((t - 1.85) / 0.5), "122,229,168");
+
+          [["01 · EDGE CLUSTERS", xL, 0.15, "#ff8c42"], ["02 · BATCH INGESTION", xM, 0.7, "#67d3ff"], ["03 · FLEET REPORTS", xR, 1.3, "#7ae5a8"]].forEach(([q, x, d, col]) => {
+            ctx.save(); ctx.globalAlpha = A(t, d, 0.45);
+            txt(q, x, CY - 266, 16, col, MONO, "center", 600);
+            ctx.restore();
+          });
+
+          clusters.forEach((cl, k) => {
+            if (aL <= 0) return;
+            const cy = cl.y + bob(k);
+            const st = cl.canDrop ? (bOffline ? "BUFFERING LOCALLY" : (bReplaying ? "SYNCING BURST" : "ONLINE")) : "BATCH READY";
+            const stCol = cl.canDrop && bOffline ? "#ff8c42" : (cl.canDrop && bReplaying ? "#67d3ff" : "#7ae5a8");
+            ctx.save(); ctx.globalAlpha = aL;
+            txt(cl.name, xL - 62, cy - 22, 15, "#ededeb", MONO, "left", 600);
+            txt(st, xL - 62, cy - 1, 13, stCol, MONO, "left", 600);
+            ctx.restore();
+          });
+
+          if (aM > 0) {
+            ctx.save(); ctx.globalAlpha = aM;
+            txt("Delta Batch Queue", xM, Y - 104, 21, "#ededeb", SANS, "center", 600);
+            txt("COMPRESSED · ZERO DATA LOSS", xM, Y + 114, 14.5, "#7ae5a8", MONO, "center", 600);
+            ctx.restore();
+          }
+
+          if (aR > 0) {
+            ctx.save(); ctx.globalAlpha = aR;
+            txt("Automated Reports", xR, Y - 104, 21, "#ededeb", SANS, "center", 600);
+            txt("FAST QUERIES · LIVE ANALYTICS", xR, Y + 114, 14.5, "#7ae5a8", MONO, "center", 600);
+            ctx.restore();
+          }
+
+          hudBrackets();
+          caption(this.title, this.sub, "", A(t, 0.15, 0.45));
+        }
+      },
+
+      {
+        id: "ai-triage",
+        pill: "04 AI Sentries",
+        tag: "",
+        title: "Set AI sentries for IoT reliability.",
+        sub: "Automated AI sentries continuously inspect live screen captures and device logs to catch faults before customers notice",
+        detail: "Built production LLM monitoring that inspects device logs and screen captures across thousands of endpoints to flag playback and hardware faults early.",
+        links: [],
+        versions: [{ id: "v1", label: "v1 · Current" }],
+        defaultVer: "v1",
+        render(t) {
+          bg("32,36,88");
+          const S = 220, iso = (u, v, L) => [CX - 40 + (u - v) * 0.866 * S, CY - 74 + (u + v) * 0.5 * S + (L - 1) * 162];
+          const cols = ["103,211,255", "255,140,66", "175,160,255"];
+          const names = ["SCREEN CAPTURE", "DEVICE LOGS", "AI SENTRY"];
+          const sub = ["Inspects live display output", "App and system health events", "Flags root cause automatically"];
+          const pA = L => A(t, 0.15 + L * 0.25, 0.5), settle = A(t, 3.6, 1.0);
+          const bu = 0.05 + 0.1 * Math.sin((t - 3.6) * 0.8) * settle, bv = -0.15;
+          const top = iso(bu, bv, 0), bot = iso(bu, bv, 2), y0 = top[1] - 105, B0 = 1.0, BD = 1.2;
+          const head = lerp(y0, bot[1], clamp((t - B0) / BD));
+          const tH = L => B0 + BD * (iso(bu, bv, L)[1] - y0) / (bot[1] - y0);
+
+          for (let L = 2; L >= 0; L--) {
+            const c = cols[L], a = pA(L); if (a <= 0) continue;
+            const dy = -55 * (1 - a), J = (u, v) => { const p = iso(u, v, L); return [p[0], p[1] + dy]; };
+            const hit = t >= tH(L), hp = hit ? clamp((t - tH(L)) / 0.45) : 0;
+            ctx.save(); ctx.globalAlpha = a;
+            ctx.beginPath();
+            [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([u, v], i) => {
+              const p = J(u * 0.9, v * 0.55); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+            });
+            ctx.closePath();
+            ctx.fillStyle = `rgba(${c},${hit ? 0.07 + 0.1 * (1 - hp) : 0.05})`; ctx.fill();
+            ctx.strokeStyle = `rgba(${c},0.85)`; ctx.lineWidth = 2; ctx.stroke();
+            for (let g = -4; g <= 4; g++) {
+              line(J(g / 4 * 0.9, -0.55), J(g / 4 * 0.9, 0.55), `rgba(${c},0.16)`, 1);
+              line(J(-0.9, g / 4 * 0.55), J(0.9, g / 4 * 0.55), `rgba(${c},0.16)`, 1);
+            }
+            add();
+            for (let i = 0; i < 360; i++) {
+              const u = (rnd[i + L * 500][0] * 2 - 1) * 0.9, v = (rnd[i + L * 500][1] * 2 - 1) * 0.55, p = J(u, v);
+              dot(p[0], p[1], L === 1 ? 26 : L === 0 ? 196 : 250, 0.45 + 0.3 * Math.sin(t * 3 + i), 1.8);
+            }
+            norm();
+            const lp = J(0.9, -0.55);
+            txt(names[L], lp[0] + 30, lp[1] - 12, 21, `rgb(${c})`, SANS, "left", 600);
+            txt(sub[L], lp[0] + 30, lp[1] + 17, 17, "#c4cad4", SANS, "left", 400);
+            ctx.restore();
+            if (hit) {
+              const h = iso(bu, bv, L), bad = L === 2, rgb = bad ? "122,229,168" : c;
+              ctx.strokeStyle = `rgba(${rgb},0.92)`; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.ellipse(h[0], h[1], 32, 16, 0, 0, 7); ctx.stroke();
+              if (!bad) { ctx.save(); ctx.globalAlpha = A(t, tH(L), 0.3); txt("✓", h[0] + 48, h[1] - 4, 16, "#7ae5a8", MONO, "center"); ctx.restore(); }
+            }
+          }
+          if (t >= B0) {
+            const gr = ctx.createLinearGradient(0, y0, 0, bot[1] + 10);
+            gr.addColorStop(0, "rgba(255,255,255,0)");
+            gr.addColorStop(0.25, "rgba(237,237,235,0.92)");
+            gr.addColorStop(1, "rgba(122,229,168,0.88)");
+            ctx.strokeStyle = gr; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.moveTo(top[0], y0); ctx.lineTo(top[0], head); ctx.stroke();
+            glow(top[0], head, 22, "255,255,255", 0.85);
+          }
+          const rc = tH(2);
+          [0, 1, 2].forEach(L => {
+            if (t >= tH(L)) AudioFX.cueOnce("s3-hit-" + L, () => AudioFX.tone(0.14, L === 2 ? 987.77 : 540 + L * 140, "sine", 0.03, 3800));
+          });
+          if (t >= rc) {
+            glow(bot[0], bot[1], 70, "122,229,168", 0.45);
+            const lv = iso(-0.9, 0.55, 2), gx = lv[0] - 28;
+            line([bot[0] - 38, bot[1]], [gx + 8, bot[1] - 4], "rgba(122,229,168,0.6)", 1.5, [5, 5]);
+            [
+              ["✓ FAULT FLAGGED EARLY", -30, 18, "#7ae5a8", 600, MONO],
+              ["Blank or frozen screen detected", 2, 16.5, "#ff8c42", 500, SANS],
+              ["Traced across app & device logs", 34, 16.5, "#67d3ff", 500, SANS],
+              ["Resolved before customer notice", 62, 16.5, "#ededeb", 400, SANS]
+            ].forEach(([q, dy, sz, col, w, fn], i) => {
+              const p = clamp((t - rc - 0.14 - i * 0.16) / 0.24);
+              if (p <= 0) return;
+              ctx.font = `${w} ${sz}px ${fn}`;
+              const fw = ctx.measureText(q).width;
+              txt(q.slice(0, Math.ceil(p * q.length)), gx - fw, bot[1] + dy, sz, col, fn, "left", w);
+            });
+          }
+          hudBrackets();
+          caption(this.title, this.sub, "", A(t, 0.15, 0.45));
+        }
+      },
+
+      {
+        id: "agents",
+        pill: "05 AI Workflows",
+        tag: "",
+        title: "Created AI workflows with quality gates.",
+        sub: "Multi-agent workflows plan, build, and verify every change behind automated checks and peer review before release",
+        detail: "Built a shared multi-agent engineering harness where specialized planner, builder, and reviewer agents ship behind automated verification gates.",
+        links: [],
+        versions: [{ id: "v1", label: "v1 · Current" }],
+        defaultVer: "v1",
+        render(t) {
+          bg("28,48,88");
+          const core = [CX - 310, CY - 55];
+          const ROLE = { b: { n: "BUILD", h: 24 }, s: { n: "PLAN", h: 196 }, r: { n: "CHECK", h: 150 } };
+          const clusters = [
+            { n: "UI & CLIENT", h: 200, a: -2.2, w: ["s", "b", "r"] },
+            { n: "CLOUD API", h: 155, a: -0.5, w: ["b", "r"] },
+            { n: "DATA & AI", h: 28, a: 0.75, w: ["s", "b", "r"] },
+            { n: "INFRA & QA", h: 255, a: 2.35, w: ["b", "r"] }
+          ];
+          const nodes = [{ c: core, r: 78, h: 196, g: 0 }];
+          clusters.forEach((C, k) => {
+            const sp = ease(clamp((t - 0.2 - k * 0.35) / 0.8));
+            const bob = [Math.sin(t * 0.9 + k) * 6, Math.cos(t * 0.8 + k * 2) * 6];
+            const c = [core[0] + Math.cos(C.a) * lerp(90, 275, sp) + bob[0], core[1] + Math.sin(C.a) * lerp(70, 182, sp) + bob[1]];
+            const li = nodes.length;
+            nodes.push({ c, r: 52 * (0.45 + 0.55 * sp), h: C.h, g: 1, parent: 0, cl: C, sp });
+            C.w.forEach((role, j) => {
+              const sp2 = ease(clamp((t - 0.6 - k * 0.25 - j * 0.15) / 0.7));
+              const aa = C.a + (j - (C.w.length - 1) / 2) * 0.95;
+              nodes.push({
+                c: [c[0] + Math.cos(aa) * lerp(48, 114, sp2), c[1] + Math.sin(aa) * lerp(40, 94, sp2)],
+                r: 21 * (0.45 + 0.55 * sp2), h: ROLE[role].h, g: 2, parent: li, role, sp: sp2, aa
+              });
+            });
+          });
+
+          nodes.forEach((n, i) => {
+            if (n.parent === undefined || n.sp < 0.02) return;
+            const a = nodes[n.parent].c, b = n.c;
+            ctx.strokeStyle = `hsla(${n.h},80%,65%,0.5)`;
+            ctx.lineWidth = n.g === 1 ? 1.8 : 1.2;
+            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+            const q = (t * 0.6 + i * 0.21) % 1;
+            glow(lerp(a[0], b[0], q), lerp(a[1], b[1], q), 9, "237,237,235", 0.85);
+          });
+
+          add();
+          nodes.forEach((n, ni) => {
+            if (n.sp !== undefined && n.sp < 0.02) return;
+            const cnt = n.g === 0 ? 850 : n.g === 1 ? 360 : 150;
+            for (let i = 0; i < cnt; i++) {
+              const r = rnd[(i + ni * 300) % 8000], u = r[2] * 2 - 1, a = r[3] * 6.28 + t * 0.5 * (n.g ? 1 : 0.6), sq = Math.sqrt(1 - u * u);
+              const x = sq * Math.cos(a), y = u, z = sq * Math.sin(a);
+              dot(n.c[0] + x * n.r, n.c[1] + y * n.r, n.h, 0.4 + 0.45 * (1 - Math.abs(z)), n.g === 0 ? 2 : 1.5, 70);
+            }
+          });
+          norm();
+
+          const haloTxt = (label, x, y, sz, col) => {
+            ctx.save();
+            ctx.font = `600 ${sz}px ${MONO}`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = "rgba(8, 9, 10, 0.92)";
+            ctx.strokeText(label, x, y);
+            ctx.fillStyle = col;
+            ctx.fillText(label, x, y);
+            ctx.restore();
+          };
+          haloTxt("ORCHESTRATOR", core[0], core[1], 16.5, "#ededeb");
+          nodes.forEach(n => {
+            if (n.cl && n.sp > 0.85) haloTxt(n.cl.n, n.c[0], n.c[1], 15, "#ededeb");
+            if (n.g === 2 && n.sp > 0.7) {
+              const ox = Math.cos(n.aa), oy = Math.sin(n.aa);
+              txt(ROLE[n.role].n, n.c[0] + ox * 50, n.c[1] + oy * 44, 14, `hsl(${n.h},80%,78%)`, MONO, "center", 600);
+            }
+          });
+
+          const gx = CX + 275, ix = gx + 24, bw = 360, bgr = A(t, 0.5, 0.45);
+          const yBarTop = CY - 184, yBarBot = CY + 164;
+          if (bgr > 0) {
+            ctx.save();
+            ctx.strokeStyle = "rgba(255,107,26,0.88)"; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.moveTo(gx, yBarTop); ctx.lineTo(gx, lerp(yBarTop, yBarBot, bgr)); ctx.stroke();
+            ctx.globalAlpha = bgr;
+            txt("QUALITY & SAFETY GATES", gx, yBarTop - 30, 16.5, "#ff8c42", MONO, "left", 600);
+            ctx.restore();
+          }
+          ["✓ automated code checks", "✓ full test suite verification", "✓ independent peer review"].forEach((q, i) => {
+            const y = CY - 144 + i * 72, g = A(t, 0.8 + i * 0.25, 0.45);
+            if (t >= 0.8 + i * 0.25) AudioFX.cueOnce("s4-gate-" + i, () => AudioFX.chime(740 + i * 110));
+            if (g <= 0) return;
+            line([ix, y], [lerp(ix, ix + bw, g), y], "rgba(122,229,168,0.32)", 1.6);
+            if (g >= 1) glow(lerp(ix, ix + bw, (t * 0.4 + i * 0.3) % 1), y, 10, "122,229,168", 0.88);
+            ctx.save(); ctx.globalAlpha = g; txt(q, ix, y - 22, 18, "#7ae5a8", SANS, "left", 500); ctx.restore();
+          });
+          ["✕ unapproved live launches", "✕ risky automated changes"].forEach((c, i) => {
+            const y = CY + 82 + i * 58, sl = A(t, 1.4 + i * 0.3, 0.45);
+            if (sl <= 0) return;
+            ctx.save(); ctx.globalAlpha = sl;
+            ctx.fillStyle = "rgba(26,14,12,0.9)"; rrect(ix, y - 22, bw, 44, 2); ctx.fill();
+            ctx.strokeStyle = "rgba(255,107,26,0.68)"; ctx.lineWidth = 1.4; ctx.stroke();
+            txt(c, ix + 16, y + 1, 17.5, "#ff8c42", SANS, "left", 500);
+            ctx.restore();
+          });
+
+          hudBrackets();
+          caption(this.title, this.sub, "SKILL 04 · AI WORKFLOW DESIGN · AUTOMATED TESTING · HUMAN APPROVALS", A(t, 0.15, 0.45));
+        }
+      },
+
+      {
+        id: "automation",
+        pill: "06 Deployment",
+        tag: "",
+        title: "Streamlined custom deployment strategy for safe updates and scaling.",
+        sub: "Verified builds roll out to pilot device clusters first, rolling back automatically on faults or expanding safely fleet-wide",
+        detail: "Engineered staged wave rollouts with pre-update snapshots, post-deploy health probes, automatic rollback on failures, and idempotent fleet expansion.",
+        links: [],
+        versions: [{ id: "v1", label: "v1 · Current" }],
+        defaultVer: "v1",
+        render(t) {
+          bg("30,42,88");
+
+          /* Top Release Pipeline Rail: BUILD -> BACKUP -> DEPLOY -> VERIFY */
+          const yTop = CY - 265;
+          const steps = ["BUILD", "BACKUP", "DEPLOY", "VERIFY"];
+          const sx0 = CX - 420, sx1 = CX + 420;
+          const sxs = steps.map((_, i) => lerp(sx0, sx1, i / 3));
+          for (let i = 0; i < 3; i++) {
+            const wp = A(t, 0.12 + i * 0.14, 0.32);
+            wire([sxs[i] + 76, yTop], [sxs[i + 1] - 76, yTop], wp, "103,211,255", t > 0.5, t);
+          }
+          steps.forEach((st, i) => {
+            const a = A(t, 0.05 + i * 0.12, 0.35);
+            const ok = t >= 0.45 + i * 0.16;
+            if (ok) AudioFX.cueOnce("s6-pipe-" + i, () => AudioFX.tone(0.09, 460 + i * 95, "triangle", 0.022, 3000));
+            if (a <= 0) return;
+            ctx.save(); ctx.globalAlpha = a;
+            ctx.fillStyle = ok ? "rgba(18, 28, 42, 0.92)" : "rgba(13, 14, 17, 0.88)";
+            rrect(sxs[i] - 74, yTop - 25, 148, 50, 2); ctx.fill();
+            ctx.strokeStyle = ok ? "#67d3ff" : "rgba(255,255,255,0.28)"; ctx.lineWidth = 1.6; ctx.stroke();
+            txt(`${ok ? "✓ " : ""}${st}`, sxs[i], yTop + 1, 15, ok ? "#ededeb" : "#9a9fa8", MONO, "center", 600);
+            ctx.restore();
+          });
+
+          /* Main Stage: Pilot Edge Cluster -> Observe -> Branch (Auto Rollback vs Fleet Expansion) */
+          const yMid = CY + 10;
+          const xPilot = CX - 535, xObs = CX - 95, xBranch = CX + 455;
+          const yRoll = yMid - 102, yFleet = yMid + 98;
+          const pilotW = 316, pilotH = 228;
+          const subW = 340, subH = 128;
+
+          const mkBox = (key, w, h, hue, seed) => window[key] || (window[key] = (() => {
+            const { P, ring, fill } = ptsGen(seed);
+            ring(-w / 2, -h / 2, w, h, Math.round((w + h) * 0.65), hue, 1.8);
+            fill(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16, Math.round((w * h) / 560), 210, 1.1);
+            return P;
+          })());
+          const boxPilot = mkBox("_S6PILOT", pilotW, pilotH, 196, 131);
+          const boxWarn = mkBox("_S6WARN", subW, subH, 24, 137);
+          const boxFleet = mkBox("_S6FLEET", subW, subH + 34, 150, 149);
+
+          const aPilot = A(t, 0.65, 0.5);
+          const aObs = A(t, 1.15, 0.5);
+          const aOut = A(t, 1.85, 0.55);
+
+          // Route from VERIFY down to Pilot Cluster
+          const pDrop = A(t, 0.62, 0.45);
+          if (pDrop > 0) {
+            ctx.save(); ctx.strokeStyle = "rgba(103,211,255,0.45)"; ctx.lineWidth = 1.8;
+            ctx.setLineDash([8, 10]); ctx.lineDashOffset = -t * 50;
+            bezPath([sxs[3], yTop + 26], [sxs[3], yTop + 98], [xPilot, yTop + 65], [xPilot, yMid - pilotH / 2 - 14], pDrop);
+            ctx.stroke(); ctx.restore();
+          }
+
+          // Wire: Pilot -> Observe
+          const wPO = A(t, 1.05, 0.45);
+          wire([xPilot + pilotW / 2 + 6, yMid], [xObs - 96, yMid], wPO, "103,211,255", wPO >= 1, t);
+          if (wPO >= 1) glow(lerp(xPilot + pilotW / 2 + 6, xObs - 96, (t * 0.58) % 1), yMid, 13, "103,211,255", 0.9);
+
+          // Branching wires: Observe -> Auto Rollback (if issue) & Fleet Rollout (if healthy)
+          const wBr = A(t, 1.65, 0.5);
+          if (wBr > 0) {
+            // Upper amber branch: ISSUE -> AUTO ROLLBACK
+            ctx.save(); ctx.strokeStyle = "rgba(255,140,66,0.72)"; ctx.lineWidth = 1.8;
+            ctx.setLineDash([7, 10]); ctx.lineDashOffset = -t * 46;
+            bezPath([xObs + 94, yMid - 28], [xObs + 190, yMid - 28], [xBranch - subW / 2 - 90, yRoll], [xBranch - subW / 2 - 8, yRoll], wBr);
+            ctx.stroke(); ctx.restore();
+            if (wBr >= 1) {
+              const f = (t * 0.48) % 1;
+              glow(lerp(xObs + 94, xBranch - subW / 2 - 8, f), lerp(yMid - 28, yRoll, ease(f)), 11, "255,140,66", 0.88);
+            }
+            // Lower emerald branch: HEALTHY -> ROLL OUT TO CLUSTERS
+            ctx.save(); ctx.strokeStyle = "rgba(122,229,168,0.8)"; ctx.lineWidth = 2;
+            ctx.setLineDash([8, 10]); ctx.lineDashOffset = -t * 58;
+            bezPath([xObs + 94, yMid + 28], [xObs + 190, yMid + 28], [xBranch - subW / 2 - 90, yFleet], [xBranch - subW / 2 - 8, yFleet], wBr);
+            ctx.stroke(); ctx.restore();
+            if (wBr >= 1) {
+              for (let q = 0; q < 2; q++) {
+                const f = (t * 0.56 + q * 0.5) % 1;
+                glow(lerp(xObs + 94, xBranch - subW / 2 - 8, f), lerp(yMid + 28, yFleet, ease(f)), 13, "122,229,168", 0.92);
+              }
+            }
+          }
+
+          // Fuzzy point clouds for Pilot Cluster, Rollback Snapshot Pod, and Multi-Cluster Fleet Rollout
+          const drawCloud = (P, cx, cy, a, sc, seedIdx) => {
+            if (a <= 0) return;
+            P.forEach(([u, v, hue, sz], idx) => {
+              const r = rnd[(idx + seedIdx * 97) % 8000];
+              dot(lerp(cx + (r[0] - 0.5) * 220, cx + u * sc, a), lerp(cy + (r[1] - 0.5) * 140, cy + v * sc, a), hue, 0.86 * a, sz, 72);
+            });
+          };
+
+          add();
+          if (aPilot > 0) {
+            drawCloud(boxPilot, xPilot, yMid, aPilot, 0.78 + 0.22 * aPilot, 1);
+            // 12 pilot devices (4x3 grid) updating sequentially wave-by-wave
+            for (let d = 0; d < 12; d++) {
+              const dx = xPilot - 96 + (d % 4) * 64;
+              const dy = yMid - 14 + Math.floor(d / 4) * 42;
+              const updated = t >= 1.0 + d * 0.08;
+              const tw = 0.72 + 0.28 * Math.sin(t * 3.5 + d);
+              dot(dx, dy, updated ? 150 : 196, 0.94 * aPilot * tw, updated ? 7.5 : 5.5, 72);
+            }
+          }
+
+          if (aOut > 0) {
+            // Rollback safeguard pod (upper right): fault detected -> snapshot restored
+            drawCloud(boxWarn, xBranch, yRoll, aOut, 0.82 + 0.18 * aOut, 3);
+            const revertCycle = (t % 3.2) > 1.4;
+            for (let d = 0; d < 5; d++) {
+              const dx = xBranch - 104 + d * 52;
+              const isFault = d === 2 && !revertCycle;
+              dot(dx, yRoll + 16, isFault ? 12 : (revertCycle ? 196 : 24), 0.92 * aOut, isFault ? 8 : 6, 70);
+            }
+
+            // Fleet scale expansion pod (lower right): 3 full regional clusters lighting up sequentially
+            drawCloud(boxFleet, xBranch, yFleet, aOut, 0.82 + 0.18 * aOut, 5);
+            for (let c = 0; c < 3; c++) {
+              const cx0 = xBranch - 108 + c * 108;
+              const waveDone = t >= 2.15 + c * 0.35;
+              for (let d = 0; d < 9; d++) {
+                const dx = cx0 - 24 + (d % 3) * 24;
+                const dy = yFleet - 6 + Math.floor(d / 3) * 22;
+                const tw = 0.74 + 0.26 * Math.sin(t * 3 + d + c * 2);
+                dot(dx, dy, waveDone ? 150 : 200, 0.92 * aOut * tw, waveDone ? 6.2 : 4.5, 72);
+              }
+            }
+          }
+          norm();
+
+          // Center Observe / Health Radar Hub
+          if (aObs > 0) {
+            const q = 0.65 + 0.35 * aObs;
+            ctx.save(); ctx.translate(xObs, yMid); ctx.globalAlpha = aObs;
+            hexPath(76 * q, 0.52);
+            ctx.fillStyle = "rgba(14, 22, 34, 0.92)"; ctx.fill();
+            ctx.strokeStyle = "#67d3ff"; ctx.lineWidth = 2; ctx.stroke();
+            hexPath(88 * q, 0.52 + t * 0.45);
+            ctx.setLineDash([6, 8]); ctx.strokeStyle = "rgba(103,211,255,0.45)"; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
+            // Rotating radar sweep inside hex, with center mask so text stays crisp
+            const ang = t * 2.1;
+            line([Math.cos(ang) * 34, Math.sin(ang) * 34], [Math.cos(ang) * 58, Math.sin(ang) * 58], "rgba(122,229,168,0.72)", 1.8);
+            txt("OBSERVE", 0, -8, 16, "#ededeb", MONO, "center", 600);
+            txt("HEALTH", 0, 14, 14, "#67d3ff", MONO, "center", 600);
+            ctx.restore();
+            popRing(xObs, yMid, 92, clamp((t - 1.55) / 0.55), "103,211,255");
+          }
+
+          if (t >= 2.2) AudioFX.cueOnce("s6-fleet-ok", () => AudioFX.chime(880));
+          popRing(xBranch, yFleet, 130, clamp((t - 2.35) / 0.55), "122,229,168");
+
+          // Crisp >=15px Labels
+          if (aPilot > 0) {
+            ctx.save(); ctx.globalAlpha = aPilot;
+            txt("WAVE 1 · PILOT CLUSTER", xPilot, yMid - pilotH / 2 + 30, 15.5, "#67d3ff", MONO, "center", 600);
+            txt("TEST DEVICES VERIFIED FIRST", xPilot, yMid + pilotH / 2 + 24, 14.5, "#c4cad4", MONO, "center", 500);
+            ctx.restore();
+          }
+          if (aOut > 0) {
+            ctx.save(); ctx.globalAlpha = aOut;
+            txt("ISSUE → AUTO ROLLBACK", xBranch, yRoll - subH / 2 - 18, 15.5, "#ff8c42", MONO, "center", 600);
+            txt("SNAPSHOT RESTORED · HALT BROADCAST", xBranch, yRoll - 18, 13.5, "#c4cad4", MONO, "center", 500);
+
+            txt("HEALTHY → ROLL OUT TO FLEET", xBranch, yFleet - (subH + 34) / 2 - 18, 15.5, "#7ae5a8", MONO, "center", 600);
+            ["CLUSTER A", "CLUSTER B", "CLUSTER C"].forEach((lbl, c) => {
+              txt(lbl, xBranch - 108 + c * 108, yFleet - 46, 13.5, "#ededeb", MONO, "center", 600);
+            });
+            txt("STAGED WAVES · ZERO BRICKED DEVICES", xBranch, yFleet + (subH + 34) / 2 + 22, 14.5, "#7ae5a8", MONO, "center", 500);
+            ctx.restore();
+          }
+
+          hudBrackets();
+          caption(this.title, this.sub, "", A(t, 0.15, 0.45));
+        }
+      },
+
+      {
+        id: "proof",
+        pill: "07 Companies",
+        tag: "EXPERIENCE · WEBFOREST · CLICK DEALER · NTV360",
+        title: "Companies I've built with.",
+        sub: "10 years delivering web apps, reporting speedups, and live-screen software across global teams",
+        detail: "Worked with engineering and product teams across Webforest Digital Solutions, Click Dealer Ltd., and NTV360.",
+        links: [],
+        versions: [
+          { id: "v1", label: "v1 · Original" },
+          { id: "v2", label: "v2 · Company Dossier" }
+        ],
+        defaultVer: "v2",
+        render(t, ver) {
+          bg("25,45,86");
+
+          if (ver === "v1") {
+            const C = [CX, CY - 28], Rr = 288;
+            const P = ["NTV360", "Click Dealer", "Webforest", "5 Public Gists", "Production"];
+            const pos = P.map((_, i) => {
+              const a = -Math.PI / 2 + i / 5 * Math.PI * 2;
+              return [C[0] + Math.cos(a) * Rr * 1.56, C[1] + Math.sin(a) * Rr * 0.88];
+            });
+            pos.forEach((p, i) => {
+              const ap = A(t, 0.1 + i * 0.16, 0.45), c = clamp((t - 0.5 - i * 0.25) / 0.55);
+              if (ap <= 0) return;
+              const e = [lerp(p[0], C[0], ap), lerp(p[1], C[1], ap)];
+              line(p, e, "rgba(122,229,168,0.2)", 1.4);
+              if (c > 0) {
+                ctx.save(); ctx.strokeStyle = "rgba(103,211,255,0.7)"; ctx.lineWidth = 1.8;
+                ctx.setLineDash([8, 14]); ctx.lineDashOffset = -t * 55;
+                ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(e[0], e[1]); ctx.stroke(); ctx.restore();
+                const f = (t * 0.65 + i * 0.17) % 1;
+                glow(lerp(p[0], e[0], f), lerp(p[1], e[1], f), 10, "122,229,168", 0.88);
+              }
+            });
+            pos.forEach((p, i) => {
+              const ap = A(t, 0.1 + i * 0.16, 0.45), done = clamp((t - 0.5 - i * 0.25) / 0.55) >= 1;
+              if (t >= 0.5 + i * 0.25) AudioFX.cueOnce("s6-hex-" + i, () => AudioFX.chime([523.25, 587.33, 659.25, 783.99, 987.77][i]));
+              if (ap <= 0) return;
+              const R0 = 50 * (0.6 + 0.4 * ap);
+              ctx.save(); ctx.translate(p[0], p[1]); ctx.globalAlpha = ap;
+              hexPath(R0, 0);
+              ctx.fillStyle = `rgba(122,229,168,${done ? 0.14 : 0.05})`; ctx.fill();
+              ctx.strokeStyle = done ? "rgba(122,229,168,0.9)" : "rgba(103,211,255,0.75)";
+              ctx.lineWidth = 2; ctx.stroke();
+              txt(done ? "✓" : "…", 0, -2, 20, done ? "#7ae5a8" : "#67d3ff", MONO, "center");
+              ctx.restore();
+              ctx.save(); ctx.globalAlpha = ap;
+              txt(P[i].toUpperCase(), p[0], p[1] + 78, 13, "#ededeb", MONO, "center", 500);
+              ctx.restore();
+            });
+            ctx.save(); ctx.globalAlpha = A(t, 0.3, 0.5);
+            ctx.fillStyle = "#0d0e11"; rrect(C[0] - 265, C[1] - 64, 530, 128, 2); ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 1.6; ctx.stroke();
+            txt("MIKOO SAGUINDANG  ·  VERIFIED DELIVERY", C[0], C[1] - 32, 12, "#ff8c42", MONO, "center", 500);
+            const s1 = [["Reliable systems, ", "#ededeb"], ["built to be trusted.", "#67d3ff"]];
+            ctx.font = `500 30px ${SANS}`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+            const tw1 = s1.reduce((q, [s]) => q + ctx.measureText(s).width, 0);
+            let sx1 = C[0] - tw1 / 2;
+            s1.forEach(([s, col]) => { ctx.fillStyle = col; ctx.fillText(s, sx1, C[1] + 12); sx1 += ctx.measureText(s).width; });
+            ctx.restore();
+            hudBrackets();
+            caption("Proven in production.", "// Track record across NTV360, Click Dealer, and Webforest — ready to ship on your stack", "SYS.07 / 08 · PRODUCTION ENGINEERING & PUBLIC WRITE-UPS", A(t, 0.15, 0.45));
+            return;
+          }
+
+          /* v2: 3 Stepped Company Dossier Pillars + Career Arc + Laser Scan Reveal + Website Logos (no GitHub Gists, distinct from Slide 6) */
+          const companies = [
+            {
+              x: CX - 470, y: CY - 24, era: "2016 – 2020", region: "PH / US",
+              name: "Webforest", full: "Digital Solutions Agency",
+              role: "Full-Stack → Senior Dev",
+              l1: "Web platforms, offline POS,",
+              l2: "and cloud server architecture",
+              kind: "wf", rgb: "56,189,248", accent: "#38bdf8"
+            },
+            {
+              x: CX, y: CY - 62, era: "2020", region: "UK AUTO",
+              name: "Click Dealer", full: "Click Dealer Ltd.",
+              role: "Frontend Developer",
+              l1: "Car dealership web platform &",
+              l2: "real-time API integrations",
+              kind: "cd", rgb: "255,140,66", accent: "#ff8c42"
+            },
+            {
+              x: CX + 470, y: CY - 100, era: "2021 – NOW", region: "US FLEET",
+              name: "NTV360", full: "Digital Signage & IoT",
+              role: "IoT Tech Lead · 4-Dev Team",
+              l1: "Leading engineering & AI ops for",
+              l2: "~7,000 live US signage screens",
+              kind: "ntv", rgb: "122,229,168", accent: "#7ae5a8"
+            }
+          ];
+          const CW = 418, CH = 388;
+
+          // Subtle rising career trajectory arc behind the 3 stepped pillars
+          const arcP = A(t, 0.15, 1.35);
+          if (arcP > 0) {
+            ctx.save();
+            ctx.strokeStyle = "rgba(103,211,255,0.28)";
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([6, 10]);
+            bezPath(
+              [companies[0].x, companies[0].y + 215],
+              [companies[0].x + 240, companies[0].y + 180],
+              [companies[1].x + 220, companies[2].y + 225],
+              [companies[2].x, companies[2].y + 215],
+              arcP
+            );
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Authentic website vector logos + official NTV360 site badge
+          const NTV_LOGO_IMG = window._NTV_LOGO_IMG || (() => {
+            const img = new Image();
+            img.src = "data:image/png;base64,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";
+            window._NTV_LOGO_IMG = img;
+            return img;
+          })();
+          const drawRealLogo = (kind) => {
+            if (kind === "wf") {
+              // Webforest Digital Solutions: 3D hollow isometric cube
+              const R = 36, r = 19;
+              const v = k => { const a = -Math.PI / 2 + k * Math.PI / 3; return [Math.cos(a) * R, Math.sin(a) * R]; };
+              const pts = [0, 1, 2, 3, 4, 5].map(v);
+              const c = [0, -3];
+              const poly = (arr, fill) => {
+                ctx.beginPath(); arr.forEach((p, idx) => idx ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+                ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+              };
+              const tg = ctx.createLinearGradient(-26, -34, 24, -10);
+              tg.addColorStop(0, "#7c3aed"); tg.addColorStop(1, "#c026d3");
+              poly([pts[5], pts[0], pts[1], c], tg);
+              poly([pts[5], c, pts[3], pts[4]], "#1e3a8a");
+              poly([c, pts[1], pts[2], pts[3]], "#2563eb");
+              const ir = [0, 1, 2, 3, 4, 5].map(k => {
+                const a = -Math.PI / 2 + k * Math.PI / 3;
+                return [Math.cos(a) * r, -2 + Math.sin(a) * r];
+              });
+              poly([ir[5], ir[0], ir[1], c], "#38bdf8");
+              poly([ir[5], c, ir[3], ir[4]], "#0284c7");
+              poly([c, ir[1], ir[2], ir[3]], "#7dd3fc");
+            } else if (kind === "cd") {
+              // Click Dealer: Navy left + vivid orange right split ribbon hexagon
+              const R = 36;
+              ctx.save();
+              ctx.beginPath();
+              for (let k = 0; k < 6; k++) {
+                const a = -Math.PI / 2 + k * Math.PI / 3;
+                k === 0 ? ctx.moveTo(Math.cos(a) * R, Math.sin(a) * R) : ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+              }
+              ctx.closePath();
+              ctx.clip();
+              ctx.fillStyle = "#2b337e"; ctx.fillRect(-40, -40, 39, 80);
+              ctx.fillStyle = "#ea4917"; ctx.fillRect(1, -40, 39, 80);
+              ctx.fillStyle = "#0d0e11";
+              ctx.beginPath();
+              ctx.moveTo(0, -16); ctx.lineTo(25, 0); ctx.lineTo(0, 16); ctx.lineTo(-25, 0);
+              ctx.closePath(); ctx.fill();
+              ctx.strokeStyle = "#0d0e11"; ctx.lineWidth = 2.6;
+              ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-4, -14); ctx.moveTo(34, -4); ctx.lineTo(4, 14); ctx.stroke();
+              ctx.restore();
+            } else {
+              // NTV360: Official website emblem clipped cleanly to rounded frame
+              ctx.save();
+              rrect(-35, -35, 70, 70, 8);
+              ctx.clip();
+              if (NTV_LOGO_IMG.complete && NTV_LOGO_IMG.naturalWidth > 0) {
+                ctx.drawImage(NTV_LOGO_IMG, -35, -35, 70, 70);
+              } else {
+                ctx.fillStyle = "#062338"; ctx.fillRect(-35, -35, 70, 70);
+              }
+              ctx.restore();
+              ctx.save();
+              rrect(-35, -35, 70, 70, 8);
+              ctx.strokeStyle = "rgba(255,140,66,0.52)"; ctx.lineWidth = 1.4; ctx.stroke();
+              ctx.restore();
+            }
+          };
+
+          companies.forEach((c, i) => {
+            const appear = A(t, 0.14 + i * 0.42, 0.55);
+            const scan = clamp((t - (0.22 + i * 0.42)) / 0.72);
+            const lock = A(t, 0.78 + i * 0.42, 0.35);
+            if (t >= 0.35 + i * 0.42) AudioFX.cueOnce("s7-co-" + i, () => AudioFX.chime([523.25, 659.25, 880][i]));
+            if (appear <= 0) return;
+
+            const left = c.x - CW / 2, top = c.y - CH / 2;
+            const slideY = (1 - ease(appear)) * 22;
+
+            ctx.save();
+            ctx.translate(0, slideY);
+            ctx.globalAlpha = appear;
+
+            // Dossier card body + border
+            ctx.fillStyle = "rgba(13, 14, 17, 0.90)";
+            rrect(left, top, CW, CH, 2); ctx.fill();
+            ctx.strokeStyle = lock > 0.5 ? `rgba(${c.rgb},0.62)` : "rgba(255,255,255,0.22)";
+            ctx.lineWidth = 1.5; ctx.stroke();
+
+            // Corner telemetry brackets
+            ctx.strokeStyle = `rgba(${c.rgb},${0.35 + 0.55 * lock})`;
+            ctx.lineWidth = 2;
+            [[left, top, 1, 1], [left + CW, top, -1, 1], [left, top + CH, 1, -1], [left + CW, top + CH, -1, -1]].forEach(([bx, by, dx, dy]) => {
+              ctx.beginPath(); ctx.moveTo(bx, by + dy * 14); ctx.lineTo(bx, by); ctx.lineTo(bx + dx * 14, by); ctx.stroke();
+            });
+
+            // Vertical laser scan beam while card initializes
+            if (scan > 0 && scan < 1) {
+              const sy = lerp(top + 8, top + CH - 8, scan);
+              line([left + 8, sy], [left + CW - 8, sy], `rgba(${c.rgb},0.85)`, 1.6);
+              glow(c.x, sy, 28, c.rgb, 0.28);
+            }
+
+            // Fuzzy point-cloud halo around company mark
+            add();
+            for (let d = 0; d < 28; d++) {
+              const ang = t * (i % 2 ? -0.4 : 0.4) + (d / 28) * Math.PI * 2;
+              const rad = 52 + Math.sin(t * 1.8 + d) * 4;
+              dot(c.x + Math.cos(ang) * rad, c.y - 68 + Math.sin(ang) * rad, i === 1 ? 24 : (i === 0 ? 196 : 150), 0.55 * appear, 1.8, 72);
+            }
+            norm();
+
+            // Era & index header row
+            txt(`0${i + 1} · ${c.era}`, left + 24, top + 28, 15, c.accent, MONO, "left", 600);
+            txt(c.region, left + CW - 24, top + 28, 15, "#b8bec8", MONO, "right", 500);
+
+            // Real company website emblem centered cleanly
+            ctx.save();
+            ctx.translate(c.x, c.y - 68);
+            const sc = 0.85 + 0.25 * ease(appear);
+            ctx.scale(sc, sc);
+            drawRealLogo(c.kind);
+            ctx.restore();
+
+            // Company title, subtitle, role & deliverables (clean contrast & legible sizing)
+            txt(c.name, c.x, c.y + 10, 30, "#ededeb", SANS, "center", 500);
+            txt(c.full, c.x, c.y + 44, 15.5, "#b8bec8", MONO, "center", 400);
+            line([left + 36, c.y + 70], [left + CW - 36, c.y + 70], "rgba(255,255,255,0.14)", 1);
+            txt(c.role.toUpperCase(), c.x, c.y + 98, 15.5, c.accent, MONO, "center", 600);
+            txt(c.l1, c.x, c.y + 132, 18, "#ededeb", SANS, "center", 400);
+            txt(c.l2, c.x, c.y + 159, 18, "#ededeb", SANS, "center", 400);
+
+            // Timeline node dot below card connected to rising career arc
+            const dy = c.y + 215;
+            line([c.x, top + CH], [c.x, dy], `rgba(${c.rgb},0.45)`, 1.2);
+            glow(c.x, dy, 12, c.rgb, 0.75 * lock);
+            ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(c.x, dy, 4.5, 0, Math.PI * 2); ctx.fill();
+
+            popRing(c.x, c.y - 68, 62, clamp((t - (0.78 + i * 0.42)) / 0.5), c.rgb);
+            ctx.restore();
+          });
+
+          hudBrackets();
+          caption(this.title, this.sub, "EXPERIENCE · 10 YEARS SHIPPING SOFTWARE · WEBFOREST → CLICK DEALER → NTV360", A(t, 0.15, 0.45));
+        }
+      },
+
+      {
+        id: "projects",
+        pill: "08 Projects",
+        tag: "",
+        title: "Selected projects & live dashboards.",
+        sub: "Click any project to inspect real screens, architecture write-ups, and NDA-safe outcomes",
+        detail: "Tap any project below to inspect live dashboards, mobile interfaces, and public code or technical write-ups.",
+        links: [],
+        versions: [{ id: "v1", label: "v1 · Selected Projects" }],
+        defaultVer: "v1",
+        render(t) {
+          bg("18,28,58");
+          add();
+          for (let i = 0; i < 64; i++) {
+            const r = rnd[400 + i];
+            const x = r[0] * W;
+            const y = (r[1] * H - t * (10 + r[2] * 18) + H * 10) % H;
+            dot(x, y, r[3] < 0.3 ? 24 : 196, 0.28, 1.7, 72);
+          }
+          if (isSplitLayout()) {
+            const frames = [
+              { x: CX - 480, label: "01 IOT FLEET", hue: 24 },
+              { x: CX - 160, label: "02 DEALER UI", hue: 196 },
+              { x: CX + 160, label: "03 POS SYNC", hue: 150 },
+              { x: CX + 480, label: "04 AI HARNESS", hue: 196 }
+            ];
+            frames.forEach((f, idx) => {
+              const fy = CY + Math.sin(t * 1.4 + idx) * 10;
+              ctx.save();
+              ctx.strokeStyle = idx === 0 ? "rgba(255,107,26,0.55)" : "rgba(103,211,255,0.42)";
+              ctx.lineWidth = 2;
+              rrect(f.x - 130, fy - 120, 260, 240, 4);
+              ctx.stroke();
+              ctx.restore();
+              for (let k = 0; k < 22; k++) {
+                const rr = rnd[500 + idx * 40 + k];
+                dot(f.x - 108 + rr[0] * 216, fy - 76 + rr[1] * 140, f.hue, 0.72, 3.2, 72);
+              }
+              norm();
+              txt(f.label, f.x, fy + 92, 18, "#ededeb", MONO, "center", 600);
+              add();
+            });
+          }
+          norm();
+          hudBrackets();
+          caption(this.title, this.sub, "", A(t, 0.12, 0.42));
+        }
+      },
+
+      {
+        id: "outro",
+        pill: "09 Sign-Off",
+        tag: "",
+        title: "Let's build what your business needs",
+        sub: "Hands-on full-stack, AI, and systems engineering. Email me about a role on your team or help with an active project.",
+        detail: "AVAILABLE FOR WORK & CONSULTATION",
+        links: [
+          { label: "View Resume ↗", href: "resume.html" },
+          { label: "ping@mikoo.dev", href: "mailto:ping@mikoo.dev" },
+          { label: "REBOOT", action: "reboot" }
+        ],
+        versions: [
+          { id: "v1", label: "v1 · Original" },
+          { id: "v2", label: "v2 · Clean Sign-Off" }
+        ],
+        defaultVer: "v2",
+        render(t, ver) {
+          const yBeam = CY - 46;
+          const isAutoOff = ver === "v2" && !reduceMotion;
+          const T_AUTO_IDLE = 60.0;
+          const T_OFF_DUR = 0.72;
+
+          if (isAutoOff && outroStage === "recap" && t >= T_AUTO_IDLE) {
+            triggerOutroPowerOff();
+          }
+
+          if (isAutoOff && outroStage === "contact") {
+            // Powered-off CRT glass with subtle residual phosphor fade + quiet corner HUD brackets
+            ctx.globalCompositeOperation = "source-over";
+            ctx.fillStyle = "#08090a";
+            ctx.fillRect(0, 0, W, H);
+            const afterglow = clamp(1 - (t - (outroOffStart + T_OFF_DUR)) / 0.9);
+            if (afterglow > 0) {
+              add();
+              glow(CX, H / 2, 160 * afterglow + 24, "255,140,66", 0.35 * afterglow);
+              norm();
+            }
+            const g = ctx.createRadialGradient(CX, CY, 120, CX, CY, 1180);
+            g.addColorStop(0, "rgba(24,36,64,0.14)");
+            g.addColorStop(1, "rgba(8,9,10,0)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            hudBrackets();
+            if (!outroConsoleRevealed) revealOutroConsole();
+            return;
+          }
+
+          bg("20,30,68");
+          const beamOpen = A(t, 0.04, 0.52);
+          const beamW = lerp(40, 1520, beamOpen) + Math.sin(t * 0.9) * 32;
+
+          add();
+          const g = ctx.createLinearGradient(CX - beamW / 2, yBeam, CX + beamW / 2, yBeam);
+          g.addColorStop(0, "rgba(103,211,255,0)");
+          g.addColorStop(0.5, `rgba(103,211,255,${0.16 * beamOpen})`);
+          g.addColorStop(1, "rgba(103,211,255,0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(CX - beamW / 2, yBeam - 180, beamW, 410);
+
+          line([CX - beamW * 0.45, yBeam], [CX + beamW * 0.45, yBeam], `rgba(103,211,255,${0.22 * beamOpen})`, 1.4);
+          if (beamOpen > 0.05 && beamOpen < 1) {
+            glow(CX - beamW * 0.45, yBeam, 20, "103,211,255", 0.85 * (1 - beamOpen));
+            glow(CX + beamW * 0.45, yBeam, 20, "103,211,255", 0.85 * (1 - beamOpen));
+          }
+
+          [340, 470, 600].forEach((rad, r) => {
+            const rp = A(t, 0.08 + r * 0.1, 0.52);
+            if (rp <= 0) return;
+            ctx.save();
+            ctx.strokeStyle = `rgba(255,255,255,${(0.14 - r * 0.03) * rp})`;
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([12, 18]);
+            ctx.lineDashOffset = (r % 2 ? 1 : -1) * t * (16 + r * 7);
+            ctx.beginPath();
+            ctx.arc(CX, yBeam, rad + Math.sin(t * 0.6 + r) * 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * rp);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          const boardAlpha = 0.28 * A(t, 0.08, 0.48);
+          if (boardAlpha > 0) {
+            BOARD.forEach(([u, v, hue, sz]) => {
+              const [px, py] = rot(u * 1.55, v * 1.55, 0, Math.sin(t * 0.35) * 0.22 - 0.3, t * 0.18);
+              dot(CX + px, yBeam + py, hue, boardAlpha, sz, 72);
+            });
+          }
+
+          [-1, 1].forEach((dir, side) => {
+            for (let k = 0; k < 5; k++) {
+              const p = ((t * 0.45 + k * 0.2 + side * 0.1) % 1);
+              const sx = CX + dir * lerp(920, 520, p);
+              const sy = yBeam + (k - 2) * 52;
+              line([sx, sy], [sx - dir * 55, sy], "rgba(122,229,168,0.18)", 1.2);
+              glow(sx, sy, 8, k % 2 ? "103,211,255" : "255,140,66", 0.65 * Math.sin(p * Math.PI));
+            }
+          });
+
+          for (let i = 0; i < 70; i++) {
+            const r = rnd[300 + i];
+            const x = r[0] * W;
+            const y = (r[1] * H - t * (12 + r[2] * 22) + H * 10) % H;
+            dot(x, y, r[3] < 0.35 ? 24 : 196, 0.34, 1.8, 74);
+          }
+          norm();
+
+          // Beat 1 on v2: Transmission synthesis recap (stays until [->]/[Enter]/click or 60s idle)
+          if (isAutoOff) {
+            const recapA = A(t, 0.02, 0.32);
+            ctx.save();
+            ctx.globalAlpha = recapA;
+            txt("10 YEARS  ·  3 GLOBAL TEAMS  ·  ~7,000 LIVE SCREENS", CX, yBeam - 82, 17, "#67d3ff", MONO, "center", 600);
+            const pills = ["BUILD & SCALE", "OFFLINE-READY", "PRACTICAL AI", "SAFE ROLLOUTS"];
+            pills.forEach((lbl, idx) => {
+              const px = CX - 390 + idx * 260;
+              const pa = A(t, 0.08 + idx * 0.09, 0.32);
+              ctx.save();
+              ctx.globalAlpha = pa;
+              ctx.fillStyle = "rgba(13, 15, 20, 0.90)";
+              rrect(px - 108, yBeam - 22, 216, 44, 2); ctx.fill();
+              ctx.strokeStyle = idx === 0 ? "#ff6b1a" : (idx === 3 ? "#7ae5a8" : "rgba(103,211,255,0.62)");
+              ctx.lineWidth = 1.5; ctx.stroke();
+              txt(lbl, px, yBeam + 1, 15, "#ededeb", MONO, "center", 600);
+              ctx.restore();
+            });
+            const headA = A(t, 0.35, 0.42);
+            ctx.save();
+            ctx.globalAlpha = headA;
+            txt("Built end-to-end. Protected by AI. Ready to scale.", CX, yBeam + 104, 46, "#ededeb", SANS, "center", 500);
+            ctx.restore();
+            const hintA = A(t, 0.62, 0.4);
+            if (hintA > 0) {
+              ctx.save();
+              ctx.globalAlpha = hintA;
+              const blink = Math.floor(t * 2) % 2 === 0;
+              const prompt = "› press [→] or [Enter] to power off & contact" + (blink ? " ▌" : "  ");
+              txt(prompt, CX, yBeam + 170, 17, "#7ae5a8", MONO, "center", 500);
+              ctx.restore();
+            }
+            ctx.restore();
+          }
+
+          // On v1 comparison, draw original card backing
+          const cardA = A(t, 0.08, 0.55);
+          if (ver === "v1" && cardA > 0) {
+            ctx.save();
+            ctx.globalAlpha = cardA;
+            ctx.fillStyle = "rgba(13, 14, 17, 0.88)";
+            rrect(CX - 520, yBeam - 220, 1040, 440, 2);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (t >= 0.15) AudioFX.cueOnce("s7-open", () => { AudioFX.chime(440); setTimeout(() => AudioFX.chime(659.25), 110); });
+          hudBrackets();
+
+          if (isAutoOff && outroStage === "turning_off") {
+            const u = clamp((t - outroOffStart) / T_OFF_DUR);
+            crtCollapse(u);
+            if (u >= 0.94) {
+              outroStage = "contact";
+              if (!outroConsoleRevealed) revealOutroConsole();
+            }
+          } else if (!isAutoOff && !outroConsoleRevealed) {
+            outroStage = "contact";
+            revealOutroConsole();
+          }
+          if (outroPowerOff) {
+            crtCollapse(clamp(outroOffElapsed / 0.72));
+          }
+        }
+      }
+    ];
+
+    /* ---------------- Unified 8-Slide State, Version Tabs & Controls ---------------- */
+    const $ = id => document.getElementById(id);
+    let slideIdx = 0; // 0 = Slide 1 (Boot/REBOOT) .. 7 = Slide 8 (Outro)
+    let slideElapsed = 0;
+    let lastTs = null;
+    let isSliding = false;
+    let wheelLockUntil = 0;
+    let outroPowerOff = false;
+    let outroOffElapsed = 0;
+    let outroConsoleRevealed = false;
+    let outroStage = "recap"; // "recap" -> "turning_off" -> "contact"
+    let outroOffStart = 0;
+
+    function triggerOutroPowerOff() {
+      if (outroStage !== "recap") return false;
+      outroStage = "turning_off";
+      outroOffStart = slideElapsed;
+      AudioFX.tvOff();
+      $("btn-next").setAttribute("aria-label", "REBOOT");
+      return true;
+    }
+
+    function revealOutroConsole() {
+      outroStage = "contact";
+      outroConsoleRevealed = true;
+      const wrap = $("outro-wrap");
+      if (!wrap) return;
+      wrap.classList.remove("is-standby-hidden");
+      wrap.classList.remove("is-entering");
+      void wrap.offsetWidth;
+      wrap.classList.add("is-entering");
+      $("btn-next").setAttribute("aria-label", "REBOOT");
+    }
+    const slideVer = SLIDES.map(s => s.defaultVer || "v1");
+    const visited = new Set([0]);
+
+    function renderOutroDom(ver) {
+      const wrap = $("outro-wrap");
+      const eyebrow = $("outro-eyebrow");
+      const headline = $("outro-headline");
+      const avail = $("outro-avail");
+      const copy = $("outro-copy");
+      const bar = $("outro-bar");
+      const isV2 = ver === "v2";
+      wrap.classList.toggle("is-v2", isV2);
+      eyebrow.hidden = isV2;
+      avail.hidden = !isV2;
+      headline.innerHTML = isV2
+        ? "Let's build what <br /><span>your business needs</span>"
+        : "Let's build what <span>has to stay up.</span>";
+      copy.textContent = isV2
+        ? "Hands-on full-stack, AI, and systems engineering. Email me about a role on your team or help with an active project."
+        : "10 years designing web apps, cloud APIs, and self-healing systems. Available now for Senior Full-Stack, AI Systems, and Tech Lead roles.";
+
+      bar.innerHTML = "";
+      const addLink = (label, href, primary, meta = "") => {
+        const a = document.createElement("a");
+        a.className = "outro-btn" + (primary ? " primary" : "");
+        a.href = href;
+        if (href.startsWith("http")) {
+          a.target = "_blank"; a.rel = "noopener noreferrer";
+        }
+        a.innerHTML = meta ? `<span>${label}</span><span class="outro-btn-meta">${meta}</span>` : label;
+        bar.appendChild(a);
+      };
+      const addBtn = (label, fn, meta = "") => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "outro-btn";
+        b.innerHTML = meta ? `<span>${label}</span><span class="outro-btn-meta">${meta}</span>` : label;
+        b.addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); fn(b); });
+        bar.appendChild(b);
+      };
+
+      addLink("View Resume ↗", "resume.html", true, "WEB / PDF");
+      addLink("Selected Projects ↗", "projects.html", false, "CASE STUDIES");
+      if (isV2) {
+        const row = document.createElement("div");
+        row.className = "outro-email-row";
+        const mail = document.createElement("a");
+        mail.className = "outro-btn";
+        mail.href = "mailto:ping@mikoo.dev";
+        mail.innerHTML = `<span>ping@mikoo.dev</span><span class="outro-btn-meta">EMAIL</span>`;
+        const cp = document.createElement("button");
+        cp.type = "button";
+        cp.className = "outro-btn outro-copy-btn";
+        cp.setAttribute("aria-label", "Copy email address");
+        cp.textContent = "Copy";
+        cp.addEventListener("click", async e => {
+          if (e.detail > 0) e.currentTarget.blur();
+          AudioFX.click();
+          try {
+            await navigator.clipboard.writeText("ping@mikoo.dev");
+            cp.textContent = "Copied ✓";
+            cp.classList.add("is-copied");
+            setTimeout(() => { cp.textContent = "Copy"; cp.classList.remove("is-copied"); }, 1800);
+          } catch {
+            cp.textContent = "Copied";
+            setTimeout(() => { cp.textContent = "Copy"; }, 1400);
+          }
+        });
+        row.appendChild(mail);
+        row.appendChild(cp);
+        bar.appendChild(row);
+      } else {
+        addLink("ping@mikoo.dev", "mailto:ping@mikoo.dev", false);
+        addBtn("Copy Email", async b => {
+          try { await navigator.clipboard.writeText("ping@mikoo.dev"); b.textContent = "Copied!"; setTimeout(() => { b.textContent = "Copy Email"; }, 1600); }
+          catch { b.textContent = "ping@mikoo.dev"; }
+        });
+        addLink("5 Tech Gists ↗", "https://gist.github.com/msaguindang", false);
+      }
+      addBtn("REBOOT", () => goToSlide(0, 1), "POWER ON 01");
+      if (!isV2) addBtn("[P] CRT Off", () => setOutroPowerOff(true));
+    }
+
+    /* ---------------- Selected Projects Showcase & Lightbox ---------------- */
+    const PROJECTS = window.PORTFOLIO_PROJECTS || [];
+    const plbBackdrop = $("plb-backdrop");
+    let plbProject = null;
+    let plbIdx = 0;
+
+    function renderProjectLightbox() {
+      if (!plbProject) return;
+      const sc = plbProject.screens[plbIdx];
+      $("plb-title").textContent = plbProject.title;
+      $("plb-sub").textContent = `${plbProject.company} · ${plbProject.privacy}`;
+      $("plb-img").src = sc.src;
+      $("plb-img").alt = sc.title;
+      $("plb-screen-title").textContent = sc.title;
+      $("plb-screen-cap").textContent = sc.caption;
+      $("plb-counter").textContent = `${plbIdx + 1} / ${plbProject.screens.length}`;
+      const multi = plbProject.screens.length > 1;
+      $("plb-prev").hidden = !multi;
+      $("plb-next").hidden = !multi;
+      $("plb-problem").textContent = plbProject.problem;
+      $("plb-built").textContent = plbProject.built;
+      $("plb-outcome").textContent = plbProject.outcome;
+      $("plb-stack").innerHTML = plbProject.stack.map(t => `<span>${t}</span>`).join("");
+
+      const thumbsWrap = $("plb-thumbs");
+      thumbsWrap.innerHTML = "";
+      if (multi) {
+        plbProject.screens.forEach((item, i) => {
+          const tb = document.createElement("button");
+          tb.type = "button";
+          tb.className = "plb-thumb" + (item.kind === "mobile" ? " is-mobile" : "");
+          tb.setAttribute("aria-label", `View ${item.title}`);
+          tb.setAttribute("aria-current", i === plbIdx ? "true" : "false");
+          tb.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
+          tb.addEventListener("click", () => { plbIdx = i; renderProjectLightbox(); });
+          thumbsWrap.appendChild(tb);
+        });
+      }
+
+      const linksWrap = $("plb-links");
+      linksWrap.innerHTML = "";
+      plbProject.links.forEach(lk => {
+        const a = document.createElement("a");
+        a.className = "btn-flat";
+        a.href = lk.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = lk.label;
+        linksWrap.appendChild(a);
+      });
+      const allLink = document.createElement("a");
+      allLink.className = "btn-flat accent";
+      allLink.href = `projects.html#${plbProject.id}`;
+      allLink.target = "_blank";
+      allLink.rel = "noopener noreferrer";
+      allLink.textContent = "Open Full Case Study ↗";
+      linksWrap.appendChild(allLink);
+    }
+
+    let lastPlbFocus = null;
+    function openProjectLightbox(project, idx = 0) {
+      lastPlbFocus = document.activeElement;
+      plbProject = project;
+      plbIdx = idx;
+      renderProjectLightbox();
+      plbBackdrop.hidden = false;
+      $("btn-plb-close").focus();
+      AudioFX.click();
+    }
+
+    function closeProjectLightbox() {
+      plbBackdrop.hidden = true;
+      plbProject = null;
+      if (lastPlbFocus && typeof lastPlbFocus.focus === "function") lastPlbFocus.focus();
+      lastPlbFocus = null;
+    }
+
+    function buildProjectsGrid() {
+      const grid = $("proj-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      PROJECTS.forEach(proj => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "proj-card";
+        const isMob = proj.previewFrame === "mobile";
+        const isDiagram = proj.cover.endsWith(".svg");
+        const countLabel = proj.screens.length > 1 ? `${proj.screens.length} SCREENS` : "ARCHITECTURE";
+        btn.innerHTML = `
+          <div class="proj-thumb-chrome">
+            <span class="proj-chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="proj-screen-count">${countLabel}</span>
+          </div>
+          <div class="proj-thumb-box ${isMob ? "is-mobile" : ""} ${isDiagram ? "is-diagram" : ""}">
+            <img src="${proj.cover}" alt="${proj.title}" loading="lazy" />
+          </div>
+          <div class="proj-card-body">
+            <div class="proj-badge-row">
+              <span class="proj-idx">${proj.index}</span>
+              <span class="proj-priv ${proj.privacyTone}">${proj.privacy}</span>
+            </div>
+            <h3 class="proj-card-title">${proj.title}</h3>
+            <p class="proj-card-company">${proj.company}</p>
+            <p class="proj-card-desc">${proj.summary}</p>
+            <div class="proj-card-cta">
+              <span>Inspect Case Study</span>
+              <span>&nearr;</span>
+            </div>
+          </div>
+        `;
+        btn.addEventListener("click", e => {
+          if (e.detail > 0) e.currentTarget.blur();
+          openProjectLightbox(proj, 0);
+        });
+        grid.appendChild(btn);
+      });
+    }
+    buildProjectsGrid();
+
+    $("btn-plb-close").addEventListener("click", closeProjectLightbox);
+    plbBackdrop.addEventListener("click", e => { if (e.target === plbBackdrop) closeProjectLightbox(); });
+    $("plb-prev").addEventListener("click", () => {
+      if (!plbProject) return;
+      plbIdx = (plbIdx - 1 + plbProject.screens.length) % plbProject.screens.length;
+      renderProjectLightbox();
+    });
+    $("plb-next").addEventListener("click", () => {
+      if (!plbProject) return;
+      plbIdx = (plbIdx + 1) % plbProject.screens.length;
+      renderProjectLightbox();
+    });
+
+    function setOutroPowerOff(off) {
+      outroPowerOff = off;
+      outroOffElapsed = 0;
+      const wrap = $("outro-wrap");
+      const offCard = $("outro-off-card");
+      if (wrap) {
+        wrap.style.opacity = off ? "0" : "1";
+        wrap.style.pointerEvents = off ? "none" : "auto";
+      }
+      if (offCard) offCard.classList.toggle("is-visible", false);
+      if (off) AudioFX.tvOff();
+      else if (SLIDES[slideIdx].id === "outro") {
+        AudioFX.tvOn();
+        AudioFX.setPad("outro");
+      }
+    }
+
+    const indStrip = $("ind-strip");
+    const slideBtns = [];
+    SLIDES.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ind-btn";
+      b.setAttribute("aria-label", s.pill);
+      b.setAttribute("title", s.pill);
+      b.innerHTML = '<span class="ind-sq" aria-hidden="true"></span>';
+      b.addEventListener("click", e => {
+        if (e.detail > 0) e.currentTarget.blur();
+        goToSlide(i);
+      });
+      indStrip.appendChild(b);
+      slideBtns.push(b);
+    });
+
+    const SHOW_COMPARE = new URLSearchParams(window.location.search).has("compare");
+
+    function syncVerTabs() {
+      const s = SLIDES[slideIdx];
+      const curVer = slideVer[slideIdx];
+      const wrap = $("ver-tabs");
+      wrap.innerHTML = "";
+      if (!SHOW_COMPARE || !s.versions || s.versions.length <= 1) {
+        wrap.hidden = true;
+        return;
+      }
+      wrap.hidden = false;
+      s.versions.forEach(v => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ver-tab";
+        b.textContent = v.id;
+        b.title = v.label;
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", String(curVer === v.id));
+        b.addEventListener("click", e => {
+          if (e.detail > 0) e.currentTarget.blur();
+          slideVer[slideIdx] = v.id;
+          slideElapsed = 0;
+          AudioFX.enterScene(s.id);
+          syncUI(true);
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function syncUI(restartOutroAnim = false) {
+      const s = SLIDES[slideIdx];
+      const ver = slideVer[slideIdx];
+      const isBoot = s.id === "boot";
+      const isProjects = s.id === "projects";
+      const isOutro = s.id === "outro";
+
+      visited.add(slideIdx);
+      document.body.classList.toggle("is-booting", isBoot);
+      document.body.classList.toggle("is-projects", isProjects);
+      document.body.classList.toggle("is-outro", isOutro);
+      if (!isOutro && outroPowerOff) setOutroPowerOff(false);
+      $("projects-panel").classList.toggle("is-active", isProjects);
+      $("outro-panel").classList.toggle("is-active", isOutro);
+
+      if (isProjects && restartOutroAnim) {
+        const pp = $("projects-panel");
+        pp.classList.remove("is-entering");
+        void pp.offsetWidth;
+        pp.classList.add("is-entering");
+      }
+
+      if (isOutro) {
+        renderOutroDom(ver);
+        const wrap = $("outro-wrap");
+        const startRecap = ver === "v2" && !reduceMotion && slideElapsed < 60;
+        if (startRecap) {
+          outroStage = "recap";
+          outroOffStart = 0;
+          outroConsoleRevealed = false;
+          wrap.classList.remove("is-entering");
+          wrap.classList.add("is-standby-hidden");
+        } else {
+          outroStage = "contact";
+          outroOffStart = Math.max(0, slideElapsed - 2);
+          outroConsoleRevealed = true;
+          wrap.classList.remove("is-standby-hidden");
+          if (restartOutroAnim) {
+            wrap.classList.remove("is-entering");
+            void wrap.offsetWidth;
+            wrap.classList.add("is-entering");
+          }
+        }
+      }
+
+      slideBtns.forEach((b, i) => {
+        const active = i === slideIdx;
+        const past = !active && visited.has(i);
+        b.setAttribute("aria-current", active ? "true" : "false");
+        b.classList.toggle("is-visited", past);
+      });
+
+      syncVerTabs();
+
+      $("btn-prev").disabled = slideIdx === 0;
+      $("btn-prev").setAttribute("aria-label", slideIdx === 1 ? "REBOOT" : "Previous slide");
+      $("btn-next").setAttribute("aria-label", isOutro ? (outroStage === "recap" ? "Power off and show contact" : "REBOOT") : "Next slide");
+
+      // Mobile narrative card sync
+      $("mc-tag").textContent = isOutro ? "AVAILABLE FOR WORK & CONSULTATION" : "";
+      $("mc-tag").hidden = !isOutro;
+      $("mc-title").textContent =
+        s.id === "offline" && ver === "v1" ? "Web, API, and offline-first sync." :
+        s.id === "proof" && ver === "v1" ? "Proven in production." :
+        isOutro && ver === "v1" ? "Let's build what has to stay up." :
+        s.title;
+      $("mc-sub").textContent = (isOutro || isProjects) ? "" : s.sub.replace(/^\/\/\s*/, "");
+      $("mc-detail").textContent = isOutro
+        ? "Hands-on full-stack, AI, and systems engineering. Email me about a role on your team or help with an active project."
+        : s.detail;
+      $("mc-links").innerHTML = "";
+      if (isProjects) {
+        const list = document.createElement("div");
+        list.className = "mc-projects-list";
+        PROJECTS.forEach(proj => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "mc-proj-btn" + (proj.previewFrame === "mobile" ? " is-mobile" : "");
+          b.innerHTML = `<img src="${proj.cover}" alt="${proj.title}" loading="lazy" /><strong>${proj.title}</strong><span>${proj.screens.length > 1 ? proj.screens.length + " screens ↗" : "Overview ↗"}</span>`;
+          b.addEventListener("click", () => openProjectLightbox(proj, 0));
+          list.appendChild(b);
+        });
+        $("mc-links").appendChild(list);
+      } else if (isOutro) {
+        [
+          { label: "View Resume ↗", href: "resume.html", primary: true },
+          { label: "Selected Projects ↗", href: "projects.html" },
+          { label: "ping@mikoo.dev", href: "mailto:ping@mikoo.dev" },
+          { label: "Copy Email", action: "copy" },
+          { label: "REBOOT", action: "reboot" }
+        ].forEach(l => {
+          if (l.action === "reboot") {
+            const btn = document.createElement("button");
+            btn.type = "button"; btn.className = "btn-flat"; btn.textContent = l.label;
+            btn.addEventListener("click", () => goToSlide(0, 1));
+            $("mc-links").appendChild(btn);
+          } else if (l.action === "copy") {
+            const btn = document.createElement("button");
+            btn.type = "button"; btn.className = "btn-flat"; btn.textContent = "Copy";
+            btn.addEventListener("click", async () => {
+              AudioFX.click();
+              try { await navigator.clipboard.writeText("ping@mikoo.dev"); btn.textContent = "Copied ✓"; }
+              catch { btn.textContent = "Copied"; }
+              setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+            });
+            $("mc-links").appendChild(btn);
+          } else {
+            const a = document.createElement("a");
+            a.className = "btn-flat" + (l.primary ? " accent" : "");
+            a.href = l.href;
+            if (l.href.endsWith(".html")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            a.textContent = l.label;
+            $("mc-links").appendChild(a);
+          }
+        });
+      }
+    }
+
+    function animateLayerSwap(dir, setupIncoming) {
+      if (isSliding) return;
+      if (reduceMotion) { setupIncoming(); return; }
+      isSliding = true;
+      ctxOut.clearRect(0, 0, W, H);
+      ctxOut.drawImage(cv, 0, 0);
+      layerOut.hidden = false;
+      setupIncoming();
+      const offsetOut = dir > 0 ? "-100vw" : "100vw";
+      const offsetInStart = dir > 0 ? "100vw" : "-100vw";
+      layerOut.style.transition = "none"; layerOut.style.transform = "translate3d(0, 0, 0)";
+      layerMain.style.transition = "none"; layerMain.style.transform = `translate3d(${offsetInStart}, 0, 0)`;
+      void layerMain.offsetWidth;
+      const dur = "0.64s cubic-bezier(0.22, 1, 0.36, 1)";
+      layerOut.style.transition = `transform ${dur}, opacity 0.58s ease`;
+      layerMain.style.transition = `transform ${dur}`;
+      layerOut.style.transform = `translate3d(${offsetOut}, 0, 0)`; layerOut.style.opacity = "0.28";
+      layerMain.style.transform = "translate3d(0, 0, 0)";
+      setTimeout(() => {
+        layerOut.hidden = true; layerOut.style.opacity = "1"; layerMain.style.transition = "none"; isSliding = false;
+      }, 660);
+    }
+
+    function goToSlide(targetIdx, explicitDir = null) {
+      if (isSliding) return;
+      const clamped = (targetIdx + SLIDES.length) % SLIDES.length;
+      if (clamped === slideIdx && explicitDir === null) {
+        slideElapsed = 0; syncUI(true); AudioFX.enterScene(SLIDES[slideIdx].id); return;
+      }
+      const wasBoot = slideIdx === 0 && clamped !== 0;
+      if (wasBoot && !reduceMotion) glitchPost(slideElapsed, 19, 380, 0.75);
+      const dir = explicitDir !== null ? explicitDir : (clamped > slideIdx || (slideIdx === SLIDES.length - 1 && clamped === 0) ? 1 : -1);
+      animateLayerSwap(dir, () => {
+        slideIdx = clamped;
+        slideElapsed = reduceMotion ? 0 : (slideIdx === 0 ? 0.04 : 0.08);
+        syncUI(true);
+        AudioFX.enterScene(SLIDES[slideIdx].id);
+        if (slideIdx === 0) {
+          AudioFX.fired.add("boot-tv");
+          AudioFX.tvOn();
+        } else {
+          AudioFX.click();
+        }
+        SLIDES[slideIdx].render(slideElapsed, slideVer[slideIdx]);
+      });
+    }
+
+    function stepSlide(delta) {
+      if (delta < 0 && slideIdx === 0) return;
+      if (delta > 0 && SLIDES[slideIdx].id === "outro" && slideVer[slideIdx] === "v2" && !reduceMotion) {
+        if (outroStage === "recap") { triggerOutroPowerOff(); return; }
+        if (outroStage === "turning_off") { revealOutroConsole(); return; }
+      }
+      goToSlide(slideIdx + delta, delta);
+    }
+
+    function replayBoot() {
+      slideIdx = 0;
+      slideElapsed = 0;
+      syncUI(false);
+      AudioFX.enterScene("boot");
+      AudioFX.fired.add("boot-tv");
+      AudioFX.tvOn();
+    }
+
+    function fitCanvases() {
+      const box = $("viewport");
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const isSplit = vw <= 900 || (vw <= 1024 && vh > vw);
+      let scale;
+      if (isSplit) {
+        const layerEl = $("layer-main");
+        scale = Math.min((layerEl.clientWidth || vw - 28) / W, (layerEl.clientHeight || vh * 0.34) / H);
+      } else {
+        scale = Math.min((box.clientWidth || vw) / W, (box.clientHeight || vh - 94) / H);
+      }
+      [frameMain, cvOut].forEach(c => { c.style.transform = `scale(${Math.max(0.16, scale).toFixed(4)})`; });
+    }
+    window.addEventListener("resize", fitCanvases);
+    fitCanvases();
+
+    function frame(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      slideElapsed += slideIdx === 0 && reduceMotion ? 6 : dt;
+      if (outroPowerOff && SLIDES[slideIdx].id === "outro") {
+        outroOffElapsed += dt;
+        if (outroOffElapsed >= 0.72) $("outro-off-card").classList.add("is-visible");
+      }
+      SLIDES[slideIdx].render(slideElapsed, slideVer[slideIdx]);
+      requestAnimationFrame(frame);
+    }
+
+    $("btn-prev").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); stepSlide(-1); });
+    $("btn-next").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); stepSlide(1); });
+    $("btn-audio").addEventListener("click", e => {
+      if (e.detail > 0) e.currentTarget.blur();
+      const on = AudioFX.enabled && !AudioFX.userMuted;
+      if (on) { AudioFX.userMuted = true; AudioFX.stopPad(); }
+      else { AudioFX.userMuted = false; AudioFX.enabled = true; AudioFX.unlock(); AudioFX.setPad(SLIDES[slideIdx].id); AudioFX.chime(880); }
+      syncAudioBtn();
+    });
+
+    $("btn-crt-wake").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); setOutroPowerOff(false); });
+    $("btn-off-replay").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); setOutroPowerOff(false); replayBoot(); });
+
+    const backdrop = $("modal-backdrop");
+    let lastModalFocus = null;
+    function toggleModal(force) {
+      const open = typeof force === "boolean" ? force : backdrop.hidden;
+      if (open && backdrop.hidden) lastModalFocus = document.activeElement;
+      backdrop.hidden = !open;
+      if (open) $("btn-modal-close").focus();
+      else if (lastModalFocus && typeof lastModalFocus.focus === "function") {
+        lastModalFocus.focus();
+        lastModalFocus = null;
+      }
+    }
+    $("btn-overview").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); toggleModal(true); });
+    $("btn-modal-close").addEventListener("click", () => toggleModal(false));
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) toggleModal(false); });
+
+    document.addEventListener("keydown", e => {
+      if (!plbBackdrop.hidden) {
+        if (e.key === "Escape") closeProjectLightbox();
+        else if (e.key === "ArrowLeft") $("plb-prev").click();
+        else if (e.key === "ArrowRight") $("plb-next").click();
+        return;
+      }
+      if (!backdrop.hidden) { if (e.key === "Escape") toggleModal(false); return; }
+      if (e.target.closest("input, textarea")) return;
+      if ((e.key === "Enter" || e.code === "Space") && e.target.closest("a, button") && e.target.id !== "btn-next") return;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D" || e.key === "Enter" || e.code === "Space") { e.preventDefault(); stepSlide(1); }
+      else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { e.preventDefault(); stepSlide(-1); }
+      else if (e.key === "0" || e.key === "r" || e.key === "R") { replayBoot(); }
+      else if (e.key >= "1" && e.key <= "9") { goToSlide(Number(e.key) - 1); }
+      else if ((e.key === "p" || e.key === "P") && SLIDES[slideIdx].id === "outro") { setOutroPowerOff(!outroPowerOff); }
+      else if (e.key === "m" || e.key === "M") { $("btn-audio").click(); }
+      else if (e.key === "v" || e.key === "V") { toggleModal(); }
+      else if (e.key === "h" || e.key === "H") { document.body.classList.toggle("hud-hidden"); }
+    });
+
+    window.addEventListener("wheel", e => {
+      if (!backdrop.hidden || !plbBackdrop.hidden) return;
+      const now = performance.now(); if (now < wheelLockUntil) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) < 22) return;
+      wheelLockUntil = now + 700;
+      stepSlide(delta > 0 ? 1 : -1);
+    }, { passive: true });
+
+    let touchX = null;
+    window.addEventListener("touchstart", e => { if (!backdrop.hidden || !plbBackdrop.hidden || !e.touches.length) return; touchX = e.touches[0].clientX; }, { passive: true });
+    window.addEventListener("touchend", e => {
+      if (touchX === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if (Math.abs(dx) > 45) stepSlide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Clicking the CRT stage on Slide 9 triggers TV power-off (or completes reveal immediately)
+    cv.addEventListener("click", () => {
+      if (SLIDES[slideIdx].id !== "outro" || slideVer[slideIdx] !== "v2") return;
+      if (outroStage === "recap") triggerOutroPowerOff();
+      else if (outroStage === "turning_off") revealOutroConsole();
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialSlide = Number(urlParams.get("slide"));
+    if (initialSlide >= 1 && initialSlide <= SLIDES.length) {
+      slideIdx = initialSlide - 1;
+      slideElapsed = slideIdx === 0 ? 8.5 : (SLIDES[slideIdx].id === "outro" ? 0.08 : 3.2);
+      const explicitT = urlParams.get("t");
+      if (explicitT !== null && Number.isFinite(Number(explicitT)) && Number(explicitT) >= 0) {
+        slideElapsed = Number(explicitT);
+      }
+      AudioFX.activeScene = SLIDES[slideIdx].id;
+    }
+
+    syncAudioBtn();
+    syncUI(true);
+    fitCanvases();
+    document.fonts.ready.then(() => { requestAnimationFrame(frame); });
+  })();
+  </script>
+</body>
+</html>

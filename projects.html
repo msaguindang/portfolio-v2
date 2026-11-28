@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Projects — Mikoo Saguindang</title>
+  <meta name="description" content="Selected production dashboards, IoT fleet platforms, offline-first mobile systems, and AI workflows built by Mikoo Saguindang." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+
+  <style>
+    :root {
+      --bg: #08090a;
+      --surface: #111317;
+      --surface-hi: #171a20;
+      --ink: #ededeb;
+      --ink-soft: #c4cad4;
+      --ink-muted: #9a9fa8;
+      --accent: #ff6b1a;
+      --accent-soft: #ff8c42;
+      --accent-ink: #0a0908;
+      --cyan: #67d3ff;
+      --green: #7ae5a8;
+      --rule: rgba(255, 255, 255, 0.12);
+      --rule-strong: rgba(255, 255, 255, 0.24);
+      --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(28, 42, 78, 0.24), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 9, 10, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-role {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-flat {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-flat:hover {
+      border-color: var(--rule-strong);
+      background: var(--surface);
+    }
+
+    .btn-flat:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-flat.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .btn-flat.accent:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+    }
+
+    /* Main Container */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 24px 80px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 32px;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--sans);
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      padding: 7px 13px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Project Case Study Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .project-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 28px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+    }
+
+    .project-card::before,
+    .project-card::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+
+    .project-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+
+    .project-card::after {
+      right: -1px;
+      bottom: -1px;
+      border-right: 2px solid var(--cyan);
+      border-bottom: 2px solid var(--cyan);
+    }
+
+    .project-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Dark Browser & Phone Frames */
+    .screen-stage {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: #0a0c10;
+      overflow: hidden;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .screen-stage:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .screen-stage:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .chrome-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #151820;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chrome-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .chrome-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .chrome-dots span:first-child {
+      background: rgba(255, 107, 26, 0.78);
+    }
+
+    .chrome-url {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chrome-expand {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .screen-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0c0e13;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screen-viewport.is-mobile {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(103, 211, 255, 0.12), transparent 65%),
+        #0b0d12;
+      padding: 14px;
+    }
+
+    .screen-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .screen-viewport.is-mobile img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 3px solid #262b36;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .screen-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      background: #101218;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .thumb-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      flex: 0 0 92px;
+      height: 54px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+      background: #0b0d12;
+      opacity: 0.68;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .thumb-btn:hover { opacity: 1; border-color: var(--rule-strong); }
+    .thumb-btn[aria-current="true"] {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .thumb-btn.is-mobile img {
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    /* Project Narrative */
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-company {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .privacy-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+    }
+
+    .privacy-badge.amber {
+      color: var(--accent-soft);
+      border-color: rgba(255, 140, 66, 0.42);
+      background: rgba(255, 107, 26, 0.1);
+    }
+
+    .privacy-badge.cyan {
+      color: var(--cyan);
+      border-color: rgba(103, 211, 255, 0.4);
+      background: rgba(103, 211, 255, 0.09);
+    }
+
+    .privacy-badge.green {
+      color: var(--green);
+      border-color: rgba(122, 229, 168, 0.42);
+      background: rgba(122, 229, 168, 0.09);
+    }
+
+    .project-info h2 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .project-summary {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .dossier-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .dossier-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .dossier-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .dossier-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .stack-pill {
+      padding: 3px 9px;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      margin-top: 44px;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-cta h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-cta p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 7, 10, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop[hidden] { display: none; }
+
+    .lightbox-dialog {
+      width: min(1160px, 100%);
+      max-height: calc(100dvh - 32px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      overflow-y: auto;
+    }
+
+    .lightbox-head {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      background: #14171e;
+    }
+
+    .lightbox-title-wrap {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .lightbox-sub {
+      margin: 2px 0 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 160px;
+      background: #090b0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-foot {
+      flex: 0 0 auto;
+      padding: 14px 18px;
+      border-top: 1px solid var(--rule);
+      background: #101218;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 780px;
+    }
+
+    .lightbox-counter {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 920px) {
+      .project-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .brand-role { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .shell { padding: 28px 16px 56px; }
+      .topbar-inner { padding: 10px 16px; }
+      .filter-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+      .filter-btn { text-align: center; }
+      .dossier-item {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+      .lightbox-backdrop { padding: 10px; }
+      .lightbox-head { padding: 12px 14px; }
+      .lightbox-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .lightbox-foot { padding: 12px 14px; }
+    }
+
+    @media (pointer: coarse) {
+      .btn-flat, .filter-btn, .brand { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">MIKOO SAGUINDANG</span>
+        <span class="brand-role">&middot; Selected Projects</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a class="btn-flat" href="index.html">&larr; Showreel</a>
+        <a class="btn-flat" href="resume.html">Resume</a>
+        <a class="btn-flat accent" href="mailto:ping@mikoo.dev">ping@mikoo.dev</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Selected projects &amp; dashboards.</h1>
+        <p>Production dashboards, offline-first mobile apps, and AI engineering workflows. Client names and sensitive fields are redacted where work is under NDA.</p>
+      </div>
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (4)</button>
+        <button type="button" class="filter-btn" data-filter="iot" aria-pressed="false">IoT &amp; Cloud</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Mobile</button>
+        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Automation</button>
+      </div>
+    </section>
+
+    <section class="project-list" id="project-list" aria-label="Project case studies" aria-live="polite"></section>
+
+    <section class="footer-cta">
+      <div>
+        <h2>Let's build what your business needs</h2>
+        <p>Available for full-stack, AI, and systems work or technical consultation.</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn-flat accent" href="mailto:ping@mikoo.dev">Email ping@mikoo.dev</a>
+        <a class="btn-flat" href="resume.html">View Resume</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox-backdrop" id="lightbox" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="lightbox-head">
+        <div class="lightbox-title-wrap">
+          <h2 class="lightbox-title" id="lb-title"></h2>
+          <p class="lightbox-sub" id="lb-sub"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn-flat" id="lb-prev" aria-label="Previous screenshot">&larr; Prev</button>
+          <button type="button" class="btn-flat" id="lb-next" aria-label="Next screenshot">Next &rarr;</button>
+          <button type="button" class="btn-flat" id="lb-close">[Esc] Close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lb-img" src="images/projects/curated/iot-fleet-dashboard.webp" alt="Project screenshot preview" />
+      </div>
+      <div class="lightbox-foot">
+        <p class="lightbox-caption" id="lb-caption"></p>
+        <span class="lightbox-counter" id="lb-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const projects = window.PORTFOLIO_PROJECTS || [];
+      const listEl = document.getElementById("project-list");
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const lb = document.getElementById("lightbox");
+      const lbTitle = document.getElementById("lb-title");
+      const lbSub = document.getElementById("lb-sub");
+      const lbImg = document.getElementById("lb-img");
+      const lbCaption = document.getElementById("lb-caption");
+      const lbCounter = document.getElementById("lb-counter");
+      const lbPrev = document.getElementById("lb-prev");
+      const lbNext = document.getElementById("lb-next");
+      const lbClose = document.getElementById("lb-close");
+
+      const topbarEl = document.querySelector(".topbar");
+      const mainEl = document.querySelector("main");
+      let activeFilter = "all";
+      let lbProject = null;
+      let lbIdx = 0;
+      let lastFocusEl = null;
+
+      const allFilterBtn = filterBtns.find(b => b.dataset.filter === "all");
+      if (allFilterBtn) allFilterBtn.textContent = `All (${projects.length})`;
+
+      function openLightbox(project, idx) {
+        lastFocusEl = document.activeElement;
+        lbProject = project;
+        lbIdx = idx;
+        renderLightbox();
+        lb.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (topbarEl) topbarEl.inert = true;
+        if (mainEl) mainEl.inert = true;
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lb.hidden = true;
+        document.body.style.overflow = "";
+        if (topbarEl) topbarEl.inert = false;
+        if (mainEl) mainEl.inert = false;
+        lbProject = null;
+        if (lastFocusEl && typeof lastFocusEl.focus === "function") lastFocusEl.focus();
+        lastFocusEl = null;
+      }
+
+      function renderLightbox() {
+        if (!lbProject) return;
+        const sc = lbProject.screens[lbIdx];
+        lbTitle.textContent = sc.title;
+        lbSub.textContent = `${lbProject.title} · ${lbProject.company}`;
+        lbImg.src = sc.src;
+        lbImg.alt = sc.title;
+        lbCaption.textContent = sc.caption;
+        lbCounter.textContent = `${lbIdx + 1} / ${lbProject.screens.length}`;
+        const multi = lbProject.screens.length > 1;
+        lbPrev.hidden = !multi;
+        lbNext.hidden = !multi;
+      }
+
+      lbPrev.addEventListener("click", () => {
+        if (!lbProject) return;
+        lbIdx = (lbIdx - 1 + lbProject.screens.length) % lbProject.screens.length;
+        renderLightbox();
+      });
+      lbNext.addEventListener("click", () => {
+        if (!lbProject) return;
+        lbIdx = (lbIdx + 1) % lbProject.screens.length;
+        renderLightbox();
+      });
+      lbClose.addEventListener("click", closeLightbox);
+      lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener("keydown", e => {
+        if (lb.hidden) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") lbPrev.click();
+        else if (e.key === "ArrowRight") lbNext.click();
+      });
+
+      function renderProjects() {
+        listEl.innerHTML = "";
+        const visible = activeFilter === "all" ? projects : projects.filter(p => p.category === activeFilter);
+
+        visible.forEach(project => {
+          let curScreen = 0;
+          const card = document.createElement("article");
+          card.className = "project-card";
+          card.id = project.id;
+
+          const visual = document.createElement("div");
+          visual.className = "project-visual";
+
+          const stage = document.createElement("button");
+          stage.type = "button";
+          stage.className = "screen-stage";
+          stage.setAttribute("aria-label", `Inspect ${project.title} screenshots full size`);
+
+          const updateStage = () => {
+            const sc = project.screens[curScreen];
+            const isMob = sc.kind === "mobile";
+            stage.innerHTML = `
+              <div class="chrome-bar">
+                <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="chrome-url">${project.urlLabel}</span>
+                <span class="chrome-expand">EXPAND &nearr;</span>
+              </div>
+              <div class="screen-viewport ${isMob ? "is-mobile" : ""}">
+                <img src="${sc.src}" alt="${sc.title}" loading="lazy" />
+              </div>
+              <div class="screen-caption-bar">
+                <span>${sc.title}</span>
+                <span>${curScreen + 1} / ${project.screens.length}</span>
+              </div>
+            `;
+          };
+          updateStage();
+          stage.addEventListener("click", () => openLightbox(project, curScreen));
+          visual.appendChild(stage);
+
+          if (project.screens.length > 1) {
+            const strip = document.createElement("div");
+            strip.className = "thumb-strip";
+            const thumbBtns = project.screens.map((sc, i) => {
+              const tb = document.createElement("button");
+              tb.type = "button";
+              tb.className = "thumb-btn" + (sc.kind === "mobile" ? " is-mobile" : "");
+              tb.setAttribute("aria-label", `Preview ${sc.title}`);
+              tb.setAttribute("aria-current", i === 0 ? "true" : "false");
+              tb.innerHTML = `<img src="${sc.src}" alt="${sc.title}" loading="lazy" />`;
+              tb.addEventListener("click", () => {
+                curScreen = i;
+                thumbBtns.forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+                updateStage();
+              });
+              strip.appendChild(tb);
+              return tb;
+            });
+            visual.appendChild(strip);
+          }
+
+          const info = document.createElement("div");
+          info.className = "project-info";
+          info.innerHTML = `
+            <div class="project-meta-row">
+              <span class="project-company">${project.index} &middot; ${project.company}</span>
+              <span class="privacy-badge ${project.privacyTone}">${project.privacy}</span>
+            </div>
+            <h2>${project.title}</h2>
+            <p class="project-summary">${project.summary}</p>
+            <div class="dossier-blocks">
+              <div class="dossier-item">
+                <span class="dossier-label">Problem</span>
+                <p class="dossier-text">${project.problem}</p>
+              </div>
+              <div class="dossier-item">
+                <span class="dossier-label">Built</span>
+                <p class="dossier-text">${project.built}</p>
+              </div>
+              <div class="dossier-item">
+                <span class="dossier-label">Outcome</span>
+                <p class="dossier-text">${project.outcome}</p>
+              </div>
+            </div>
+            <div class="stack-row">
+              ${project.stack.map(t => `<span class="stack-pill">${t}</span>`).join("")}
+            </div>
+          `;
+
+          const linksRow = document.createElement("div");
+          linksRow.className = "project-links";
+          const inspectBtn = document.createElement("button");
+          inspectBtn.type = "button";
+          inspectBtn.className = "btn-flat accent";
+          inspectBtn.textContent = project.screens.length > 1 ? `Inspect ${project.screens.length} Screens ↗` : "Inspect Diagram ↗";
+          inspectBtn.addEventListener("click", () => openLightbox(project, curScreen));
+          linksRow.appendChild(inspectBtn);
+
+          project.links.forEach(lk => {
+            const a = document.createElement("a");
+            a.className = "btn-flat";
+            a.href = lk.href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = lk.label;
+            linksRow.appendChild(a);
+          });
+          info.appendChild(linksRow);
+
+          card.appendChild(visual);
+          card.appendChild(info);
+          listEl.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+          renderProjects();
+        });
+      });
+
+      renderProjects();
+
+      if (window.location.hash) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      }
+    })();
+  </script>
+</body>
+</html>

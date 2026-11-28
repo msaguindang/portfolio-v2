@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mikoo Saguindang — Full-Stack AI Engineer (Resume)</title>
+  <meta name="description" content="Printable and themed resume of Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+
+  <style>
+    :root {
+      --bg: #08090a;
+      --surface: #111317;
+      --surface-hi: #171a20;
+      --ink: #ededeb;
+      --ink-soft: #c4cad4;
+      --ink-muted: #9a9fa8;
+      --accent: #ff6b1a;
+      --accent-soft: #ff8c42;
+      --accent-ink: #0a0908;
+      --cyan: #67d3ff;
+      --green: #7ae5a8;
+      --rule: rgba(255, 255, 255, 0.12);
+      --rule-strong: rgba(255, 255, 255, 0.24);
+      --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(28, 42, 78, 0.22), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.58;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+
+    /* Shared Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 9, 10, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-role {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .t-btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .t-btn:hover {
+      border-color: var(--rule-strong);
+      background: var(--surface);
+    }
+
+    .t-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .t-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .t-btn.primary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .t-btn.cyan {
+      border-color: rgba(103, 211, 255, 0.42);
+      color: var(--cyan);
+      background: rgba(103, 211, 255, 0.08);
+    }
+
+    .t-btn.cyan:hover {
+      border-color: var(--cyan);
+      background: rgba(103, 211, 255, 0.16);
+    }
+
+    .page-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Resume Sheet */
+    .resume {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 38px 42px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    .resume::before,
+    .resume::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+
+    .resume::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+
+    .resume::after {
+      right: -1px; bottom: -1px;
+      border-right: 2px solid var(--cyan);
+      border-bottom: 2px solid var(--cyan);
+    }
+
+    /* Header */
+    .header {
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .name {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .headline {
+      margin: 10px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cyan);
+    }
+
+    .headline span {
+      white-space: nowrap;
+    }
+
+    .headline-lead {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .contact span,
+    .contact a {
+      white-space: nowrap;
+    }
+
+    .contact a {
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.22);
+      text-underline-offset: 3px;
+    }
+
+    .contact a:hover {
+      color: var(--ink);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      margin: 0 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+    }
+
+    /* Technical Skills */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .skill-label {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .skill-items {
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    /* Experience */
+    .job {
+      margin-bottom: 16px;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      break-inside: avoid;
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .company {
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .dates {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .role-line {
+      margin: 6px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--cyan);
+    }
+
+    .role-line span {
+      white-space: nowrap;
+    }
+
+    .bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+    }
+
+    .bullets li {
+      margin-bottom: 6px;
+      padding-left: 2px;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets li::marker {
+      color: var(--accent-soft);
+    }
+
+    /* Earlier Experience */
+    .earlier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .earlier-item {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .earlier-item strong {
+      color: var(--ink);
+    }
+
+    .earlier-role {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--cyan);
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Responsive Tablet & Mobile */
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 10px 16px; }
+      .brand-role { display: none; }
+      .page-shell { padding: 20px 14px 48px; }
+      .resume { padding: 22px 18px; }
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .job { padding: 14px; }
+      .role-line span { white-space: normal; }
+    }
+
+    @media (pointer: coarse) {
+      .t-btn, .brand { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">MIKOO SAGUINDANG</span>
+        <span class="brand-role">&middot; Resume</span>
+      </a>
+      <nav class="toolbar-actions" aria-label="Resume actions">
+        <a class="t-btn" href="index.html">&larr; Showreel</a>
+        <a class="t-btn" href="projects.html">Projects</a>
+        <a class="t-btn cyan" href="Mikoo-Saguindang-Resume-Full-Stack-AI.pdf" target="_blank" rel="noopener noreferrer">ATS PDF &nearr;</a>
+        <button type="button" class="t-btn primary" id="btn-print">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <main class="resume">
+      <header class="header">
+        <h1 class="name">Mikoo Saguindang</h1>
+        <p class="headline">
+          <span class="headline-lead">Full-Stack AI Engineer</span>
+          <span>Node.js (TypeScript)</span>
+          <span>Angular</span>
+          <span>C#/.NET</span>
+          <span>AWS</span>
+          <span>Multi-Agent AI</span>
+        </p>
+        <div class="contact">
+          <span>WhatsApp: +63 917 650 8513</span>
+          <a href="mailto:ping@mikoo.dev">ping@mikoo.dev</a>
+          <a href="https://linkedin.com/in/msaguindang" target="_blank" rel="noopener noreferrer">linkedin.com/in/msaguindang</a>
+          <a href="https://github.com/msaguindang" target="_blank" rel="noopener noreferrer">github.com/msaguindang</a>
+          <a href="https://tinyurl.com/mikoo-portfolio" target="_blank" rel="noopener noreferrer">tinyurl.com/mikoo-portfolio</a>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="summary">
+          Full-stack AI engineer and technical lead with 10 years of experience building web platforms, distributed APIs, and production LLM workflows. Currently lead a 4-engineer team operating AWS-backed cloud services and ~7,000 unattended Linux edge devices across four US time zones. Combine strong systems fundamentals—data modeling, API architecture, and observability—with LLM integrations and structured multi-agent AI workflows across Claude Code, Codex, Antigravity, and pi.dev to ship reliably and catch faults earlier.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-list">
+          <div class="skill-row">
+            <span class="skill-label">Backend &amp; APIs</span>
+            <span class="skill-items">Node.js (TypeScript), NestJS, C#/.NET 8, PHP/Laravel, REST APIs, Socket.IO</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Frontend &amp; Mobile</span>
+            <span class="skill-items">Angular, Ionic (offline-first SQLite sync), React (working knowledge)</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Databases &amp; Data</span>
+            <span class="skill-items">PostgreSQL, MySQL, IBM DB2, SQLite, TypeORM &mdash; schema design, indexing &amp; query tuning</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">AI &amp; Agentic Tools</span>
+            <span class="skill-items">Multi-agent workflows &amp; harnesses (Claude Code, Codex, Antigravity/Agy, pi.dev), verification gates, LLM API integration</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Cloud &amp; DevOps</span>
+            <span class="skill-items">AWS (Lambda, SQS, EC2, ALB, API Gateway, RDS, S3), Docker, NGINX, PM2, Linux, CI/CD (CodePipeline, GitHub, Forgejo)</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Systems &amp; Review</span>
+            <span class="skill-items">Go, C, Python (headless Linux player architecture &amp; code review), Bash, Git</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Professional Experience</h2>
+
+        <article class="job">
+          <div class="job-top">
+            <span class="company">NTV360</span>
+            <span class="dates">Jan 2021 – Present</span>
+          </div>
+          <p class="role-line">
+            <span>IoT Tech Lead (2025–Present)</span>
+            <span>Senior Software Engineer (2023–2025)</span>
+            <span>Software Engineer (2021–2023)</span>
+          </p>
+          <ul class="bullets">
+            <li>Lead architecture, delivery, and code reviews for a 4-engineer team building web dashboards, cloud APIs, and device services powering ~7,000 Raspberry Pi digital signage endpoints across US ET, CT, MT, and PT time zones.</li>
+            <li>Built a production LLM-assisted fault-detection pipeline that analyzes device logs and screen captures to surface playback and rendering errors before customers report them.</li>
+            <li>Engineered a cross-tool multi-agent AI workflow across Claude Code, Codex, Antigravity (Agy), and pi.dev—enforcing shared project conventions, separated planning/implementation/review agents, and automated verification gates across team workflows.</li>
+            <li>Diagnosed a fleet provisioning bottleneck from a legacy .NET API down to missing indexes and monolithic joins; parallelized sub-queries, tuned indexes, and offloaded provisioning workloads to AWS SQS, Lambda, and an RDS read replica.</li>
+            <li>Designed a Socket.IO-triggered, S3-hosted remote update workflow with pre-install backups, verification checks, and rollback across legacy Linux environments; standardized versioned PM2 deployments over manual server releases.</li>
+            <li>Reduced AWS API Gateway, Lambda, and database write contention by aggregating playback telemetry locally in SQLite and batching scheduled uploads instead of streaming per-interval heartbeats.</li>
+            <li>Develop and modernize C#/.NET 8, Node.js/TypeScript (NestJS, TypeORM), and Angular applications for fleet monitoring and content delivery; lead architecture and code review for a new headless Linux player.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <span class="company">Click Dealer Ltd.</span>
+            <span class="dates">Feb 2020 – Oct 2020</span>
+          </div>
+          <p class="role-line">
+            <span>Frontend Developer</span>
+            <span>Remote</span>
+          </p>
+          <ul class="bullets">
+            <li>Delivered Angular frontend features and REST API integrations for a UK car dealership management system (DMS) with a distributed Agile/Scrum engineering team.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <span class="company">Webforest Digital Solutions</span>
+            <span class="dates">Nov 2016 – Jan 2020</span>
+          </div>
+          <p class="role-line">
+            <span>Web Developer &rarr;</span>
+            <span>Full-Stack Developer &rarr;</span>
+            <span>Senior Software Engineer</span>
+          </p>
+          <ul class="bullets">
+            <li>Built a multi-branch retail POS platform (Angular admin dashboard, PHP/Laravel API, and Ionic Android tablet apps with local SQLite for offline operation and cloud sync), rolled out across regional branches.</li>
+            <li>Redesigned schemas and indexes across MySQL, PostgreSQL, and IBM DB2, cutting latency on the heaviest transactional and reporting queries by ~60%.</li>
+            <li>Developed a companion Ionic customer rewards app, an internal seminar attendance and certificate tool, and a school management system in Angular; managed Linux cloud deployments for reliable online/offline sync.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Earlier Experience</h2>
+        <div class="earlier-list">
+          <p class="earlier-item">
+            <strong>AutoGrow.co</strong> <span class="earlier-role">Web Developer (Remote), Apr 2018 – Dec 2018</span> — Maintained client web applications and managed production server deployments.
+          </p>
+          <p class="earlier-item">
+            <strong>Local Surge Media</strong> <span class="earlier-role">Frontend Developer (Remote), Apr 2016 – Oct 2016</span> — Built responsive websites for client projects.
+          </p>
+          <p class="earlier-item">
+            <strong>Philippine Integrated Learning Review Center</strong> <span class="earlier-role">Web Developer Intern, Nov 2015 – Jul 2016</span> — Built an online nursing exam grading system, cutting evaluation time by ~70%.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-row">
+          <span class="edu-degree">Bachelor of Science in Information Technology — Major in Database Systems</span>
+          <span class="dates">2012 – 2016</span>
+        </div>
+        <div class="edu-school">Mindanao State University – Iligan Institute of Technology</div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      let linkEl = null;
+      function attachPrintSheet() {
+        if (linkEl) return;
+        linkEl = document.createElement("link");
+        linkEl.rel = "stylesheet";
+        linkEl.media = "print";
+        linkEl.href = "resume-print.css";
+        document.head.appendChild(linkEl);
+      }
+      function detachPrintSheet() {
+        if (!linkEl) return;
+        linkEl.remove();
+        linkEl = null;
+      }
+      window.addEventListener("beforeprint", attachPrintSheet);
+      window.addEventListener("afterprint", detachPrintSheet);
+      document.getElementById("btn-print").addEventListener("click", function () {
+        attachPrintSheet();
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

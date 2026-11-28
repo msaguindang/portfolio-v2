@@ -1,0 +1,120 @@
+@page {
+  size: letter;
+  margin: 0.44in 0.54in;
+}
+
+html, body {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 9.4pt;
+  line-height: 1.34;
+}
+
+.page-shell {
+  max-width: none;
+  padding: 0;
+}
+
+.resume {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.header {
+  padding-bottom: 7pt;
+  border-bottom: 2px solid #1e40af !important;
+  margin-bottom: 9pt;
+}
+
+.name {
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 19pt;
+  line-height: 1.15;
+  color: #0f172a !important;
+}
+
+.headline {
+  font-size: 10pt;
+  margin-bottom: 4pt;
+  color: #1e40af !important;
+}
+
+.contact {
+  font-size: 8.5pt;
+  gap: 2pt 10pt;
+  color: #475569 !important;
+}
+
+.section {
+  margin-bottom: 9pt;
+}
+
+.section-title {
+  font-size: 8.5pt;
+  margin-bottom: 4.5pt;
+  padding-bottom: 2pt;
+  color: #1e40af !important;
+  border-bottom-color: #cbd5e1 !important;
+}
+
+.summary,
+.skill-label,
+.skill-items,
+.bullets li,
+.earlier-item strong,
+.edu-degree {
+  color: #0f172a !important;
+}
+
+.skill-row {
+  grid-template-columns: 112pt 1fr;
+  gap: 6pt;
+}
+
+.skill-label, .skill-items {
+  font-size: 9pt;
+}
+
+.job {
+  margin-bottom: 7.5pt;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.company {
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 10pt;
+  color: #0f172a !important;
+}
+
+.dates, .role-line, .earlier-item, .edu-school {
+  font-size: 8.8pt;
+  color: #475569 !important;
+}
+
+.bullets li {
+  margin-bottom: 2.2pt;
+}
+
+.bullets li::marker {
+  color: #1e40af !important;
+}
+
+.edu-degree {
+  font-size: 9.4pt;
+}
+
+a {
+  color: inherit !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+.no-print {
+  display: none !important;
+}

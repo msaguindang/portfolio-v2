@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#090a0d"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+
+  <!-- Window chrome -->
+  <rect x="36" y="32" width="1128" height="611" rx="4" fill="#101319" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <rect x="36" y="32" width="1128" height="44" rx="4" fill="#161a22"/>
+  <line x1="36" y1="76" x2="1164" y2="76" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <circle cx="62" cy="54" r="5" fill="#ff6b1a" opacity="0.85"/>
+  <circle cx="80" cy="54" r="5" fill="rgba(255,255,255,0.22)"/>
+  <circle cx="98" cy="54" r="5" fill="rgba(255,255,255,0.22)"/>
+  <text x="128" y="59" fill="#9a9fa8" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="1.2">AI ENGINEERING HARNESS &amp; WORKFLOW AUTOMATION · PUBLIC ARCHITECTURE</text>
+  <rect x="980" y="42" width="164" height="24" rx="2" fill="rgba(122,229,168,0.14)" stroke="rgba(122,229,168,0.45)" stroke-width="1"/>
+  <text x="1062" y="58" text-anchor="middle" fill="#7ae5a8" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600">PUBLIC CODE + GIST</text>
+
+  <!-- Top panel: Multi-Agent Workflow with Quality Gates -->
+  <text x="72" y="118" fill="#67d3ff" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="600" letter-spacing="1.4">01 · MULTI-AGENT ENGINEERING WORKFLOW</text>
+  <g font-family="'IBM Plex Mono', monospace">
+    <rect x="72" y="138" width="210" height="122" rx="3" fill="#0b0e14" stroke="rgba(103,211,255,0.42)" stroke-width="1.5"/>
+    <text x="92" y="168" fill="#67d3ff" font-size="13" font-weight="600">01 PLANNER</text>
+    <text x="92" y="196" fill="#ededeb" font-size="15" font-family="'IBM Plex Sans', sans-serif" font-weight="500">Scope &amp; Specs</text>
+    <text x="92" y="220" fill="#9a9fa8" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">Shared repo rules</text>
+    <text x="92" y="240" fill="#9a9fa8" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">&amp; risk classification</text>
+
+    <line x1="282" y1="199" x2="342" y2="199" stroke="#67d3ff" stroke-width="2" stroke-dasharray="6 6"/>
+    <polygon points="342,199 332,193 332,205" fill="#67d3ff"/>
+
+    <rect x="344" y="138" width="210" height="122" rx="3" fill="#0b0e14" stroke="rgba(255,140,66,0.5)" stroke-width="1.5"/>
+    <text x="364" y="168" fill="#ff8c42" font-size="13" font-weight="600">02 BUILDER</text>
+    <text x="364" y="196" fill="#ededeb" font-size="15" font-family="'IBM Plex Sans', sans-serif" font-weight="500">Isolated Edits</text>
+    <text x="364" y="220" fill="#9a9fa8" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">Targeted changes</text>
+    <text x="364" y="240" fill="#9a9fa8" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">with live test runs</text>
+
+    <line x1="554" y1="199" x2="614" y2="199" stroke="#ff8c42" stroke-width="2" stroke-dasharray="6 6"/>
+    <polygon points="614,199 604,193 604,205" fill="#ff8c42"/>
+
+    <rect x="616" y="138" width="224" height="122" rx="3" fill="#0b0e14" stroke="rgba(122,229,168,0.55)" stroke-width="1.5"/>
+    <text x="636" y="168" fill="#7ae5a8" font-size="13" font-weight="600">03 REVIEW GATE</text>
+    <text x="636" y="196" fill="#ededeb" font-size="15" font-family="'IBM Plex Sans', sans-serif" font-weight="500">Independent Check</text>
+    <text x="636" y="220" fill="#9a9fa8" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">Fresh reviewer +</text>
+    <text x="636" y="240" fill="#9a9fa8" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">security &amp; diff audit</text>
+
+    <line x1="840" y1="199" x2="900" y2="199" stroke="#7ae5a8" stroke-width="2" stroke-dasharray="6 6"/>
+    <polygon points="900,199 890,193 890,205" fill="#7ae5a8"/>
+
+    <rect x="902" y="138" width="226" height="122" rx="3" fill="rgba(122,229,168,0.08)" stroke="#7ae5a8" stroke-width="1.5"/>
+    <text x="922" y="168" fill="#7ae5a8" font-size="13" font-weight="600">✓ VERIFIED SHIP</text>
+    <text x="922" y="196" fill="#ededeb" font-size="15" font-family="'IBM Plex Sans', sans-serif" font-weight="500">Production Ready</text>
+    <text x="922" y="220" fill="#c4cad4" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">Zero unverified</text>
+    <text x="922" y="240" fill="#c4cad4" font-size="12.5" font-family="'IBM Plex Sans', sans-serif">code reaches main</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="72" y1="306" x2="1128" y2="306" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+  <!-- Bottom two panels: AI Fault Sentries + Bank Email Logger -->
+  <g>
+    <text x="72" y="348" fill="#ff8c42" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="600" letter-spacing="1.4">02 · AI FAULT SENTRIES (PRODUCTION)</text>
+    <rect x="72" y="368" width="504" height="234" rx="3" fill="#0b0e14" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+    <text x="96" y="404" fill="#ededeb" font-family="'IBM Plex Sans', sans-serif" font-size="18" font-weight="600">Automated Log &amp; Screen Inspection</text>
+    <text x="96" y="434" fill="#9a9fa8" font-family="'IBM Plex Sans', sans-serif" font-size="14.5">Continuously inspects fleet screenshots and device logs</text>
+    <text x="96" y="456" fill="#9a9fa8" font-family="'IBM Plex Sans', sans-serif" font-size="14.5">to flag black screens, stalled playback, and OS errors early.</text>
+    <rect x="96" y="486" width="456" height="90" rx="2" fill="#11151d" stroke="rgba(103,211,255,0.22)" stroke-width="1"/>
+    <text x="114" y="513" fill="#7ae5a8" font-family="'IBM Plex Mono', monospace" font-size="13">[EXAMPLE · PASS] active playback verified</text>
+    <text x="114" y="537" fill="#ff8c42" font-family="'IBM Plex Mono', monospace" font-size="13">[EXAMPLE · FLAG] stalled render loop detected</text>
+    <text x="114" y="561" fill="#67d3ff" font-family="'IBM Plex Mono', monospace" font-size="13">[TRIAGE] root cause + fix summary sent to ops</text>
+  </g>
+
+  <g>
+    <text x="612" y="348" fill="#7ae5a8" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="600" letter-spacing="1.4">03 · BANK EMAIL LOGGER (OPEN SOURCE)</text>
+    <rect x="612" y="368" width="516" height="234" rx="3" fill="#0b0e14" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+    <text x="636" y="404" fill="#ededeb" font-family="'IBM Plex Sans', sans-serif" font-size="18" font-weight="600">Zero-Touch Accounting Automation</text>
+    <text x="636" y="434" fill="#9a9fa8" font-family="'IBM Plex Sans', sans-serif" font-size="14.5">Reads bank transfer alert emails, parses amounts &amp; refs,</text>
+    <text x="636" y="456" fill="#9a9fa8" font-family="'IBM Plex Sans', sans-serif" font-size="14.5">and appends clean rows into a shared reimbursement ledger.</text>
+    <rect x="636" y="486" width="468" height="90" rx="2" fill="#11151d" stroke="rgba(122,229,168,0.25)" stroke-width="1"/>
+    <text x="654" y="516" fill="#ededeb" font-family="'IBM Plex Mono', monospace" font-size="13.5">Bank Alert Email  →  Gmail Trigger</text>
+    <text x="654" y="542" fill="#67d3ff" font-family="'IBM Plex Mono', monospace" font-size="13.5">Apps Script Parser  →  Split &amp; Dedup Check</text>
+    <text x="654" y="568" fill="#7ae5a8" font-family="'IBM Plex Mono', monospace" font-size="13.5">✓ Structured Ledger Row Logged Automatically</text>
+  </g>
+</svg>
