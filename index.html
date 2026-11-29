@@ -1669,8 +1669,25 @@
         color: var(--ink);
       }
       .mobile-card #mc-detail {
-        color: var(--ink-muted);
-        font-size: 14px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.58;
+        letter-spacing: -0.01em;
+        color: #9ba3b0;
+        margin-top: 2px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      }
+      body.is-projects .mobile-card #mc-detail,
+      body.is-outro .mobile-card #mc-detail {
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.55;
+        letter-spacing: 0;
+        color: #c4cad4;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
       }
       .mc-chips {
         display: flex;
@@ -1842,8 +1859,15 @@
         line-height: 1.5;
       }
       .mobile-card #mc-detail {
-        font-size: 13.5px;
-        line-height: 1.48;
+        font-size: 12px;
+        line-height: 1.54;
+        padding-top: 9px;
+      }
+      body.is-projects .mobile-card #mc-detail,
+      body.is-outro .mobile-card #mc-detail {
+        font-size: 14.5px;
+        line-height: 1.5;
+        padding-top: 0;
       }
       .mc-chips {
         margin-top: 4px;
@@ -1876,7 +1900,9 @@
       .mobile-card { padding: 13px 16px 15px; gap: 6px; }
       .mobile-card h2 { font-size: 20px; }
       .mobile-card p { font-size: 13.5px; line-height: 1.42; }
-      .mobile-card #mc-detail { font-size: 12.5px; }
+      .mobile-card #mc-detail { font-size: 11px; line-height: 1.46; padding-top: 6px; }
+      body.is-projects .mobile-card #mc-detail,
+      body.is-outro .mobile-card #mc-detail { font-size: 13.5px; line-height: 1.42; padding-top: 0; }
       .mc-chips { margin-top: 2px; gap: 5px; }
       .mc-chip { padding: 4px 7px; font-size: 10.5px; }
       .mc-outro-actions { gap: 7px; }
@@ -3083,20 +3109,74 @@
 
     function caption(title, sub, _kick, alpha = 1) {
       if (isSplitLayout()) return;
+      const cur = SLIDES[slideIdx];
+      const hasMeta = cur && cur.id !== "projects" && (cur.detail || (cur.chips && cur.chips.length));
       ctx.save();
       ctx.globalAlpha = alpha;
-      let titleSz = 54;
+      let titleSz = hasMeta ? 48 : 54;
       ctx.font = `500 ${titleSz}px ${SANS}`;
       const tw = ctx.measureText(title).width;
       if (tw > 1620) {
-        titleSz = Math.max(40, Math.floor(titleSz * (1620 / tw)));
+        titleSz = Math.max(38, Math.floor(titleSz * (1620 / tw)));
         ctx.font = `500 ${titleSz}px ${SANS}`;
       }
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ededeb";
-      ctx.fillText(title, CX, H - 192);
-      txt(sub, CX, H - 130, 23.5, "#b8bec8", SANS, "center", 400);
+
+      if (!hasMeta) {
+        ctx.fillText(title, CX, H - 192);
+        txt(sub, CX, H - 130, 23.5, "#b8bec8", SANS, "center", 400);
+        ctx.restore();
+        return;
+      }
+
+      // 4-tier clean editorial footer on desktop: Headline -> Lead -> Mono Detail -> Tech Stack Pills
+      ctx.fillText(title, CX, H - 228);
+
+      let subSz = 21.5;
+      ctx.font = `400 ${subSz}px ${SANS}`;
+      const sw = ctx.measureText(sub).width;
+      if (sw > 1620) subSz = Math.max(17, Math.floor(subSz * (1620 / sw)));
+      txt(sub, CX, H - 175, subSz, "#d4dae3", SANS, "center", 400);
+
+      if (cur.detail) {
+        let detSz = 15.5;
+        ctx.font = `400 ${detSz}px ${MONO}`;
+        const dw = ctx.measureText(cur.detail).width;
+        if (dw > 1640) detSz = Math.max(12.5, Number((detSz * (1640 / dw)).toFixed(1)));
+        txt(cur.detail, CX, H - 132, detSz, "#949ca8", MONO, "center", 400);
+      }
+
+      if (cur.chips && cur.chips.length) {
+        const chipFont = `500 14px ${MONO}`;
+        ctx.font = chipFont;
+        const padX = 16, chipH = 34, gap = 14;
+        const measured = cur.chips.map(ch => ({
+          ch,
+          w: Math.ceil(ctx.measureText(ch.label).width) + padX * 2
+        }));
+        const totalW = measured.reduce((sum, m) => sum + m.w, 0) + gap * (measured.length - 1);
+        let x = CX - totalW / 2;
+        const cy = H - 74;
+        measured.forEach(({ ch, w }) => {
+          const palette =
+            ch.tone === "accent"
+              ? { text: "#ff8c42", bg: "rgba(255,107,26,0.09)", border: "rgba(255,107,26,0.38)" }
+              : ch.tone === "green"
+                ? { text: "#7ae5a8", bg: "rgba(122,229,168,0.08)", border: "rgba(122,229,168,0.34)" }
+                : { text: "#67d3ff", bg: "rgba(103,211,255,0.08)", border: "rgba(103,211,255,0.32)" };
+          ctx.fillStyle = palette.bg;
+          rrect(x, cy - chipH / 2, w, chipH, 2);
+          ctx.fill();
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+          txt(ch.label, x + w / 2, cy + 0.5, 14, palette.text, MONO, "center", 500);
+          x += w + gap;
+        });
+      }
+
       ctx.restore();
     }
 
