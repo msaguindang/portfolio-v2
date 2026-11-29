@@ -1687,14 +1687,15 @@
         background: var(--surface-hi);
       }
       .stage-layer {
-        height: clamp(205px, 34dvh, 310px);
-        min-height: 205px;
-        max-height: 310px;
+        height: clamp(215px, calc(56.25vw + 10px), 275px);
+        min-height: 215px;
+        max-height: 275px;
       }
       body.is-projects .stage-layer {
-        height: clamp(128px, 19dvh, 170px);
-        min-height: 128px;
-        max-height: 170px;
+        display: none;
+      }
+      body.is-projects .deck-viewport {
+        padding-top: 12px;
       }
       .mobile-card {
         padding: 18px 18px;
@@ -1725,8 +1726,7 @@
     }
 
     @media (max-width: 680px) and (max-height: 700px) {
-      .stage-layer { height: 180px; min-height: 180px; max-height: 180px; margin-bottom: 8px; }
-      body.is-projects .stage-layer { height: 108px; min-height: 108px; max-height: 108px; }
+      .stage-layer { height: 196px; min-height: 196px; max-height: 196px; margin-bottom: 8px; }
       .mobile-card { padding: 14px 15px; gap: 7px; }
       .mobile-card h2 { font-size: 18px; }
       .mobile-card p { font-size: 13.5px; line-height: 1.45; }
@@ -2278,6 +2278,647 @@
     function isSplitLayout() {
       const vw = window.innerWidth, vh = window.innerHeight;
       return vw <= 900 || (vw <= 1024 && vh > vw);
+    }
+
+    function isPhoneCanvas() {
+      return window.innerWidth <= 680;
+    }
+
+    function drawSharedCompanyLogo(kind) {
+      const NTV_LOGO_IMG = window._NTV_LOGO_IMG || (() => {
+        const img = new Image();
+        img.src = "data:image/png;base64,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";
+        window._NTV_LOGO_IMG = img;
+        return img;
+      })();
+      if (kind === "wf") {
+        const R = 36, r = 19;
+        const v = k => { const a = -Math.PI / 2 + k * Math.PI / 3; return [Math.cos(a) * R, Math.sin(a) * R]; };
+        const pts = [0, 1, 2, 3, 4, 5].map(v);
+        const c = [0, -3];
+        const poly = (arr, fill) => {
+          ctx.beginPath(); arr.forEach((p, idx) => idx ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+          ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+        };
+        const tg = ctx.createLinearGradient(-26, -34, 24, -10);
+        tg.addColorStop(0, "#7c3aed"); tg.addColorStop(1, "#c026d3");
+        poly([pts[5], pts[0], pts[1], c], tg);
+        poly([pts[5], c, pts[3], pts[4]], "#1e3a8a");
+        poly([c, pts[1], pts[2], pts[3]], "#2563eb");
+        const ir = [0, 1, 2, 3, 4, 5].map(k => {
+          const a = -Math.PI / 2 + k * Math.PI / 3;
+          return [Math.cos(a) * r, -2 + Math.sin(a) * r];
+        });
+        poly([ir[5], ir[0], ir[1], c], "#38bdf8");
+        poly([ir[5], c, ir[3], ir[4]], "#0284c7");
+        poly([c, ir[1], ir[2], ir[3]], "#7dd3fc");
+      } else if (kind === "cd") {
+        const R = 36;
+        ctx.save();
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = -Math.PI / 2 + k * Math.PI / 3;
+          k === 0 ? ctx.moveTo(Math.cos(a) * R, Math.sin(a) * R) : ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+        }
+        ctx.closePath();
+        ctx.clip();
+        ctx.fillStyle = "#2b337e"; ctx.fillRect(-40, -40, 39, 80);
+        ctx.fillStyle = "#ea4917"; ctx.fillRect(1, -40, 39, 80);
+        ctx.fillStyle = "#0d0e11";
+        ctx.beginPath();
+        ctx.moveTo(0, -16); ctx.lineTo(25, 0); ctx.lineTo(0, 16); ctx.lineTo(-25, 0);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#0d0e11"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-4, -14); ctx.moveTo(34, -4); ctx.lineTo(4, 14); ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.save();
+        rrect(-35, -35, 70, 70, 8);
+        ctx.clip();
+        if (NTV_LOGO_IMG.complete && NTV_LOGO_IMG.naturalWidth > 0) {
+          ctx.drawImage(NTV_LOGO_IMG, -35, -35, 70, 70);
+        } else {
+          ctx.fillStyle = "#062338"; ctx.fillRect(-35, -35, 70, 70);
+        }
+        ctx.restore();
+        ctx.save();
+        rrect(-35, -35, 70, 70, 8);
+        ctx.strokeStyle = "rgba(255,140,66,0.52)"; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function mobHudBrackets() {
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 3.5;
+      [[48, 48, 1, 1], [W - 48, 48, -1, 1], [48, H - 48, 1, -1], [W - 48, H - 48, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y + dy * 48);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x + dx * 48, y);
+        ctx.stroke();
+      });
+    }
+
+    function mobWire(a, b, p, rgb, flow, t) {
+      if (p <= 0) return;
+      const e = [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
+      line(a, e, `rgba(${rgb},0.32)`, 4);
+      if (flow) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(${rgb},0.85)`;
+        ctx.lineWidth = 4.5;
+        ctx.setLineDash([18, 24]);
+        ctx.lineDashOffset = -t * 110;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(e[0], e[1]); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function renderMobileScene(s, t, ver) {
+      const id = s.id;
+      const pk = (a, b, ph, rgb) => glow(lerp(a[0], b[0], ph), lerp(a[1], b[1], ph), 36, rgb, 0.95);
+
+      if (id === "boot") {
+        bg("30,45,82");
+        if (t >= 0.05) AudioFX.cueOnce("boot-tv", () => AudioFX.tvOn());
+        const warmDur = 1.85, startAt = 1.45;
+        if (t >= startAt) {
+          const lt = t - startAt;
+          const mLines = [
+            ["» ", q => `initializing portfolio...  [${"█".repeat(Math.round(clamp(q / 1.1) * 8)).padEnd(8, "░")}]`, 210, "dim"],
+            ["mikoo > ", "about", 345, "cmd"],
+            ["› ", "Mikoo Saguindang", 480, "name"],
+            ["› ", "Full-Stack AI Engineer & Tech Lead", 605, "cyan"],
+            ["› ", "10 yrs · ~7,000 live screens", 730, "orange"],
+            ["› ", "ready · swipe or tap [›]", 870, "green"]
+          ];
+          ctx.save();
+          ctx.font = `500 56px ${MONO}`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          const step = 0.85, typeDur = 0.9;
+          const last = mLines.reduce((m, _, k) => lt >= 0.15 + k * step ? k : m, -1);
+          const x0 = 110;
+          mLines.forEach(([a, b0, y, tone], k) => {
+            const b = typeof b0 === "function" ? b0(lt) : b0;
+            const lineStart = 0.15 + k * step;
+            const rawP = clamp((lt - lineStart) / (k === 0 ? 1.05 : typeDur));
+            if (rawP <= 0) return;
+            AudioFX.cueOnce("boot-ln-" + k, () => AudioFX.tone(0.035, 620 + k * 90, "triangle", 0.024, 2800));
+            const full = a + b;
+            const len = Math.floor(rawP * full.length);
+            const shownP = a.slice(0, Math.min(len, a.length));
+            const shownB = b.slice(0, Math.max(0, len - a.length));
+            ctx.fillStyle = tone === "dim" ? "#ff8c42" : "#67d3ff";
+            ctx.fillText(shownP, x0, y);
+            const w = ctx.measureText(shownP).width;
+            ctx.fillStyle =
+              tone === "dim" ? "#b8bec8" :
+              tone === "cmd" ? "#ff8c42" :
+              tone === "cyan" ? "#67d3ff" :
+              tone === "orange" ? "#ff8c42" :
+              tone === "green" ? "#7ae5a8" : "#ededeb";
+            ctx.fillText(shownB, x0 + w, y);
+            const bw = ctx.measureText(shownB).width;
+            if (k === last && (rawP < 1 || Math.floor(lt * 2) % 2 === 0)) {
+              ctx.fillStyle = "#ff6b1a";
+              ctx.fillRect(x0 + w + bw + 18, y - 28, 24, 54);
+            }
+          });
+          ctx.restore();
+        }
+        mobHudBrackets();
+        if (t < warmDur) crtOn(clamp(t / warmDur));
+        return true;
+      }
+
+      if (id === "scale") {
+        bg("28,45,92");
+        const n1 = [340, 535], n2 = [960, 535], n3 = [1580, 535];
+        const a1 = A(t, 0.05, 0.8), a2 = A(t, 0.55, 0.5), a3 = A(t, 1.05, 0.5);
+        const bob = k => Math.sin(t * 1.1 + k * 1.4) * 14;
+
+        // Animated connecting wires + return arc
+        const w1a = [n1[0] + 225, n1[1] - 25], w1b = [n2[0] - 210, n2[1] - 25 + bob(1)];
+        mobWire(w1a, w1b, A(t, 0.45, 0.45), "255,140,66", t > 0.9, t);
+        if (t > 0.9) pk(w1a, w1b, (t * 0.58) % 1, "255,140,66");
+
+        const w2a = [n2[0] + 210, n2[1] - 25 + bob(1)], w2b = [n3[0] - 210, n3[1] - 25];
+        mobWire(w2a, w2b, A(t, 0.9, 0.45), "122,229,168", t > 1.35, t);
+        if (t > 1.35) pk(w2a, w2b, (t * 0.54 + 0.35) % 1, "122,229,168");
+
+        // Return control wire underneath
+        const w3a = [n3[0] - 190, n3[1] + 95], w3b = [n2[0] + 190, n2[1] + 95 + bob(1)];
+        mobWire(w3a, w3b, A(t, 1.25, 0.45), "103,211,255", t > 1.7, t);
+        if (t > 1.7) pk(w3a, w3b, (t * 0.46) % 1, "103,211,255");
+        const w4a = [n2[0] - 190, n2[1] + 95 + bob(1)], w4b = [n1[0] + 190, n1[1] + 95];
+        mobWire(w4a, w4b, A(t, 1.45, 0.45), "103,211,255", t > 1.9, t);
+        if (t > 1.9) pk(w4a, w4b, (t * 0.46 + 0.5) % 1, "103,211,255");
+
+        // Node 1: Bold rotating 3D point-cloud Raspberry Pi board
+        add();
+        BOARD.forEach(([u, v, hue, sz], i) => {
+          if (i % 2 === 1) return;
+          const [px, py] = rot(u * 0.88, v * 0.88, 0, Math.sin(t * 0.45) * 0.24 - 0.32, -0.5);
+          const r = rnd[i % 8000];
+          dot(lerp(n1[0] + (r[0] - 0.5) * 420, n1[0] + px, a1), lerp(n1[1] + (r[1] - 0.5) * 320, n1[1] + py, a1), hue, 0.92 * a1, sz * 2.5, 74);
+        });
+        // Node 2: Event Bus + Queue point-cloud box
+        if (a2 > 0) {
+          const cy2 = n2[1] + bob(1), sc2 = 0.72 + 0.28 * a2;
+          for (let i = 0; i < 140; i++) {
+            const ang = (i / 140) * Math.PI * 2;
+            dot(n2[0] + Math.cos(ang) * 140 * sc2, cy2 + Math.sin(ang) * 140 * sc2, i % 3 === 0 ? 24 : 196, 0.85 * a2, 5.2, 74);
+          }
+          glow(n2[0], cy2, 130, "103,211,255", 0.16 * a2);
+        }
+        // Node 3: Cloud Rack + Dashboard point-cloud
+        if (a3 > 0) {
+          const sc3 = 1.65 * (0.72 + 0.28 * a3);
+          DASH.forEach(([u, v, hue, sz], i) => {
+            if (i % 2 === 1) return;
+            dot(n3[0] + u * sc3, n3[1] + v * sc3, hue, 0.92 * a3, sz * 2.4, 74);
+          });
+        }
+        norm();
+
+        // Crisp lightning bolt emblem inside Node 2
+        if (a2 > 0) {
+          const cy2 = n2[1] + bob(1);
+          ctx.save(); ctx.globalAlpha = a2;
+          ctx.fillStyle = "rgba(13,15,20,0.82)";
+          rrect(n2[0] - 185, cy2 - 145, 370, 290, 12); ctx.fill();
+          ctx.strokeStyle = "rgba(103,211,255,0.68)"; ctx.lineWidth = 4; ctx.stroke();
+          // Lightning bolt
+          ctx.strokeStyle = "#ff8c42"; ctx.lineWidth = 8; ctx.lineJoin = "round"; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(n2[0] + 18, cy2 - 74); ctx.lineTo(n2[0] - 42, cy2 + 8); ctx.lineTo(n2[0] + 8, cy2 + 8);
+          ctx.lineTo(n2[0] - 18, cy2 + 78); ctx.lineTo(n2[0] + 44, cy2 - 8); ctx.lineTo(n2[0] - 6, cy2 - 8);
+          ctx.closePath(); ctx.stroke();
+          ctx.restore();
+          popRing(n2[0], cy2, 165, clamp((t - 0.8) / 0.6), "103,211,255");
+        }
+        if (a3 > 0) popRing(n3[0], n3[1], 175, clamp((t - 1.3) / 0.6), "122,229,168");
+
+        // Bold readable mobile labels
+        ctx.save(); ctx.globalAlpha = a1;
+        txt("01 · EDGE FLEET", n1[0], 175, 52, "#ff8c42", MONO, "center", 700);
+        txt("~7,000 SCREENS", n1[0], 895, 48, "#ededeb", MONO, "center", 600);
+        ctx.restore();
+        ctx.save(); ctx.globalAlpha = a2;
+        txt("02 · SYNC & QUEUES", n2[0], 175, 52, "#67d3ff", MONO, "center", 700);
+        txt("EVENT BUS + AWS", n2[0], 895, 48, "#c4cad4", MONO, "center", 600);
+        ctx.restore();
+        ctx.save(); ctx.globalAlpha = a3;
+        txt("03 · CLOUD & UI", n3[0], 175, 52, "#7ae5a8", MONO, "center", 700);
+        txt("API + DASHBOARD", n3[0], 895, 48, "#ededeb", MONO, "center", 600);
+        ctx.restore();
+
+        mobHudBrackets();
+        return true;
+      }
+
+      if (id === "offline") {
+        bg("20,38,76");
+        const n1 = [340, 540], n2 = [960, 540], n3 = [1580, 540];
+        const a1 = A(t, 0.05, 0.55), a2 = A(t, 0.45, 0.55), a3 = A(t, 0.85, 0.55);
+        // Smooth cycle: 0..0.42 offline buffering, 0.42..1.0 online batch sync
+        const cyc = (t * 0.22) % 1;
+        const isOnline = cyc >= 0.38;
+
+        // Wire 1->2 (dashed/amber when buffering, bright flowing cyan when syncing)
+        const w1a = [n1[0] + 225, n1[1]], w1b = [n2[0] - 215, n2[1]];
+        if (isOnline) {
+          mobWire(w1a, w1b, a2, "103,211,255", true, t * 1.4);
+          pk(w1a, w1b, (t * 0.85) % 1, "103,211,255");
+        } else {
+          line(w1a, w1b, "rgba(255,140,66,0.38)", 4, [16, 18]);
+        }
+        // Wire 2->3
+        const w2a = [n2[0] + 215, n2[1]], w2b = [n3[0] - 225, n3[1]];
+        mobWire(w2a, w2b, a3, "122,229,168", t > 1.0, t);
+        if (t > 1.0) pk(w2a, w2b, (t * 0.65) % 1, "122,229,168");
+
+        // Box 1: Edge Buffer with 3x3 live device dots + status pill
+        ctx.save(); ctx.globalAlpha = a1;
+        ctx.fillStyle = "rgba(13,15,20,0.9)";
+        rrect(n1[0] - 215, n1[1] - 190, 430, 380, 10); ctx.fill();
+        ctx.strokeStyle = isOnline ? "rgba(122,229,168,0.65)" : "rgba(255,140,66,0.75)";
+        ctx.lineWidth = 4; ctx.stroke();
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const dx = n1[0] - 96 + c * 96, dy = n1[1] - 100 + r * 72;
+            const pulse = 0.55 + 0.45 * Math.sin(t * 4 + r * 1.3 + c);
+            ctx.fillStyle = isOnline ? `rgba(122,229,168,${pulse})` : `rgba(255,140,66,${pulse})`;
+            ctx.fillRect(dx - 16, dy - 16, 32, 32);
+          }
+        }
+        ctx.fillStyle = isOnline ? "rgba(122,229,168,0.16)" : "rgba(255,140,66,0.18)";
+        rrect(n1[0] - 175, n1[1] + 95, 350, 62, 6); ctx.fill();
+        txt(isOnline ? "● ONLINE SYNC" : "◐ OFFLINE BUFFER", n1[0], n1[1] + 127, 38, isOnline ? "#7ae5a8" : "#ff8c42", MONO, "center", 700);
+        ctx.restore();
+
+        // Box 2: Compressed Delta Batch Stack
+        ctx.save(); ctx.globalAlpha = a2;
+        ctx.fillStyle = "rgba(13,15,20,0.9)";
+        rrect(n2[0] - 205, n2[1] - 190, 410, 380, 10); ctx.fill();
+        ctx.strokeStyle = "rgba(103,211,255,0.62)"; ctx.lineWidth = 4; ctx.stroke();
+        const fillCount = isOnline ? 4 : Math.min(4, Math.floor((cyc / 0.38) * 4) + 1);
+        for (let k = 0; k < 4; k++) {
+          const by = n2[1] + 85 - k * 74;
+          const active = k < fillCount;
+          ctx.fillStyle = active ? (k === 3 ? "rgba(122,229,168,0.28)" : "rgba(103,211,255,0.24)") : "rgba(255,255,255,0.04)";
+          rrect(n2[0] - 150, by - 24, 300, 48, 6); ctx.fill();
+          ctx.strokeStyle = active ? (k === 3 ? "#7ae5a8" : "#67d3ff") : "rgba(255,255,255,0.16)";
+          ctx.lineWidth = 3; ctx.stroke();
+          if (active) txt(`BATCH #0${k + 1}`, n2[0], by + 1, 34, "#ededeb", MONO, "center", 600);
+        }
+        ctx.restore();
+
+        // Box 3: Automated Fleet Analytics Chart
+        ctx.save(); ctx.globalAlpha = a3;
+        ctx.fillStyle = "rgba(13,15,20,0.9)";
+        rrect(n3[0] - 215, n3[1] - 190, 430, 380, 10); ctx.fill();
+        ctx.strokeStyle = "rgba(122,229,168,0.62)"; ctx.lineWidth = 4; ctx.stroke();
+        const bars = [0.38, 0.56, 0.48, 0.76, 0.92];
+        const pts = [];
+        bars.forEach((h, i) => {
+          const grow = A(t, 0.95 + i * 0.1, 0.55) * (0.94 + 0.06 * Math.sin(t * 2.2 + i));
+          const bh = 230 * h * grow;
+          const bx = n3[0] - 150 + i * 74, by = n3[1] + 135 - bh;
+          ctx.fillStyle = i === 4 ? "#7ae5a8" : (i === 2 ? "#ff8c42" : "#67d3ff");
+          ctx.fillRect(bx - 22, by, 44, bh);
+          pts.push([bx, by - 18]);
+        });
+        ctx.strokeStyle = "#ededeb"; ctx.lineWidth = 5;
+        ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+        ctx.restore();
+
+        txt("01 · EDGE BUFFER", n1[0], 175, 50, "#ff8c42", MONO, "center", 700);
+        txt("SQLITE LOCAL STORE", n1[0], 900, 44, "#c4cad4", MONO, "center", 600);
+        txt("02 · DELTA QUEUE", n2[0], 175, 50, "#67d3ff", MONO, "center", 700);
+        txt("COMPRESSED SYNC", n2[0], 900, 44, "#c4cad4", MONO, "center", 600);
+        txt("03 · ANALYTICS", n3[0], 175, 50, "#7ae5a8", MONO, "center", 700);
+        txt("ZERO DATA LOSS", n3[0], 900, 44, "#7ae5a8", MONO, "center", 600);
+        mobHudBrackets();
+        return true;
+      }
+
+      if (id === "ai-triage") {
+        bg("26,34,78");
+        const sx = 540;
+        const layers = [
+          { y: 295, col: "#67d3ff", rgb: "103,211,255", title: "01 · SCREEN CAPTURE", sub: "Live display inspection" },
+          { y: 540, col: "#ff8c42", rgb: "255,140,66", title: "02 · DEVICE LOGS", sub: "App & health events" },
+          { y: 785, col: "#7ae5a8", rgb: "122,229,168", title: "03 · AI SENTRY ✓", sub: "Root cause flagged early" }
+        ];
+        const rx = 380, ry = 148;
+        // Draw bottom-up isometric glowing planes
+        for (let i = 2; i >= 0; i--) {
+          const L = layers[i];
+          const ap = A(t, 0.1 + (2 - i) * 0.25, 0.55);
+          if (ap <= 0) continue;
+          const yy = L.y + Math.sin(t * 1.4 + i) * 10;
+          ctx.save(); ctx.globalAlpha = ap;
+          ctx.beginPath();
+          ctx.moveTo(sx, yy - ry); ctx.lineTo(sx + rx, yy); ctx.lineTo(sx, yy + ry); ctx.lineTo(sx - rx, yy);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(${L.rgb},0.14)`; ctx.fill();
+          ctx.strokeStyle = L.col; ctx.lineWidth = 4.5; ctx.stroke();
+          // Interior point-cloud grid
+          add();
+          for (let g = 0; g < 44; g++) {
+            const rr = rnd[1200 + i * 60 + g];
+            const u = (rr[0] - 0.5) * 1.65, v = (rr[1] - 0.5) * 1.65;
+            if (Math.abs(u) + Math.abs(v) > 0.92) continue;
+            dot(sx + u * rx, yy + v * ry, i === 0 ? 196 : (i === 1 ? 24 : 150), 0.78 * ap, 5.5, 74);
+          }
+          norm();
+          ctx.restore();
+        }
+        // Pulsing vertical laser beam piercing all 3 layers
+        const beamP = A(t, 0.65, 0.6);
+        if (beamP > 0) {
+          add();
+          line([sx, 295], [sx, lerp(295, 785, beamP)], "rgba(122,229,168,0.92)", 7);
+          const scanY = lerp(295, 785, (t * 0.6) % 1);
+          glow(sx, scanY, 68, "122,229,168", 0.95);
+          glow(sx, 785, 115, "122,229,168", 0.55 * beamP);
+          norm();
+          popRing(sx, 785, 75, (t * 0.65) % 1, "122,229,168");
+        }
+        // Right-hand readable callout cards + leader lines
+        layers.forEach((L, i) => {
+          const ap = A(t, 0.25 + i * 0.28, 0.45);
+          if (ap <= 0) return;
+          ctx.save(); ctx.globalAlpha = ap;
+          line([sx + rx - 14, L.y], [1030, L.y], `rgba(${L.rgb},0.55)`, 3.5, [12, 10]);
+          ctx.fillStyle = L.col; ctx.beginPath(); ctx.arc(1030, L.y, 10, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(13,15,20,0.88)";
+          rrect(1055, L.y - 82, 765, 164, 8); ctx.fill();
+          ctx.strokeStyle = `rgba(${L.rgb},0.62)`; ctx.lineWidth = 3.5; ctx.stroke();
+          txt(L.title, 1095, L.y - 24, 48, L.col, MONO, "left", 700);
+          txt(L.sub, 1095, L.y + 38, 42, "#ededeb", SANS, "left", 500);
+          ctx.restore();
+        });
+        mobHudBrackets();
+        return true;
+      }
+
+      if (id === "agents") {
+        bg("22,36,74");
+        const nodes = [
+          { x: 350, y: 345, label: "PLANNER", sub: "Scope & Spec", col: "#ff8c42", rgb: "255,140,66", hue: 24 },
+          { x: 960, y: 345, label: "BUILDER", sub: "Isolated Code", col: "#67d3ff", rgb: "103,211,255", hue: 196 },
+          { x: 1570, y: 345, label: "REVIEWER", sub: "Verify & Gate", col: "#7ae5a8", rgb: "122,229,168", hue: 150 }
+        ];
+        // Connecting wires
+        mobWire([nodes[0].x + 175, 345], [nodes[1].x - 175, 345], A(t, 0.35, 0.45), "255,140,66", t > 0.8, t);
+        if (t > 0.8) pk([nodes[0].x + 175, 345], [nodes[1].x - 175, 345], (t * 0.62) % 1, "255,140,66");
+        mobWire([nodes[1].x + 175, 345], [nodes[2].x - 175, 345], A(t, 0.75, 0.45), "122,229,168", t > 1.2, t);
+        if (t > 1.2) pk([nodes[1].x + 175, 345], [nodes[2].x - 175, 345], (t * 0.62 + 0.4) % 1, "122,229,168");
+
+        nodes.forEach((n, i) => {
+          const ap = A(t, 0.08 + i * 0.25, 0.5);
+          if (ap <= 0) return;
+          add();
+          for (let d = 0; d < 64; d++) {
+            const ang = t * (i % 2 ? -0.5 : 0.5) + (d / 64) * Math.PI * 2;
+            const rad = 148 + Math.sin(t * 2 + d * 0.6) * 10;
+            dot(n.x + Math.cos(ang) * rad, n.y + Math.sin(ang) * rad, n.hue, 0.82 * ap, 6, 74);
+          }
+          glow(n.x, n.y, 145, n.rgb, 0.18 * ap);
+          norm();
+          ctx.save(); ctx.globalAlpha = ap;
+          ctx.fillStyle = "rgba(13,15,20,0.88)";
+          ctx.beginPath(); ctx.arc(n.x, n.y, 132, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = n.col; ctx.lineWidth = 4; ctx.stroke();
+          txt(`0${i + 1}`, n.x, n.y - 44, 42, n.col, MONO, "center", 700);
+          txt(n.label, n.x, n.y + 18, 44, "#ededeb", MONO, "center", 700);
+          txt(n.sub, n.x, 565, 42, "#c4cad4", SANS, "center", 500);
+          ctx.restore();
+        });
+
+        // Bottom Quality Gates verification strip
+        const gates = ["✓ CODE CHECKS", "✓ AUTO TESTS", "✓ PEER REVIEW"];
+        ctx.save();
+        txt("AUTOMATED QUALITY GATES", CX, 695, 42, "#ff8c42", MONO, "center", 700);
+        gates.forEach((g, i) => {
+          const ga = A(t, 0.85 + i * 0.24, 0.4);
+          if (ga <= 0) return;
+          const gx = 120 + i * 575;
+          ctx.globalAlpha = ga;
+          ctx.fillStyle = "rgba(122,229,168,0.12)";
+          rrect(gx, 760, 530, 155, 10); ctx.fill();
+          ctx.strokeStyle = "rgba(122,229,168,0.72)"; ctx.lineWidth = 4; ctx.stroke();
+          txt(g, gx + 265, 840, 44, "#7ae5a8", MONO, "center", 700);
+        });
+        ctx.restore();
+        mobHudBrackets();
+        return true;
+      }
+
+      if (id === "automation") {
+        bg("22,38,76");
+        // Top 4-step pipeline strip
+        const steps = ["✓ BUILD", "✓ BACKUP", "● PILOT", "VERIFY"];
+        steps.forEach((st, i) => {
+          const sx = 120 + i * 440;
+          const sa = A(t, 0.05 + i * 0.18, 0.4);
+          if (i < 3) mobWire([sx + 365, 195], [sx + 440, 195], sa, "103,211,255", true, t);
+          ctx.save(); ctx.globalAlpha = sa;
+          ctx.fillStyle = i === 2 ? "rgba(255,107,26,0.18)" : "rgba(13,15,20,0.9)";
+          rrect(sx, 130, 365, 130, 8); ctx.fill();
+          ctx.strokeStyle = i === 2 ? "#ff6b1a" : "rgba(103,211,255,0.65)"; ctx.lineWidth = 4; ctx.stroke();
+          txt(st, sx + 182, 197, 46, i === 2 ? "#ff8c42" : "#ededeb", MONO, "center", 700);
+          ctx.restore();
+        });
+
+        // Main rollout -> health probe -> expand/rollback split
+        const pilot = [330, 650], probe = [910, 650], exp = [1530, 495], rb = [1530, 825];
+        mobWire([pilot[0] + 210, pilot[1]], [probe[0] - 150, probe[1]], A(t, 0.45, 0.45), "103,211,255", t > 0.9, t);
+        if (t > 0.9) pk([pilot[0] + 210, pilot[1]], [probe[0] - 150, probe[1]], (t * 0.6) % 1, "103,211,255");
+
+        mobWire([probe[0] + 145, probe[1] - 42], [exp[0] - 255, exp[1]], A(t, 0.85, 0.45), "122,229,168", t > 1.3, t);
+        if (t > 1.3) pk([probe[0] + 145, probe[1] - 42], [exp[0] - 255, exp[1]], (t * 0.58) % 1, "122,229,168");
+
+        mobWire([probe[0] + 145, probe[1] + 42], [rb[0] - 255, rb[1]], A(t, 1.0, 0.45), "255,140,66", t > 1.45, t);
+        if (t > 1.45) pk([probe[0] + 145, probe[1] + 42], [rb[0] - 255, rb[1]], (t * 0.5 + 0.4) % 1, "255,140,66");
+
+        // Pilot cluster card
+        ctx.save(); ctx.globalAlpha = A(t, 0.2, 0.45);
+        ctx.fillStyle = "rgba(13,15,20,0.9)";
+        rrect(pilot[0] - 205, pilot[1] - 195, 410, 390, 10); ctx.fill();
+        ctx.strokeStyle = "rgba(103,211,255,0.62)"; ctx.lineWidth = 4; ctx.stroke();
+        txt("PILOT WAVE", pilot[0], pilot[1] - 125, 44, "#67d3ff", MONO, "center", 700);
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const p = 0.5 + 0.5 * Math.sin(t * 3.5 + r + c);
+            ctx.fillStyle = `rgba(122,229,168,${p})`;
+            ctx.fillRect(pilot[0] - 102 + c * 84, pilot[1] - 50 + r * 74, 36, 36);
+          }
+        }
+        ctx.restore();
+
+        // Health Probe hexagon
+        ctx.save(); ctx.translate(probe[0], probe[1]); ctx.globalAlpha = A(t, 0.55, 0.45);
+        hexPath(142, t * 0.22);
+        ctx.fillStyle = "rgba(103,211,255,0.12)"; ctx.fill();
+        ctx.strokeStyle = "#67d3ff"; ctx.lineWidth = 5; ctx.stroke();
+        txt("HEALTH", 0, -24, 42, "#ededeb", MONO, "center", 700);
+        txt("PROBE", 0, 30, 42, "#67d3ff", MONO, "center", 700);
+        ctx.restore();
+        popRing(probe[0], probe[1], 145, (t * 0.55) % 1, "103,211,255");
+
+        // Outcome 1: Healthy -> Fleet Expand
+        ctx.save(); ctx.globalAlpha = A(t, 0.95, 0.45);
+        ctx.fillStyle = "rgba(122,229,168,0.12)";
+        rrect(exp[0] - 250, exp[1] - 125, 520, 250, 10); ctx.fill();
+        ctx.strokeStyle = "#7ae5a8"; ctx.lineWidth = 4.5; ctx.stroke();
+        txt("✓ HEALTHY", exp[0] + 10, exp[1] - 42, 46, "#7ae5a8", MONO, "center", 700);
+        txt("EXPAND FLEET-WIDE", exp[0] + 10, exp[1] + 34, 42, "#ededeb", MONO, "center", 600);
+        ctx.restore();
+
+        // Outcome 2: Fault -> Auto-Rollback
+        ctx.save(); ctx.globalAlpha = A(t, 1.1, 0.45);
+        ctx.fillStyle = "rgba(255,140,66,0.12)";
+        rrect(rb[0] - 250, rb[1] - 125, 520, 250, 10); ctx.fill();
+        ctx.strokeStyle = "#ff8c42"; ctx.lineWidth = 4.5; ctx.stroke();
+        txt("↺ FAULT DETECTED", rb[0] + 10, rb[1] - 42, 44, "#ff8c42", MONO, "center", 700);
+        txt("AUTO-ROLLBACK", rb[0] + 10, rb[1] + 34, 44, "#ededeb", MONO, "center", 600);
+        ctx.restore();
+
+        mobHudBrackets();
+        return true;
+      }
+
+      if (id === "proof") {
+        bg("25,45,86");
+        const cos = [
+          { x: 350, era: "2016 – 2020", name: "Webforest", role: "Full-Stack · POS", kind: "wf", col: "#38bdf8", rgb: "56,189,248" },
+          { x: 960, era: "2020", name: "Click Dealer", role: "UK DMS Frontend", kind: "cd", col: "#ff8c42", rgb: "255,140,66" },
+          { x: 1570, era: "2021 – NOW", name: "NTV360", role: "IoT Tech Lead", kind: "ntv", col: "#7ae5a8", rgb: "122,229,168" }
+        ];
+        // Bottom glowing timeline rail
+        const railY = 935;
+        mobWire([350, railY], [1570, railY], A(t, 0.15, 0.8), "103,211,255", t > 0.9, t);
+        if (t > 0.9) pk([350, railY], [1570, railY], (t * 0.35) % 1, "122,229,168");
+
+        const cw = 540, ch = 680, cy = 485;
+        cos.forEach((c, i) => {
+          const ap = A(t, 0.1 + i * 0.3, 0.5);
+          if (ap <= 0) return;
+          if (t >= 0.28 + i * 0.3) AudioFX.cueOnce("s7-co-" + i, () => AudioFX.chime([523.25, 659.25, 880][i]));
+          const left = c.x - cw / 2, top = cy - ch / 2;
+          ctx.save(); ctx.globalAlpha = ap;
+          ctx.fillStyle = "rgba(13,14,17,0.92)";
+          rrect(left, top, cw, ch, 10); ctx.fill();
+          ctx.strokeStyle = `rgba(${c.rgb},0.72)`; ctx.lineWidth = 4.5; ctx.stroke();
+
+          txt(c.era, c.x, top + 74, 44, c.col, MONO, "center", 700);
+          ctx.save();
+          ctx.translate(c.x, top + 255);
+          ctx.scale(2.45, 2.45);
+          drawSharedCompanyLogo(c.kind);
+          ctx.restore();
+
+          txt(c.name, c.x, top + 465, 58, "#ededeb", SANS, "center", 600);
+          line([left + 55, top + 530], [left + cw - 55, top + 530], "rgba(255,255,255,0.16)", 3);
+          txt(c.role, c.x, top + 595, 42, c.col, MONO, "center", 600);
+
+          // Timeline node connector
+          line([c.x, top + ch], [c.x, railY], `rgba(${c.rgb},0.55)`, 3.5);
+          ctx.fillStyle = c.col; ctx.beginPath(); ctx.arc(c.x, railY, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+        mobHudBrackets();
+        return true;
+      }
+
+      if (id === "outro") {
+        const yBeam = CY;
+        const isAutoOff = ver === "v2" && !reduceMotion;
+        const T_AUTO_IDLE = 60.0, T_OFF_DUR = 0.72;
+        if (isAutoOff && outroStage === "recap" && t >= T_AUTO_IDLE) triggerOutroPowerOff();
+        if (isAutoOff && outroStage === "contact") {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H);
+          const afterglow = clamp(1 - (t - (outroOffStart + T_OFF_DUR)) / 0.9);
+          if (afterglow > 0) {
+            add(); glow(CX, CY, 220 * afterglow + 36, "255,140,66", 0.4 * afterglow); norm();
+          }
+          const g = ctx.createRadialGradient(CX, CY, 120, CX, CY, 1180);
+          g.addColorStop(0, "rgba(24,36,64,0.18)"); g.addColorStop(1, "rgba(8,9,10,0)");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          mobHudBrackets();
+          if (!outroConsoleRevealed) revealOutroConsole();
+          return true;
+        }
+        bg("20,30,68");
+        const beamOpen = A(t, 0.04, 0.5);
+        add();
+        const g = ctx.createLinearGradient(0, yBeam, W, yBeam);
+        g.addColorStop(0, "rgba(103,211,255,0)");
+        g.addColorStop(0.5, `rgba(103,211,255,${0.2 * beamOpen})`);
+        g.addColorStop(1, "rgba(103,211,255,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, yBeam - 220, W, 440);
+        [360, 520].forEach((rad, r) => {
+          ctx.save();
+          ctx.strokeStyle = `rgba(255,255,255,${(0.16 - r * 0.04) * beamOpen})`;
+          ctx.lineWidth = 3; ctx.setLineDash([20, 26]);
+          ctx.lineDashOffset = (r % 2 ? 1 : -1) * t * 26;
+          ctx.beginPath(); ctx.arc(CX, yBeam, rad, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        });
+        BOARD.forEach(([u, v, hue, sz], i) => {
+          if (i % 3 !== 0) return;
+          const [px, py] = rot(u * 1.45, v * 1.45, 0, Math.sin(t * 0.35) * 0.22 - 0.3, t * 0.18);
+          dot(CX + px, yBeam + py, hue, 0.32 * beamOpen, sz * 2.2, 72);
+        });
+        norm();
+
+        // Crisp mobile recap text
+        ctx.save(); ctx.globalAlpha = A(t, 0.05, 0.35);
+        txt("10 YRS  ·  3 TEAMS  ·  ~7,000 SCREENS", CX, 190, 50, "#67d3ff", MONO, "center", 700);
+        const pills = [
+          ["BUILD & SCALE", "#ff6b1a"],
+          ["OFFLINE-READY", "#67d3ff"],
+          ["PRACTICAL AI", "#67d3ff"],
+          ["SAFE ROLLOUTS", "#7ae5a8"]
+        ];
+        pills.forEach(([lbl, col], idx) => {
+          const px = idx % 2 === 0 ? CX - 385 : CX + 385;
+          const py = idx < 2 ? 365 : 520;
+          ctx.fillStyle = "rgba(13,15,20,0.92)";
+          rrect(px - 335, py - 56, 670, 112, 8); ctx.fill();
+          ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
+          txt(lbl, px, py + 2, 48, "#ededeb", MONO, "center", 700);
+        });
+        txt("Built end-to-end. Ready to scale.", CX, 735, 76, "#ededeb", SANS, "center", 600);
+        const blink = Math.floor(t * 2) % 2 === 0;
+        txt("› tap [›] to power off display" + (blink ? " ▌" : "  "), CX, 885, 48, "#7ae5a8", MONO, "center", 600);
+        ctx.restore();
+
+        if (t >= 0.15) AudioFX.cueOnce("s7-open", () => { AudioFX.chime(440); setTimeout(() => AudioFX.chime(659.25), 110); });
+        mobHudBrackets();
+        if (isAutoOff && outroStage === "turning_off") {
+          const u = clamp((t - outroOffStart) / T_OFF_DUR);
+          crtCollapse(u);
+          if (u >= 0.94) {
+            outroStage = "contact";
+            if (!outroConsoleRevealed) revealOutroConsole();
+          }
+        }
+        return true;
+      }
+
+      return false;
+    }
+
+    function renderActiveSlide(s, t, ver) {
+      if (isPhoneCanvas() && renderMobileScene(s, t, ver)) return;
+      s.render(t, ver);
     }
 
     function caption(title, sub, _kick, alpha = 1) {
@@ -4433,7 +5074,7 @@
         } else {
           AudioFX.click();
         }
-        SLIDES[slideIdx].render(slideElapsed, slideVer[slideIdx]);
+        renderActiveSlide(SLIDES[slideIdx], slideElapsed, slideVer[slideIdx]);
       });
     }
 
@@ -4460,7 +5101,13 @@
       const vw = window.innerWidth, vh = window.innerHeight;
       const isSplit = vw <= 900 || (vw <= 1024 && vh > vw);
       let transform;
-      if (isSplit) {
+      if (isPhoneCanvas()) {
+        const layerEl = $("layer-main");
+        const lw = layerEl.clientWidth || vw;
+        const lh = Math.max(180, (layerEl.clientHeight || 225) - 10);
+        const scale = Math.max(0.16, Math.min(lw / W, lh / H));
+        transform = `scale(${scale.toFixed(4)})`;
+      } else if (isSplit) {
         const layerEl = $("layer-main");
         const lw = layerEl.clientWidth || vw;
         const lh = layerEl.clientHeight || vh * 0.34;
@@ -4493,7 +5140,7 @@
         outroOffElapsed += dt;
         if (outroOffElapsed >= 0.72) $("outro-off-card").classList.add("is-visible");
       }
-      SLIDES[slideIdx].render(slideElapsed, slideVer[slideIdx]);
+      renderActiveSlide(SLIDES[slideIdx], slideElapsed, slideVer[slideIdx]);
       requestAnimationFrame(frame);
     }
 
