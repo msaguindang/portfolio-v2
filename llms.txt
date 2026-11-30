@@ -1,0 +1,37 @@
+# Mikoo Saguindang
+
+> Full-Stack AI Engineer & Technical Lead with 10 years of experience building web platforms, distributed cloud APIs, multi-agent AI workflows, and production IoT fleets powering ~7,000 live Linux screens across four US time zones.
+
+Mikoo Saguindang currently leads a 4-engineer IoT team at NTV360, combining full-stack systems architecture (Node.js/TypeScript, NestJS, Angular, C#/.NET 8, AWS, PostgreSQL, SQLite) with production LLM fault-detection pipelines and quality-gated multi-agent development workflows. Available for full-stack, AI, and systems engineering roles or technical consultation.
+
+## Primary Pages
+
+- [Portfolio Showreel](https://mikoo.dev/): Interactive 9-slide engineering overview covering full-stack architecture, offline telemetry, AI fault sentries, multi-agent workflows, staged rollouts, and selected projects.
+- [Selected Projects & Q&A Terminal](https://mikoo.dev/projects.html): Detailed NDA-safe case studies with live dashboard screenshots, architecture breakdowns, and an interactive terminal Q&A brief.
+- [Web Resume](https://mikoo.dev/resume.html): Complete 10-year work history, technical skills, and education (with print stylesheet).
+- [ATS Resume (PDF)](https://mikoo.dev/Mikoo-Saguindang-Resume-Full-Stack-AI.pdf): Downloadable PDF resume.
+- [Complete Plain-Text Dossier](https://mikoo.dev/llms-full.txt): Full unabridged profile, project case studies, experience timeline, and Q&A reference formatted for answer engines.
+
+## Featured Case Studies
+
+- [Digital Signage IoT Fleet Platform (NTV360)](https://mikoo.dev/projects.html#iot-signage): Management dashboards, Socket.IO command channels, local SQLite telemetry batching, AI fault sentries, and staged remote rollouts across ~7,000 Raspberry Pi screens.
+- [Automotive Dealership & Finance Platform (Click Dealer Ltd.)](https://mikoo.dev/projects.html#automotive-dealer): Responsive Angular buyer flow, live PCP/HP finance calculator, and part-exchange valuation integrated with UK dealership REST APIs.
+- [Offline-First Multi-Branch Retail POS (Webforest Digital)](https://mikoo.dev/projects.html#retail-pos-sync): Ionic/Angular tablet POS and manager companion backed by local SQLite sync and PHP/Laravel APIs across regional branches.
+- [AI Engineering Harness & Business Automation](https://mikoo.dev/projects.html#ai-workflows-automation): Multi-agent planner/builder/reviewer workflow with automated verification gates, production IoT LLM sentries, and open-source email-to-ledger accounting automation.
+
+## Public Code & Technical Write-Ups
+
+- [GitHub Profile](https://github.com/msaguindang): Open-source repositories and engineering work.
+- [Bank Email Reimbursement Logger (GitHub)](https://github.com/msaguindang/bank-email-reimbursement-logger): Google Apps Script parser automating bank transfer alert logging into shared spreadsheets.
+- [Edge Telemetry Batching (Gist)](https://gist.github.com/msaguindang/5e3e035af31bd3edb669e83d51e4e225): Local SQLite delta aggregation and compressed scheduled batch sync to cut cloud write contention.
+- [Resilient Legacy Linux Updates (Gist)](https://gist.github.com/msaguindang/d2c68b64bd8d1aa805098c02e05c749f): Staged remote rollout architecture with pre-install backups, health probes, and automatic rollback.
+- [Fleet DB Bottleneck Diagnosis (Gist)](https://gist.github.com/msaguindang/ef1329ac87d16d59b54bef38ddacf048): Diagnosing legacy .NET API and database bottlenecks via query parallelization, indexing, SQS/Lambda offload, and read replicas.
+- [Multi-Agent AI Dev Harness (Gist)](https://gist.github.com/msaguindang/cc81856706eac45240961ca931aabfb7): Cross-tool engineering harness enforcing separated planning, implementation, independent review, and verification gates.
+- [Update Status Log Schema (Gist)](https://gist.github.com/msaguindang/93cfac5b127c948685e1942a15b6cf78): Structured rollout audit logging design for distributed edge fleets.
+
+## Contact & Profiles
+
+- Email: ping@mikoo.dev
+- LinkedIn: https://linkedin.com/in/msaguindang
+- GitHub: https://github.com/msaguindang
+- Website: https://mikoo.dev/

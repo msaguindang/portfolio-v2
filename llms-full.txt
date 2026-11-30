@@ -1,0 +1,127 @@
+# Mikoo Saguindang — Full-Stack AI Engineer & Technical Lead
+
+Canonical URL: https://mikoo.dev/
+Email: ping@mikoo.dev
+GitHub: https://github.com/msaguindang
+LinkedIn: https://linkedin.com/in/msaguindang
+Resume (Web): https://mikoo.dev/resume.html
+Resume (PDF): https://mikoo.dev/Mikoo-Saguindang-Resume-Full-Stack-AI.pdf
+Projects: https://mikoo.dev/projects.html
+
+---
+
+## Executive Summary
+
+Mikoo Saguindang is a Full-Stack AI Engineer and Technical Lead with 10 years of experience building web platforms, distributed cloud APIs, offline-first mobile applications, and production LLM workflows. He currently leads a 4-engineer IoT team at NTV360 operating AWS-backed cloud services and ~7,000 unattended Raspberry Pi Linux screens across four US time zones (ET, CT, MT, PT).
+
+His work combines core systems engineering—data modeling, query optimization, resilient deployment pipelines, and observability—with LLM fault-detection pipelines and quality-gated multi-agent engineering harnesses across Claude Code, Codex, Antigravity (Agy), and pi.dev.
+
+---
+
+## Technical Stack
+
+- **Backend & APIs:** Node.js (TypeScript), NestJS, C# / .NET 8, PHP / Laravel, REST APIs, Socket.IO
+- **Frontend & Mobile:** Angular, Ionic (offline-first SQLite sync), React (working knowledge)
+- **Databases & Data:** PostgreSQL, MySQL, IBM DB2, SQLite, TypeORM (schema design, indexing, query tuning)
+- **AI & Agentic Systems:** Multi-agent workflows & harnesses (Claude Code, Codex, Antigravity/Agy, pi.dev), automated verification gates, production LLM API integrations (OpenAI API)
+- **Cloud & DevOps:** AWS (Lambda, SQS, EC2, ALB, API Gateway, RDS, S3), Docker, NGINX, PM2, Linux, CI/CD (CodePipeline, GitHub, Forgejo)
+- **Systems & Review:** Go, C, Python (headless Linux player architecture and code review), Bash, Git
+
+---
+
+## Work Experience
+
+### NTV360 (Jan 2021 – Present)
+Roles: IoT Tech Lead (2025–Present) | Senior Software Engineer (2023–2025) | Software Engineer (2021–2023)
+
+- Lead architecture, delivery, and code reviews for a 4-engineer team building web dashboards, cloud APIs, and device services powering ~7,000 Raspberry Pi digital signage endpoints across US ET, CT, MT, and PT time zones.
+- Built a production LLM-assisted fault-detection pipeline analyzing device logs and screen captures to surface playback and rendering errors before customers report them.
+- Engineered a cross-tool multi-agent AI workflow across Claude Code, Codex, Antigravity (Agy), and pi.dev with shared project conventions, separated planning/implementation/review roles, and automated verification gates.
+- Diagnosed a fleet provisioning bottleneck from a legacy .NET API down to missing indexes and monolithic joins; parallelized sub-queries, tuned indexes, and offloaded provisioning workloads to AWS SQS, Lambda, and an RDS read replica.
+- Designed a Socket.IO-triggered, S3-hosted remote update workflow with pre-install backups, verification checks, and automatic rollback across legacy Linux environments; standardized versioned PM2 deployments.
+- Reduced AWS API Gateway, Lambda, and database write contention by aggregating playback telemetry locally in SQLite and batching scheduled uploads instead of streaming per-interval heartbeats.
+- Develop and modernize C#/.NET 8, Node.js/TypeScript (NestJS, TypeORM), and Angular applications for fleet monitoring and content delivery; lead architecture and code review for a new headless Linux player.
+
+### Click Dealer Ltd. (Feb 2020 – Oct 2020)
+Role: Frontend Developer (Remote)
+
+- Delivered Angular frontend features and REST API integrations for a UK car dealership management system (DMS) within a distributed Agile/Scrum engineering team, including multi-step vehicle buying flows, interactive PCP/HP finance calculators, and part-exchange valuation.
+
+### Webforest Digital Solutions (Nov 2016 – Jan 2020)
+Roles: Web Developer -> Full-Stack Developer -> Senior Software Engineer
+
+- Built a multi-branch retail POS platform (Angular admin dashboard, PHP/Laravel API, Ionic Android tablet apps with local SQLite for offline operation and background cloud sync), scaling from 4 pilot branches to multi-region operations across Luzon and Visayas.
+- Redesigned database schemas and indexes across MySQL, PostgreSQL, and IBM DB2, cutting latency on the heaviest transactional and reporting queries by ~60%.
+- Developed a companion Ionic customer rewards app, an internal seminar attendance and certificate tool, and a school management system in Angular; managed Linux cloud deployments.
+
+### Earlier Experience
+
+- **AutoGrow.co** — Web Developer (Remote), Apr 2018 – Dec 2018: Maintained client web applications and production server deployments.
+- **Local Surge Media** — Frontend Developer (Remote), Apr 2016 – Oct 2016: Built responsive client websites.
+- **Philippine Integrated Learning Review Center** — Web Developer Intern, Nov 2015 – Jul 2016: Built an online nursing exam grading system, cutting evaluation time by ~70%.
+
+### Education
+
+- **Bachelor of Science in Information Technology — Major in Database Systems** (2012 – 2016), Mindanao State University – Iligan Institute of Technology.
+
+---
+
+## Selected Project Case Studies
+
+### 01. Digital Signage IoT Fleet Platform (NTV360 · Private / NDA-Safe)
+- **Summary:** Web management dashboard, real-time device telemetry, and staged remote rollout system running across ~7,000 live screens.
+- **Problem:** Managing thousands of remote Linux signage players across four US time zones meant manual updates risked bricking screens, and constant per-device logging overloaded cloud databases.
+- **Built:** Real-time Socket.IO command channels, local SQLite buffering with compressed batch sync for reporting, automated AI fault sentries, and a verified build -> backup -> deploy -> verify rollout flow.
+- **Outcome:** Reliable unattended updates with automatic rollback on faults, live fleet visibility across thousands of active hosts, and uninterrupted playback during network dropouts.
+- **Stack:** TypeScript, Node.js, Angular, C# / .NET 8, Socket.IO, AWS, SQLite.
+- **Public Write-Ups:**
+  - Resilient Fleet Updates: https://gist.github.com/msaguindang/d2c68b64bd8d1aa805098c02e05c749f
+  - Edge Telemetry Batching: https://gist.github.com/msaguindang/5e3e035af31bd3edb669e83d51e4e225
+  - DB Bottleneck Diagnosis: https://gist.github.com/msaguindang/ef1329ac87d16d59b54bef38ddacf048
+
+### 02. Automotive Dealership & Finance Platform (Click Dealer Ltd. · Demo Showroom)
+- **Summary:** Multi-step online vehicle buying experience, interactive PCP/HP finance calculator, and part-exchange flow for UK car dealerships.
+- **Problem:** Car buyers needed a fast, self-serve way to compare vehicles, value trade-ins, add warranty packages, and adjust monthly finance terms without waiting on dealership staff.
+- **Built:** Responsive Angular interfaces and real-time API integrations covering vehicle selection, live monthly/cash pricing calculators, finance sliders, and mobile-friendly buyer checkout flows.
+- **Outcome:** Delivered a guided e-commerce buying experience used across dealership showroom sites with instant payment recalculation on desktop and mobile.
+- **Stack:** Angular, TypeScript, REST APIs, Responsive UI.
+
+### 03. Offline-First Multi-Branch Retail POS (Webforest Digital · Private / NDA-Safe)
+- **Summary:** Tablet point-of-sale and mobile manager companion engineered to keep selling and tracking inventory through unreliable store connections.
+- **Problem:** Retail mall branches frequently lost internet connectivity mid-shift, causing lost sales records and delayed end-of-day inventory reconciliation.
+- **Built:** Ionic/Angular app backed by local SQLite storage with background sync to a PHP/Laravel cloud API, paired with live daily/monthly sales analytics and branch inventory views.
+- **Outcome:** Scaled from 4 pilot branches to multi-region retail operations across Luzon and Visayas without losing transactions during outages.
+- **Stack:** Ionic, Angular, PHP / Laravel, SQLite Sync, MySQL.
+
+### 04. AI Engineering Harness & Business Automation (Public Code & Gists)
+- **Summary:** Quality-gated multi-agent development workflows, production LLM fault sentries, and open-source email-to-ledger accounting automation.
+- **Problem:** Unstructured AI coding drifts without verification gates, while manual operational tasks like log triage and bank-reimbursement entry burn hours every week.
+- **Built:** Shared multi-agent harness separating planning, implementation, and independent review with automated checks; LLM fault sentries for IoT logs/screens; and an open-source Google Apps Script parser logging bank transfer alerts into shared spreadsheets.
+- **Outcome:** Faster, verified software delivery across multiple AI tools, proactive fault detection before customers report issues, and zero manual retyping for reimbursement accounting.
+- **Stack:** Multi-Agent Workflows, OpenAI API, TypeScript, Google Apps Script, Node.js.
+- **Public Links:**
+  - Bank Email Logger: https://github.com/msaguindang/bank-email-reimbursement-logger
+  - Multi-Agent Harness Gist: https://gist.github.com/msaguindang/cc81856706eac45240961ca931aabfb7
+  - Update Status Log Schema Gist: https://gist.github.com/msaguindang/93cfac5b127c948685e1942a15b6cf78
+
+---
+
+## Frequently Asked Questions (Direct Q&A)
+
+**Q: Who is Mikoo Saguindang?**  
+A: Mikoo Saguindang is a Full-Stack AI Engineer and Technical Lead with 10 years of experience building web platforms, distributed cloud APIs, offline-first mobile systems, and production LLM workflows. He currently leads a 4-engineer IoT team at NTV360 operating ~7,000 live Linux signage endpoints across four US time zones.
+
+**Q: What systems has Mikoo Saguindang scaled in production?**  
+A: He architected and leads cloud APIs, Angular management dashboards, Socket.IO real-time command channels, SQLite telemetry batching, and staged remote rollouts powering ~7,000 Raspberry Pi screens across the US. Earlier, he scaled an offline-first multi-branch retail POS from 4 pilot branches to multi-region operations across Luzon and Visayas and cut heavy database query latency by ~60%.
+
+**Q: What is Mikoo Saguindang's primary technical stack?**  
+A: TypeScript/Node.js (NestJS), C#/.NET 8, Angular, Ionic, PostgreSQL, MySQL, SQLite, AWS (Lambda, SQS, RDS, S3, EC2, API Gateway), Socket.IO, Docker, and Linux—paired with production OpenAI/LLM pipelines and multi-agent engineering harnesses (Claude Code, Codex, Antigravity, pi.dev). He also reviews and architects Go, C, and Python edge systems.
+
+**Q: How does Mikoo Saguindang use AI in production engineering?**  
+A: Two ways: (1) production LLM fault-detection sentries that inspect live IoT screen captures and device logs to catch rendering and playback failures before customers report them, and (2) quality-gated multi-agent engineering workflows that separate planning, implementation, and independent review behind automated checks.
+
+**Q: Is Mikoo Saguindang available for engineering roles or technical consultation?**  
+A: Yes. He is open to hands-on full-stack, AI engineering, or technical leadership roles as well as focused architecture and systems consulting. Contact him directly at ping@mikoo.dev or via LinkedIn (linkedin.com/in/msaguindang).
+
+**Q: Where can I inspect Mikoo Saguindang's code and architecture write-ups?**  
+A: Public repositories are at github.com/msaguindang (including bank-email-reimbursement-logger), five architectural deep-dive gists are published at gist.github.com/msaguindang, and NDA-safe case studies with live dashboard screens are at https://mikoo.dev/projects.html.

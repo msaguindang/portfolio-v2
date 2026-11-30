@@ -4,8 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead</title>
-  <meta name="description" content="Interactive portfolio of Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead operating web platforms, cloud APIs, AI workflows, and ~7,000 live screens." />
+  <meta name="description" content="Interactive portfolio of Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead with 10 years building web platforms, cloud APIs, multi-agent AI workflows, and ~7,000 live screens." />
+  <link rel="canonical" href="https://mikoo.dev/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mikoo Saguindang" />
+  <meta property="og:title" content="Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead" />
+  <meta property="og:description" content="10 years shipping web platforms, distributed cloud APIs, multi-agent AI workflows, and ~7,000 live Linux edge screens." />
+  <meta property="og:url" content="https://mikoo.dev/" />
+  <meta property="og:image" content="https://mikoo.dev/images/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mikoo Saguindang — Full-Stack AI Engineer and Technical Lead" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead" />
+  <meta name="twitter:description" content="10 years shipping web platforms, distributed cloud APIs, multi-agent AI workflows, and ~7,000 live Linux screens." />
+  <meta name="twitter:image" content="https://mikoo.dev/images/og-card.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mikoo.dev/#website",
+        "url": "https://mikoo.dev/",
+        "name": "Mikoo Saguindang — Portfolio",
+        "description": "Engineering portfolio, case studies, and resume of Mikoo Saguindang, Full-Stack AI Engineer & Technical Lead.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://mikoo.dev/#mikoo-saguindang" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://mikoo.dev/#webpage",
+        "url": "https://mikoo.dev/",
+        "name": "Mikoo Saguindang — Full-Stack AI Engineer & Technical Lead",
+        "isPartOf": { "@id": "https://mikoo.dev/#website" },
+        "mainEntity": { "@id": "https://mikoo.dev/#mikoo-saguindang" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mikoo.dev/#mikoo-saguindang",
+        "name": "Mikoo Saguindang",
+        "url": "https://mikoo.dev/",
+        "email": "mailto:ping@mikoo.dev",
+        "jobTitle": "Full-Stack AI Engineer & Technical Lead",
+        "description": "Full-Stack AI Engineer and Technical Lead with 10 years of experience shipping web platforms, distributed cloud APIs, offline-first mobile systems, multi-agent AI workflows, and ~7,000 live Linux screens.",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "NTV360"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Mindanao State University – Iligan Institute of Technology"
+        },
+        "sameAs": [
+          "https://github.com/msaguindang",
+          "https://linkedin.com/in/msaguindang",
+          "https://gist.github.com/msaguindang"
+        ],
+        "knowsAbout": [
+          "Node.js",
+          "TypeScript",
+          "NestJS",
+          "C#",
+          ".NET 8",
+          "Angular",
+          "Ionic",
+          "PostgreSQL",
+          "MySQL",
+          "SQLite",
+          "AWS",
+          "Socket.IO",
+          "Distributed IoT Fleets",
+          "Multi-Agent AI Workflows",
+          "LLM Fault Detection"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1920,6 +2000,327 @@
       .mc-outro-actions .btn-flat { min-height: 38px; }
     }
 
+    /* Screen-reader & non-JS crawler semantic overview */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Ask Terminal button & modal */
+    #btn-ask-open {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      border-color: rgba(103, 211, 255, 0.34);
+      background: rgba(103, 211, 255, 0.06);
+    }
+
+    #btn-ask-open:hover {
+      border-color: var(--cyan);
+      background: rgba(103, 211, 255, 0.14);
+      color: var(--ink);
+    }
+
+    .term-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(5, 6, 8, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .term-modal {
+      width: min(760px, 100%);
+      max-height: min(86dvh, 680px);
+      background: #0a0c0f;
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: text;
+    }
+
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .term-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .term-dots {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .term-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .term-title-path {
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .term-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .term-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-size: 10.5px;
+    }
+
+    .term-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--rule);
+      background: rgba(17, 19, 23, 0.56);
+    }
+
+    .term-chip {
+      appearance: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .term-chip:hover,
+    .term-chip:focus-visible {
+      border-color: var(--accent);
+      background: rgba(255, 107, 26, 0.12);
+      outline: none;
+    }
+
+    .term-chip.is-util {
+      color: var(--ink-muted);
+    }
+
+    .term-log {
+      flex: 1 1 auto;
+      min-height: 220px;
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+
+    .term-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+    }
+
+    .term-entry:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .term-cmd-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .term-prompt {
+      color: var(--green);
+      user-select: none;
+    }
+
+    .term-input-echo {
+      color: var(--ink);
+    }
+
+    .term-response {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .term-tag {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .term-tag.accent { color: var(--accent-soft); }
+    .term-tag.cyan { color: var(--cyan); }
+    .term-tag.green { color: var(--green); }
+
+    .term-answer {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: #c8cdd6;
+    }
+
+    .term-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .term-link-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--cyan);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .term-link-btn:hover,
+    .term-link-btn:focus-visible {
+      border-color: var(--cyan);
+      background: rgba(103, 211, 255, 0.1);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .term-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    .term-input-prompt {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .term-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 6px 4px;
+      outline: none;
+    }
+
+    .term-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 680px) {
+      #btn-ask-open {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 11px;
+        border-radius: 2px;
+        font-size: 11.5px;
+      }
+      .term-backdrop { padding: 10px; }
+      .term-modal { max-height: 88dvh; }
+      .term-status { display: none; }
+      .term-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .term-chips::-webkit-scrollbar { display: none; }
+      .term-chip { min-height: 36px; flex: 0 0 auto; }
+      .term-log { padding: 14px 12px; }
+      .term-form { padding: 10px 12px; gap: 8px; }
+      .term-input-prompt { font-size: 0; }
+      .term-input-prompt::before { content: "~$"; font-size: 13px; }
+    }
+
+    @media (max-width: 370px) {
+      #btn-ask-open { padding: 0 8px; font-size: 11px; }
+      #btn-overview { padding: 0 9px; font-size: 11px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
     }
@@ -1930,11 +2331,12 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"></span>
       <h1 class="brand-title">MIKOO SAGUINDANG</h1>
-      <span class="brand-role">&middot; Full-Stack AI &amp; Systems Lead</span>
+      <span class="brand-role">&middot; Full-Stack AI Engineer &amp; Tech Lead</span>
     </div>
     <nav class="top-actions" aria-label="Header utilities">
       <div class="ver-tabs" id="ver-tabs" role="tablist" aria-label="Slide version comparison"></div>
       <div class="top-end-actions">
+        <button type="button" class="link-btn" id="btn-ask-open" title="Open Q&amp;A Terminal [/]">&gt;_ Ask</button>
         <button type="button" class="link-btn" id="btn-overview">Links</button>
         <a class="link-btn" href="projects.html">Projects</a>
         <a class="link-btn" href="resume.html">Resume</a>
@@ -2023,6 +2425,39 @@
         <div class="mobile-card-links" id="mc-links"></div>
       </section>
     </div>
+
+    <article class="sr-only" aria-label="Portfolio Showreel Transcript">
+      <h2>Mikoo Saguindang — Full-Stack AI Engineer &amp; Technical Lead</h2>
+      <p>End-to-end software built to stay reliable. Full-Stack AI Engineer &amp; Technical Lead with 10 years shipping web apps, cloud APIs, multi-agent AI workflows, and ~7,000 live screen networks.</p>
+      <section>
+        <h3>01. Full-Stack Architecture at Fleet Scale</h3>
+        <p>Built software end-to-end that scales. Architected connected web dashboards, cloud APIs, and distributed edge systems powering ~7,000 live screens across 4 US time zones using Node.js (TypeScript), NestJS, C#/.NET 8, Angular, Socket.IO, AWS SQS, and PostgreSQL.</p>
+      </section>
+      <section>
+        <h3>02. Offline-Ready Telemetry &amp; Automated Reporting</h3>
+        <p>Automated reporting and built to be offline-ready. Edge device clusters buffer activity locally in SQLite during network drops, then batch-sync compressed reports to AWS Lambda and PostgreSQL for fast fleet analytics.</p>
+      </section>
+      <section>
+        <h3>03. Production AI Fault Sentries for IoT Reliability</h3>
+        <p>Set AI sentries for IoT reliability. Built production LLM monitoring that continuously inspects live screen captures and device logs across thousands of endpoints to flag playback and rendering faults before customers notice.</p>
+      </section>
+      <section>
+        <h3>04. Multi-Agent AI Engineering Workflows with Quality Gates</h3>
+        <p>Created AI workflows with quality gates. Engineered a shared multi-agent harness across Claude Code, Codex, Antigravity (Agy), and pi.dev where specialized planner, builder, and independent reviewer agents ship behind automated verification checks.</p>
+      </section>
+      <section>
+        <h3>05. Resilient Staged Fleet Rollouts</h3>
+        <p>Streamlined custom deployment strategy for safe updates and scaling. Engineered staged wave rollouts to pilot device clusters with pre-update snapshots, post-deploy health probes, and automatic rollback on faults.</p>
+      </section>
+      <section>
+        <h3>06. Companies Built With</h3>
+        <p>10 years delivering web platforms, reporting speedups (~60% query latency reduction), and live-screen software across Webforest Digital Solutions, Click Dealer Ltd., and NTV360.</p>
+      </section>
+      <section>
+        <h3>07. Selected Production Projects &amp; Contact</h3>
+        <p>Explore NDA-safe case studies and the interactive Q&amp;A terminal at <a href="projects.html">Selected Projects</a>, read the full <a href="resume.html">Web Resume</a> or <a href="Mikoo-Saguindang-Resume-Full-Stack-AI.pdf">ATS PDF</a>, inspect public code on <a href="https://github.com/msaguindang">GitHub</a>, or email <a href="mailto:ping@mikoo.dev">ping@mikoo.dev</a>.</p>
+      </section>
+    </article>
   </main>
 
   <footer class="bottombar">
@@ -2075,6 +2510,47 @@
     </div>
   </div>
 
+  <!-- Interactive Terminal Q&A Modal ([/]) -->
+  <div class="term-backdrop" id="term-backdrop" hidden>
+    <div class="term-modal" role="dialog" aria-modal="true" aria-labelledby="term-modal-title" data-ask-terminal>
+      <div class="term-bar">
+        <div class="term-bar-left">
+          <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="term-title-path" id="term-modal-title">mikoo@portfolio:~ &mdash; ask-terminal</span>
+        </div>
+        <div class="term-bar-right">
+          <span class="term-status">READY &middot; 8 TOPICS</span>
+          <button type="button" class="modal-close" id="btn-term-close">[Esc] Close</button>
+        </div>
+      </div>
+      <div class="term-chips" role="group" aria-label="Quick terminal commands">
+        <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
+        <button type="button" class="term-chip" data-term-cmd="scale">scale</button>
+        <button type="button" class="term-chip" data-term-cmd="stack">stack</button>
+        <button type="button" class="term-chip" data-term-cmd="ai">ai</button>
+        <button type="button" class="term-chip" data-term-cmd="projects">projects</button>
+        <button type="button" class="term-chip" data-term-cmd="experience">experience</button>
+        <button type="button" class="term-chip" data-term-cmd="availability">availability</button>
+        <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
+        <button type="button" class="term-chip is-util" data-term-cmd="help">help</button>
+        <button type="button" class="term-chip is-util" data-term-cmd="clear">clear</button>
+      </div>
+      <div class="term-log" data-term-log role="log" aria-live="polite" aria-label="Terminal Q&A transcript"></div>
+      <form class="term-form" data-term-form autocomplete="off">
+        <label class="term-input-prompt" for="home-term-input">mikoo@portfolio:~$</label>
+        <input
+          id="home-term-input"
+          class="term-input"
+          type="text"
+          data-term-input
+          placeholder="Ask about stack, scale, AI, availability, or type 'help'..."
+          aria-label="Ask a question about Mikoo Saguindang"
+        />
+        <button type="submit" class="btn-flat accent">Run &crarr;</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Project Case Study & Screenshot Lightbox -->
   <div class="plb-backdrop" id="plb-backdrop" hidden>
     <div class="plb-dialog" role="dialog" aria-modal="true" aria-labelledby="plb-title">
@@ -2111,6 +2587,7 @@
   </div>
 
   <script src="projects-data.js"></script>
+  <script src="ask-terminal.js"></script>
   <script>
   (function () {
     "use strict";
@@ -5473,7 +5950,10 @@
     $("btn-off-replay").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); setOutroPowerOff(false); replayBoot(); });
 
     const backdrop = $("modal-backdrop");
+    const termBackdrop = $("term-backdrop");
+    const termApi = window.AskMikooTerminal ? window.AskMikooTerminal.mount(termBackdrop.querySelector("[data-ask-terminal]"), { seedWelcome: true }) : null;
     let lastModalFocus = null;
+    let lastTermFocus = null;
     function toggleModal(force) {
       const open = typeof force === "boolean" ? force : backdrop.hidden;
       if (open && backdrop.hidden) lastModalFocus = document.activeElement;
@@ -5484,9 +5964,25 @@
         lastModalFocus = null;
       }
     }
+    function toggleTermModal(force) {
+      const open = typeof force === "boolean" ? force : termBackdrop.hidden;
+      if (open && termBackdrop.hidden) lastTermFocus = document.activeElement;
+      termBackdrop.hidden = !open;
+      if (open) {
+        if (!backdrop.hidden) backdrop.hidden = true;
+        if (termApi && window.innerWidth > 680) termApi.focus();
+        else $("btn-term-close").focus();
+      } else if (lastTermFocus && typeof lastTermFocus.focus === "function") {
+        lastTermFocus.focus();
+        lastTermFocus = null;
+      }
+    }
     $("btn-overview").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); toggleModal(true); });
     $("btn-modal-close").addEventListener("click", () => toggleModal(false));
     backdrop.addEventListener("click", e => { if (e.target === backdrop) toggleModal(false); });
+    $("btn-ask-open").addEventListener("click", e => { if (e.detail > 0) e.currentTarget.blur(); toggleTermModal(true); });
+    $("btn-term-close").addEventListener("click", () => toggleTermModal(false));
+    termBackdrop.addEventListener("click", e => { if (e.target === termBackdrop) toggleTermModal(false); });
 
     document.addEventListener("keydown", e => {
       if (!plbBackdrop.hidden) {
@@ -5495,6 +5991,7 @@
         else if (e.key === "ArrowRight") $("plb-next").click();
         return;
       }
+      if (!termBackdrop.hidden) { if (e.key === "Escape") toggleTermModal(false); return; }
       if (!backdrop.hidden) { if (e.key === "Escape") toggleModal(false); return; }
       if (e.target.closest("input, textarea")) return;
       if ((e.key === "Enter" || e.code === "Space") && e.target.closest("a, button") && e.target.id !== "btn-next") return;
@@ -5505,11 +6002,12 @@
       else if ((e.key === "p" || e.key === "P") && SLIDES[slideIdx].id === "outro") { setOutroPowerOff(!outroPowerOff); }
       else if (e.key === "m" || e.key === "M") { $("btn-audio").click(); }
       else if (e.key === "v" || e.key === "V") { toggleModal(); }
+      else if (e.key === "/" || e.key === "`") { e.preventDefault(); toggleTermModal(true); }
       else if (e.key === "h" || e.key === "H") { document.body.classList.toggle("hud-hidden"); }
     });
 
     window.addEventListener("wheel", e => {
-      if (!backdrop.hidden || !plbBackdrop.hidden) return;
+      if (!backdrop.hidden || !plbBackdrop.hidden || !termBackdrop.hidden) return;
       const now = performance.now(); if (now < wheelLockUntil) return;
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (Math.abs(delta) < 22) return;
@@ -5519,7 +6017,7 @@
 
     let touchX = null, touchY = null;
     window.addEventListener("touchstart", e => {
-      if (!backdrop.hidden || !plbBackdrop.hidden || !e.touches.length) return;
+      if (!backdrop.hidden || !plbBackdrop.hidden || !termBackdrop.hidden || !e.touches.length) return;
       touchX = e.touches[0].clientX;
       touchY = e.touches[0].clientY;
     }, { passive: true });
