@@ -1814,11 +1814,11 @@
         gap: 0;
       }
       .stage-slot {
-        flex: 1 1 0;
-        height: auto;
-        min-height: 215px;
+        flex: 0 0 46%;
+        height: 46%;
+        min-height: 210px;
         max-height: none;
-        transition: flex-grow 0.42s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        transition: flex-basis 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.42s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       }
       body.is-projects .stage-slot,
       body.is-outro-off .stage-slot {
@@ -1829,13 +1829,15 @@
         opacity: 0;
       }
       .mobile-card {
-        flex: 0 0 auto;
+        flex: 1 1 0;
+        min-height: 0;
         border: none;
         border-top: 1px solid var(--rule);
         border-radius: 0;
         background: linear-gradient(to bottom, rgba(17, 19, 23, 0.78), rgba(8, 9, 10, 0.96));
-        padding: 18px 20px 22px;
+        padding: 18px 20px 20px;
         gap: 9px;
+        overflow-y: auto;
       }
       body.is-projects .mobile-card,
       body.is-outro-off .mobile-card {
@@ -1895,18 +1897,27 @@
       .ind-btn { width: 25px; height: 42px; }
     }
 
-    @media (max-width: 680px) and (max-height: 700px) {
-      .stage-slot { min-height: 185px; }
-      .mobile-card { padding: 13px 16px 15px; gap: 6px; }
-      .mobile-card h2 { font-size: 20px; }
-      .mobile-card p { font-size: 13.5px; line-height: 1.42; }
-      .mobile-card #mc-detail { font-size: 11px; line-height: 1.46; padding-top: 6px; }
+    @media (max-width: 680px) and (max-height: 780px) {
+      .stage-slot { flex: 0 0 42%; height: 42%; min-height: 195px; }
+      .mobile-card { padding: 14px 18px 14px; gap: 7px; }
+      .mobile-card h2 { font-size: 21px; line-height: 1.18; }
+      .mobile-card p { font-size: 13.8px; line-height: 1.44; }
+      .mobile-card #mc-detail { font-size: 11.5px; line-height: 1.46; padding-top: 7px; }
       body.is-projects .mobile-card #mc-detail,
-      body.is-outro .mobile-card #mc-detail { font-size: 13.5px; line-height: 1.42; padding-top: 0; }
+      body.is-outro .mobile-card #mc-detail { font-size: 13.8px; line-height: 1.44; padding-top: 0; }
       .mc-chips { margin-top: 2px; gap: 5px; }
-      .mc-chip { padding: 4px 7px; font-size: 10.5px; }
+      .mc-chip { padding: 4px 8px; font-size: 10.8px; }
       .mc-outro-actions { gap: 7px; }
-      .mc-outro-actions .btn-flat { min-height: 40px; }
+      .mc-outro-actions .btn-flat { min-height: 41px; }
+    }
+
+    @media (max-width: 680px) and (max-height: 640px) {
+      .stage-slot { flex: 0 0 39%; height: 39%; min-height: 175px; }
+      .mobile-card { padding: 11px 15px 12px; gap: 5px; }
+      .mobile-card h2 { font-size: 19px; }
+      .mobile-card p { font-size: 13px; line-height: 1.38; }
+      .mobile-card #mc-detail { font-size: 10.8px; line-height: 1.4; padding-top: 5px; }
+      .mc-outro-actions .btn-flat { min-height: 38px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
