@@ -2225,32 +2225,169 @@
     .term-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .term-link-btn {
-      appearance: none;
-      display: inline-flex;
       align-items: center;
+      gap: 6px 8px;
+      margin-top: 4px;
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--rule);
-      background: var(--surface);
-      color: var(--cyan);
-      text-decoration: none;
-      cursor: pointer;
+      font-size: 12px;
     }
 
-    .term-link-btn:hover,
-    .term-link-btn:focus-visible {
-      border-color: var(--cyan);
-      background: rgba(103, 211, 255, 0.1);
+    .term-links-prefix {
+      color: var(--accent-soft);
+      user-select: none;
+    }
+
+    .term-link-sep {
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .term-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(103, 211, 255, 0.55);
+      cursor: pointer;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+
+    .term-link:hover,
+    .term-link:focus-visible {
       color: var(--ink);
+      text-decoration-color: var(--accent-soft);
       outline: none;
+    }
+
+    /* Custom Fastfetch Resume Banner */
+    .term-fetch {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px 22px;
+      align-items: start;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.52;
+    }
+
+    .term-fetch-art {
+      margin: 2px 0 0;
+      padding: 10px 12px;
+      border-right: 1px dashed rgba(255, 255, 255, 0.12);
+      color: var(--accent-soft);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.35;
+      user-select: none;
+      white-space: pre;
+    }
+
+    .term-fetch-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .term-fetch-head {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .term-fetch-user { color: var(--accent-soft); }
+    .term-fetch-at { color: var(--ink-muted); }
+    .term-fetch-host { color: var(--cyan); }
+
+    .term-fetch-rule {
+      color: var(--rule-strong);
+      margin-bottom: 3px;
+      user-select: none;
+    }
+
+    .term-fetch-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .term-fetch-key {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .term-fetch-val {
+      color: #d2d7e0;
+      overflow-wrap: anywhere;
+    }
+
+    .term-fetch-val.is-green {
+      color: var(--green);
+    }
+
+    .term-fetch-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 7px;
+    }
+
+    .term-fetch-palette {
+      display: flex;
+      gap: 0;
+      margin-top: 8px;
+      height: 10px;
+      width: 144px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .term-fetch-palette span {
+      flex: 1 1 0;
+      display: block;
+    }
+
+    .term-fetch-hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Cyber-Loader (pi.dev matrix + Tokyo Night glitch port) */
+    .term-cyber-loader {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(122, 229, 168, 0.45);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .term-cyber-glyphs {
+      letter-spacing: 0.02em;
+      white-space: pre;
+      font-variant-ligatures: none;
+    }
+
+    .term-cyber-msg {
+      color: #c8cdd6;
+    }
+
+    .term-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent-soft);
     }
 
     .term-form {
@@ -2311,6 +2448,10 @@
       .term-chips::-webkit-scrollbar { display: none; }
       .term-chip { min-height: 36px; flex: 0 0 auto; }
       .term-log { padding: 14px 12px; }
+      .term-fetch { grid-template-columns: 1fr; gap: 6px; font-size: 12px; }
+      .term-fetch-art { display: none; }
+      .term-fetch-row { grid-template-columns: 56px minmax(0, 1fr); gap: 6px; }
+      .term-cyber-loader { font-size: 12px; }
       .term-form { padding: 10px 12px; gap: 8px; }
       .term-input-prompt { font-size: 0; }
       .term-input-prompt::before { content: "~$"; font-size: 13px; }
@@ -5951,7 +6092,7 @@
 
     const backdrop = $("modal-backdrop");
     const termBackdrop = $("term-backdrop");
-    const termApi = window.AskMikooTerminal ? window.AskMikooTerminal.mount(termBackdrop.querySelector("[data-ask-terminal]"), { seedWelcome: true }) : null;
+    const termApi = window.AskMikooTerminal ? window.AskMikooTerminal.mount(termBackdrop.querySelector("[data-ask-terminal]"), { seedFastfetch: true }) : null;
     let lastModalFocus = null;
     let lastTermFocus = null;
     function toggleModal(force) {

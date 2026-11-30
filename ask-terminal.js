@@ -1,6 +1,80 @@
 (function () {
   "use strict";
 
+  const W = 18;
+  const MATRIX_CHARS = "ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘ012789Z";
+  const GLITCH_CHARS = "█▓▒░╳╱╲¥£€$#@!?&%~*";
+  const GLITCH_COLORS = [
+    "rgb(125, 207, 200)",
+    "rgb(187, 154, 247)",
+    "rgb(122, 162, 247)",
+    "rgb(224, 175, 104)"
+  ];
+
+  const THINKING_QUOTES = [
+    "Running system diagnostics.",
+    "Decrypting data streams.",
+    "Establishing comm-link.",
+    "Harmonizing psionic matrix.",
+    "Calibrating void energies.",
+    "Sensors are optimal.",
+    "Protocols aligned.",
+    "Receiving transmission.",
+    "Synthesizing essence.",
+    "Extrapolating strings.",
+    "Scanning for targets.",
+    "Chronometrics steady."
+  ];
+
+  const ACTION_QUOTES = [
+    "Vector locked in.",
+    "Target designated.",
+    "Locking in coordinates.",
+    "Consider it done.",
+    "Setting course.",
+    "Channel open."
+  ];
+
+  const ASCII_EMBLEM = [
+    "  ▄▄   ▄▄   ▄▄▄▄  ",
+    "  ███▄███  ██▀▀▀  ",
+    "  ██▀█▀██  ▀████▄ ",
+    "  ██   ██     ▀██ ",
+    "  ▀▀   ▀▀  ▀▀▀▀▀  ",
+    "  ──────────────  ",
+    "  SYS // PORTFOLIO",
+    "  NODE · AI · IOT "
+  ].join("\n");
+
+  const FETCH_ROWS = [
+    { key: "Role", val: "Full-Stack AI Engineer & Technical Lead" },
+    { key: "Exp", val: "10 years (NTV360 · Click Dealer · Webforest)" },
+    { key: "Scale", val: "~7,000 live Linux screens · 4 US time zones" },
+    { key: "Stack", val: "TypeScript, Node/NestJS, C#/.NET 8, Angular, AWS" },
+    { key: "AI", val: "Production LLM sentries · Multi-agent harnesses" },
+    { key: "Edu", val: "BSIT Database Systems · MSU-IIT" },
+    { key: "Status", val: "Available for roles & technical consultation", tone: "green" }
+  ];
+
+  const FETCH_LINKS = [
+    { label: "Resume", href: "resume.html" },
+    { label: "Projects", href: "projects.html" },
+    { label: "GitHub ↗", href: "https://github.com/msaguindang", external: true },
+    { label: "LinkedIn ↗", href: "https://linkedin.com/in/msaguindang", external: true },
+    { label: "ping@mikoo.dev", href: "mailto:ping@mikoo.dev" }
+  ];
+
+  const SWATCHES = [
+    "#1b1f27",
+    "#ff6b1a",
+    "#ff8c42",
+    "#67d3ff",
+    "#7ae5a8",
+    "#bb9af7",
+    "#7aa2f7",
+    "#ededeb"
+  ];
+
   const TOPICS = [
     {
       cmd: "whoami",
@@ -112,19 +186,33 @@
     }
   ];
 
-  const COMMAND_NAMES = TOPICS.map(t => t.cmd).concat(["help", "clear"]);
+  const COMMAND_NAMES = TOPICS.map(t => t.cmd).concat(["fastfetch", "neofetch", "help", "clear"]);
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function pickRandom(list, prev) {
+    if (list.length <= 1) return list[0];
+    let candidate = list[Math.floor(Math.random() * list.length)];
+    if (candidate === prev) {
+      candidate = list[(list.indexOf(prev) + 1) % list.length];
+    }
+    return candidate;
+  }
 
   function matchInput(raw) {
     const cleaned = raw.trim().toLowerCase().replace(/^(\$|ask|\/)\s+/, "");
     if (!cleaned) return { type: "empty" };
     if (cleaned === "clear" || cleaned === "cls" || cleaned === "reset") return { type: "clear" };
+    if (cleaned === "fastfetch" || cleaned === "neofetch" || cleaned === "fetch" || cleaned === "sysinfo") {
+      return { type: "fetch" };
+    }
     if (cleaned === "help" || cleaned === "?" || cleaned === "commands" || cleaned === "menu") return { type: "help" };
 
-    // Exact command match
     const exact = TOPICS.find(t => t.cmd === cleaned);
     if (exact) return { type: "topic", topic: exact };
 
-    // Token + phrase scoring
     const tokens = cleaned.replace(/[^a-z0-9#+.]+/g, " ").trim().split(/\s+/).filter(Boolean);
     let best = null;
     let bestScore = 0;
@@ -152,11 +240,26 @@
     if (!links || !links.length) return null;
     const row = document.createElement("div");
     row.className = "term-links";
-    links.forEach(item => {
+
+    const prefix = document.createElement("span");
+    prefix.className = "term-links-prefix";
+    prefix.setAttribute("aria-hidden", "true");
+    prefix.textContent = "→";
+    row.appendChild(prefix);
+
+    links.forEach((item, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement("span");
+        sep.className = "term-link-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "·";
+        row.appendChild(sep);
+      }
+
       if (item.action === "copy-email") {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "term-link-btn";
+        btn.className = "term-link";
         btn.textContent = item.label;
         btn.addEventListener("click", async () => {
           try {
@@ -170,8 +273,9 @@
         row.appendChild(btn);
         return;
       }
+
       const a = document.createElement("a");
-      a.className = "term-link-btn";
+      a.className = "term-link";
       a.href = item.href;
       a.textContent = item.label;
       if (item.external) {
@@ -180,45 +284,146 @@
       }
       row.appendChild(a);
     });
+
     return row;
   }
 
-  function buildEntry(promptText, tagText, tone, bodyText, links) {
-    const entry = document.createElement("div");
-    entry.className = "term-entry is-dynamic";
+  function buildFastfetchBlock(withCommandEcho) {
+    const wrap = document.createElement("div");
+    wrap.className = "term-entry term-fetch-entry";
 
-    const cmdLine = document.createElement("div");
-    cmdLine.className = "term-cmd-line";
-    const promptSpan = document.createElement("span");
-    promptSpan.className = "term-prompt";
-    promptSpan.textContent = "mikoo@portfolio:~$";
-    const inputSpan = document.createElement("span");
-    inputSpan.className = "term-input-echo";
-    inputSpan.textContent = promptText;
-    cmdLine.appendChild(promptSpan);
-    cmdLine.appendChild(inputSpan);
-    entry.appendChild(cmdLine);
-
-    const out = document.createElement("div");
-    out.className = "term-response";
-
-    if (tagText) {
-      const badge = document.createElement("span");
-      badge.className = "term-tag" + (tone ? " " + tone : "");
-      badge.textContent = tagText;
-      out.appendChild(badge);
+    if (withCommandEcho) {
+      const cmdLine = document.createElement("div");
+      cmdLine.className = "term-cmd-line";
+      const p = document.createElement("span");
+      p.className = "term-prompt";
+      p.textContent = "mikoo@portfolio:~$";
+      const echo = document.createElement("span");
+      echo.className = "term-input-echo";
+      echo.textContent = "fastfetch --resume";
+      cmdLine.appendChild(p);
+      cmdLine.appendChild(echo);
+      wrap.appendChild(cmdLine);
     }
 
-    const p = document.createElement("p");
-    p.className = "term-answer";
-    p.textContent = bodyText;
-    out.appendChild(p);
+    const grid = document.createElement("div");
+    grid.className = "term-fetch";
 
-    const linkRow = createLinkRow(links);
-    if (linkRow) out.appendChild(linkRow);
+    const art = document.createElement("pre");
+    art.className = "term-fetch-art";
+    art.setAttribute("aria-hidden", "true");
+    art.textContent = ASCII_EMBLEM;
+    grid.appendChild(art);
 
-    entry.appendChild(out);
-    return entry;
+    const specs = document.createElement("div");
+    specs.className = "term-fetch-specs";
+
+    const head = document.createElement("div");
+    head.className = "term-fetch-head";
+    const userSpan = document.createElement("span");
+    userSpan.className = "term-fetch-user";
+    userSpan.textContent = "mikoo";
+    const atSpan = document.createElement("span");
+    atSpan.className = "term-fetch-at";
+    atSpan.textContent = "@";
+    const hostSpan = document.createElement("span");
+    hostSpan.className = "term-fetch-host";
+    hostSpan.textContent = "mikoo.dev";
+    head.appendChild(userSpan);
+    head.appendChild(atSpan);
+    head.appendChild(hostSpan);
+    specs.appendChild(head);
+
+    const rule = document.createElement("div");
+    rule.className = "term-fetch-rule";
+    rule.setAttribute("aria-hidden", "true");
+    rule.textContent = "───────────────";
+    specs.appendChild(rule);
+
+    FETCH_ROWS.forEach(r => {
+      const line = document.createElement("div");
+      line.className = "term-fetch-row";
+      const k = document.createElement("span");
+      k.className = "term-fetch-key";
+      k.textContent = r.key;
+      const v = document.createElement("span");
+      v.className = "term-fetch-val" + (r.tone ? " is-" + r.tone : "");
+      v.textContent = r.val;
+      line.appendChild(k);
+      line.appendChild(v);
+      specs.appendChild(line);
+    });
+
+    const linkRow = document.createElement("div");
+    linkRow.className = "term-fetch-row";
+    const lkKey = document.createElement("span");
+    lkKey.className = "term-fetch-key";
+    lkKey.textContent = "Links";
+    const lkVal = document.createElement("span");
+    lkVal.className = "term-fetch-val term-fetch-links";
+    FETCH_LINKS.forEach((item, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement("span");
+        sep.className = "term-link-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "·";
+        lkVal.appendChild(sep);
+      }
+      const a = document.createElement("a");
+      a.className = "term-link";
+      a.href = item.href;
+      a.textContent = item.label;
+      if (item.external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      lkVal.appendChild(a);
+    });
+    linkRow.appendChild(lkKey);
+    linkRow.appendChild(lkVal);
+    specs.appendChild(linkRow);
+
+    const palette = document.createElement("div");
+    palette.className = "term-fetch-palette";
+    palette.setAttribute("aria-hidden", "true");
+    SWATCHES.forEach(hex => {
+      const sw = document.createElement("span");
+      sw.style.background = hex;
+      palette.appendChild(sw);
+    });
+    specs.appendChild(palette);
+
+    const hint = document.createElement("p");
+    hint.className = "term-fetch-hint";
+    hint.textContent = "Ask a question below, tap a quick command above, or run 'help'.";
+    specs.appendChild(hint);
+
+    grid.appendChild(specs);
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
+  function renderMatrixGlyphs(container, frameIndex) {
+    container.textContent = "";
+    for (let i = 0; i < W; i++) {
+      const span = document.createElement("span");
+      span.textContent = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)];
+      const intensity = (i - frameIndex + 60) % (W / 2);
+      if (intensity < 1) span.style.color = "rgb(0, 255, 0)";
+      else if (intensity < 3) span.style.color = "rgb(0, 160, 0)";
+      else span.style.color = "rgb(0, 80, 0)";
+      container.appendChild(span);
+    }
+  }
+
+  function renderGlitchGlyphs(container) {
+    container.textContent = "";
+    for (let i = 0; i < W; i++) {
+      const span = document.createElement("span");
+      span.textContent = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+      span.style.color = GLITCH_COLORS[Math.floor(Math.random() * GLITCH_COLORS.length)];
+      container.appendChild(span);
+    }
   }
 
   function mount(rootEl, opts) {
@@ -233,9 +438,184 @@
 
     const history = [];
     let histIdx = -1;
+    let lastThinkQuote = "";
+    let lastActionQuote = "";
+    let activeJob = null;
 
     function scrollBottom() {
       if (logEl) logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function finishActiveJobImmediately() {
+      if (!activeJob) return;
+      activeJob.finishNow();
+      activeJob = null;
+    }
+
+    function appendAnimatedResponse(promptText, tagText, tone, bodyText, links) {
+      finishActiveJobImmediately();
+
+      const entry = document.createElement("div");
+      entry.className = "term-entry is-dynamic";
+
+      const cmdLine = document.createElement("div");
+      cmdLine.className = "term-cmd-line";
+      const promptSpan = document.createElement("span");
+      promptSpan.className = "term-prompt";
+      promptSpan.textContent = "mikoo@portfolio:~$";
+      const inputSpan = document.createElement("span");
+      inputSpan.className = "term-input-echo";
+      inputSpan.textContent = promptText;
+      cmdLine.appendChild(promptSpan);
+      cmdLine.appendChild(inputSpan);
+      entry.appendChild(cmdLine);
+
+      // Cyber-loader thinking container
+      const loaderRow = document.createElement("div");
+      loaderRow.className = "term-cyber-loader";
+      loaderRow.setAttribute("aria-live", "off");
+      const glyphBar = document.createElement("span");
+      glyphBar.className = "term-cyber-glyphs";
+      const statusMsg = document.createElement("span");
+      statusMsg.className = "term-cyber-msg";
+      loaderRow.appendChild(glyphBar);
+      loaderRow.appendChild(statusMsg);
+      entry.appendChild(loaderRow);
+
+      // Response container (hidden until cyber-loader completes)
+      const out = document.createElement("div");
+      out.className = "term-response";
+      out.hidden = true;
+
+      if (tagText) {
+        const badge = document.createElement("span");
+        badge.className = "term-tag" + (tone ? " " + tone : "");
+        badge.textContent = tagText;
+        out.appendChild(badge);
+      }
+
+      const p = document.createElement("p");
+      p.className = "term-answer";
+      const textNode = document.createTextNode("");
+      const cursorSpan = document.createElement("span");
+      cursorSpan.className = "term-cursor";
+      cursorSpan.setAttribute("aria-hidden", "true");
+      cursorSpan.textContent = "█";
+      p.appendChild(textNode);
+      p.appendChild(cursorSpan);
+      out.appendChild(p);
+
+      const linkRow = createLinkRow(links);
+      if (linkRow) {
+        linkRow.hidden = true;
+        out.appendChild(linkRow);
+      }
+
+      entry.appendChild(out);
+      logEl.appendChild(entry);
+      scrollBottom();
+
+      const timers = [];
+      let done = false;
+
+      function clearAllTimers() {
+        timers.forEach(t => {
+          clearInterval(t);
+          clearTimeout(t);
+        });
+        timers.length = 0;
+      }
+
+      function revealComplete() {
+        if (done) return;
+        done = true;
+        clearAllTimers();
+        loaderRow.remove();
+        out.hidden = false;
+        textNode.nodeValue = bodyText;
+        cursorSpan.remove();
+        if (linkRow) linkRow.hidden = false;
+        if (activeJob && activeJob.finishNow === revealComplete) activeJob = null;
+        scrollBottom();
+      }
+
+      activeJob = { finishNow: revealComplete };
+
+      if (prefersReducedMotion()) {
+        renderMatrixGlyphs(glyphBar, 0);
+        statusMsg.textContent = "Running system diagnostics.";
+        timers.push(setTimeout(revealComplete, 160));
+        return;
+      }
+
+      // Phase 1: Matrix Rain + Thinking Quote (like pi.dev cyber-loader)
+      const thinkQuote = pickRandom(THINKING_QUOTES, lastThinkQuote);
+      lastThinkQuote = thinkQuote;
+      const actionQuote = pickRandom(ACTION_QUOTES, lastActionQuote);
+      lastActionQuote = actionQuote;
+
+      let phase = "matrix";
+      let frameIdx = 0;
+      let msgIdx = 0;
+      let activeQuote = thinkQuote;
+
+      renderMatrixGlyphs(glyphBar, 0);
+      statusMsg.textContent = activeQuote.slice(0, 1) + "█";
+
+      const glyphTimer = setInterval(() => {
+        if (done) return;
+        frameIdx++;
+        if (phase === "matrix") renderMatrixGlyphs(glyphBar, frameIdx);
+        else renderGlitchGlyphs(glyphBar);
+      }, 70);
+      timers.push(glyphTimer);
+
+      const quoteTimer = setInterval(() => {
+        if (done) return;
+        if (msgIdx < activeQuote.length) {
+          msgIdx = Math.min(activeQuote.length, msgIdx + 2);
+          const cur = msgIdx % 2 === 0 ? "█" : "░";
+          statusMsg.textContent = activeQuote.slice(0, msgIdx) + (msgIdx < activeQuote.length ? cur : "");
+        }
+      }, 36);
+      timers.push(quoteTimer);
+
+      // Phase 2: Switch to Tokyo Night Glitch + Action Quote
+      const glitchTimeout = setTimeout(() => {
+        if (done) return;
+        phase = "glitch";
+        activeQuote = actionQuote;
+        msgIdx = 0;
+        renderGlitchGlyphs(glyphBar);
+        statusMsg.textContent = activeQuote.slice(0, 1) + "█";
+      }, 620);
+      timers.push(glitchTimeout);
+
+      // Phase 3: Stream response with typewriter effect
+      const typeStartTimeout = setTimeout(() => {
+        if (done) return;
+        clearAllTimers();
+        loaderRow.remove();
+        out.hidden = false;
+
+        let pos = 0;
+        let tick = 0;
+        const step = bodyText.length > 260 ? 3 : 2;
+
+        const typeTimer = setInterval(() => {
+          if (done) return;
+          pos = Math.min(bodyText.length, pos + step);
+          tick++;
+          textNode.nodeValue = bodyText.slice(0, pos);
+          cursorSpan.textContent = tick % 2 === 0 ? "█" : "░";
+          scrollBottom();
+          if (pos >= bodyText.length) {
+            revealComplete();
+          }
+        }, 16);
+        timers.push(typeTimer);
+      }, 1080);
+      timers.push(typeStartTimeout);
     }
 
     function runCommand(rawInput) {
@@ -247,67 +627,52 @@
       const res = matchInput(text);
 
       if (res.type === "clear") {
+        finishActiveJobImmediately();
         logEl.innerHTML = "";
-        logEl.appendChild(
-          buildEntry(
-            "clear",
-            "READY",
-            "green",
-            "Terminal cleared. Type a question or click any quick command above (whoami, scale, stack, ai, projects, experience, availability, contact, help).",
-            []
-          )
-        );
+        logEl.appendChild(buildFastfetchBlock(false));
+        scrollBottom();
+        return;
+      }
+
+      if (res.type === "fetch") {
+        finishActiveJobImmediately();
+        logEl.appendChild(buildFastfetchBlock(true));
         scrollBottom();
         return;
       }
 
       if (res.type === "help") {
-        logEl.appendChild(
-          buildEntry(
-            text,
-            "COMMANDS",
-            "cyan",
-            "Available commands: whoami · scale · stack · ai · projects · experience · availability · contact · clear. You can also ask plain questions like \"what is your AWS experience?\" or \"are you open to consulting?\"",
-            []
-          )
+        appendAnimatedResponse(
+          text,
+          "COMMANDS",
+          "cyan",
+          "Available commands: fastfetch · whoami · scale · stack · ai · projects · experience · availability · contact · clear. You can also ask plain questions like \"what is your AWS experience?\" or \"are you open to consulting?\"",
+          []
         );
-        scrollBottom();
         return;
       }
 
       if (res.type === "topic") {
         const t = res.topic;
         const echo = text.toLowerCase() === t.cmd ? `ask ${t.cmd}  # ${t.question}` : text;
-        logEl.appendChild(buildEntry(echo, t.tag, t.tone, t.answer, t.links));
-        scrollBottom();
+        appendAnimatedResponse(echo, t.tag, t.tone, t.answer, t.links);
         return;
       }
 
-      logEl.appendChild(
-        buildEntry(
-          text,
-          "NOT INDEXED",
-          "accent",
-          "That specific detail isn't in this static brief. For custom project scope, consulting inquiries, or questions outside the portfolio summary, email ping@mikoo.dev directly—or run 'help' to see indexed topics.",
-          [
-            { label: "Email ping@mikoo.dev", href: "mailto:ping@mikoo.dev" },
-            { label: "View Resume", href: "resume.html" }
-          ]
-        )
+      appendAnimatedResponse(
+        text,
+        "NOT INDEXED",
+        "accent",
+        "That specific detail isn't in this static brief. For custom project scope, consulting inquiries, or questions outside the portfolio summary, email ping@mikoo.dev directly—or run 'help' to see indexed topics.",
+        [
+          { label: "Email ping@mikoo.dev", href: "mailto:ping@mikoo.dev" },
+          { label: "View Resume", href: "resume.html" }
+        ]
       );
-      scrollBottom();
     }
 
-    if (options.seedWelcome && logEl && !logEl.children.length) {
-      logEl.appendChild(
-        buildEntry(
-          "ask whoami",
-          "IDENTITY",
-          "accent",
-          TOPICS[0].answer,
-          TOPICS[0].links
-        )
-      );
+    if (options.seedFastfetch && logEl && !logEl.children.length) {
+      logEl.appendChild(buildFastfetchBlock(false));
     }
 
     chipEls.forEach(btn => {

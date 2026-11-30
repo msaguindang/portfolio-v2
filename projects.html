@@ -1055,33 +1055,169 @@
     .term-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .term-link-btn {
-      appearance: none;
-      display: inline-flex;
       align-items: center;
+      gap: 6px 8px;
+      margin-top: 4px;
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--rule);
-      background: var(--surface);
-      color: var(--cyan);
-      text-decoration: none;
-      cursor: pointer;
-      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+      font-size: 12px;
     }
 
-    .term-link-btn:hover,
-    .term-link-btn:focus-visible {
-      border-color: var(--cyan);
-      background: rgba(103, 211, 255, 0.1);
+    .term-links-prefix {
+      color: var(--accent-soft);
+      user-select: none;
+    }
+
+    .term-link-sep {
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .term-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(103, 211, 255, 0.55);
+      cursor: pointer;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+
+    .term-link:hover,
+    .term-link:focus-visible {
       color: var(--ink);
+      text-decoration-color: var(--accent-soft);
       outline: none;
+    }
+
+    /* Custom Fastfetch Resume Banner */
+    .term-fetch {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px 22px;
+      align-items: start;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.52;
+    }
+
+    .term-fetch-art {
+      margin: 2px 0 0;
+      padding: 10px 12px;
+      border-right: 1px dashed rgba(255, 255, 255, 0.12);
+      color: var(--accent-soft);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.35;
+      user-select: none;
+      white-space: pre;
+    }
+
+    .term-fetch-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .term-fetch-head {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .term-fetch-user { color: var(--accent-soft); }
+    .term-fetch-at { color: var(--ink-muted); }
+    .term-fetch-host { color: var(--cyan); }
+
+    .term-fetch-rule {
+      color: var(--rule-strong);
+      margin-bottom: 3px;
+      user-select: none;
+    }
+
+    .term-fetch-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .term-fetch-key {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .term-fetch-val {
+      color: #d2d7e0;
+      overflow-wrap: anywhere;
+    }
+
+    .term-fetch-val.is-green {
+      color: var(--green);
+    }
+
+    .term-fetch-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 7px;
+    }
+
+    .term-fetch-palette {
+      display: flex;
+      gap: 0;
+      margin-top: 8px;
+      height: 10px;
+      width: 144px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .term-fetch-palette span {
+      flex: 1 1 0;
+      display: block;
+    }
+
+    .term-fetch-hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Cyber-Loader (pi.dev matrix + Tokyo Night glitch port) */
+    .term-cyber-loader {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(122, 229, 168, 0.45);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .term-cyber-glyphs {
+      letter-spacing: 0.02em;
+      white-space: pre;
+      font-variant-ligatures: none;
+    }
+
+    .term-cyber-msg {
+      color: #c8cdd6;
+    }
+
+    .term-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent-soft);
     }
 
     .term-form {
@@ -1163,6 +1299,10 @@
       .term-chips::-webkit-scrollbar { display: none; }
       .term-chip { flex: 0 0 auto; }
       .term-log { padding: 16px 14px; max-height: 410px; }
+      .term-fetch { grid-template-columns: 1fr; gap: 6px; font-size: 12px; }
+      .term-fetch-art { display: none; }
+      .term-fetch-row { grid-template-columns: 56px minmax(0, 1fr); gap: 6px; }
+      .term-cyber-loader { font-size: 12px; }
       .term-form { padding: 10px 12px; gap: 8px; }
       .term-input-prompt { font-size: 0; }
       .term-input-prompt::before { content: "~$"; font-size: 13px; }
@@ -1440,6 +1580,47 @@
         </div>
 
         <div class="term-log" data-term-log role="log" aria-live="polite" aria-label="Terminal Q&A transcript">
+          <div class="term-entry term-fetch-entry">
+            <div class="term-fetch">
+              <pre class="term-fetch-art" aria-hidden="true">  ▄▄   ▄▄   ▄▄▄▄  
+  ███▄███  ██▀▀▀  
+  ██▀█▀██  ▀████▄ 
+  ██   ██     ▀██ 
+  ▀▀   ▀▀  ▀▀▀▀▀  
+  ──────────────  
+  SYS // PORTFOLIO
+  NODE · AI · IOT </pre>
+              <div class="term-fetch-specs">
+                <div class="term-fetch-head"><span class="term-fetch-user">mikoo</span><span class="term-fetch-at">@</span><span class="term-fetch-host">mikoo.dev</span></div>
+                <div class="term-fetch-rule" aria-hidden="true">───────────────</div>
+                <div class="term-fetch-row"><span class="term-fetch-key">Role</span><span class="term-fetch-val">Full-Stack AI Engineer &amp; Technical Lead</span></div>
+                <div class="term-fetch-row"><span class="term-fetch-key">Exp</span><span class="term-fetch-val">10 years (NTV360 &middot; Click Dealer &middot; Webforest)</span></div>
+                <div class="term-fetch-row"><span class="term-fetch-key">Scale</span><span class="term-fetch-val">~7,000 live Linux screens &middot; 4 US time zones</span></div>
+                <div class="term-fetch-row"><span class="term-fetch-key">Stack</span><span class="term-fetch-val">TypeScript, Node/NestJS, C#/.NET 8, Angular, AWS</span></div>
+                <div class="term-fetch-row"><span class="term-fetch-key">AI</span><span class="term-fetch-val">Production LLM sentries &middot; Multi-agent harnesses</span></div>
+                <div class="term-fetch-row"><span class="term-fetch-key">Edu</span><span class="term-fetch-val">BSIT Database Systems &middot; MSU-IIT</span></div>
+                <div class="term-fetch-row"><span class="term-fetch-key">Status</span><span class="term-fetch-val is-green">Available for roles &amp; technical consultation</span></div>
+                <div class="term-fetch-row">
+                  <span class="term-fetch-key">Links</span>
+                  <span class="term-fetch-val term-fetch-links">
+                    <a class="term-link" href="resume.html">Resume</a><span class="term-link-sep" aria-hidden="true">&middot;</span><a class="term-link" href="https://github.com/msaguindang" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a><span class="term-link-sep" aria-hidden="true">&middot;</span><a class="term-link" href="https://linkedin.com/in/msaguindang" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a><span class="term-link-sep" aria-hidden="true">&middot;</span><a class="term-link" href="mailto:ping@mikoo.dev">ping@mikoo.dev</a>
+                  </span>
+                </div>
+                <div class="term-fetch-palette" aria-hidden="true">
+                  <span style="background:#1b1f27"></span>
+                  <span style="background:#ff6b1a"></span>
+                  <span style="background:#ff8c42"></span>
+                  <span style="background:#67d3ff"></span>
+                  <span style="background:#7ae5a8"></span>
+                  <span style="background:#bb9af7"></span>
+                  <span style="background:#7aa2f7"></span>
+                  <span style="background:#ededeb"></span>
+                </div>
+                <p class="term-fetch-hint">Ask a question below, tap a quick command above, or run 'help'.</p>
+              </div>
+            </div>
+          </div>
+
           <div class="term-entry">
             <h3 class="term-cmd-line">
               <span class="term-prompt">mikoo@portfolio:~$</span>
@@ -1448,6 +1629,12 @@
             <div class="term-response">
               <span class="term-tag accent">IDENTITY</span>
               <p class="term-answer">Mikoo Saguindang is a Full-Stack AI Engineer &amp; Technical Lead with 10 years of experience shipping web platforms, distributed cloud APIs, offline-first mobile apps, and production LLM workflows. He currently leads a 4-engineer IoT team at NTV360 operating AWS-backed cloud services and ~7,000 live Linux screens across four US time zones.</p>
+              <div class="term-links">
+                <span class="term-links-prefix" aria-hidden="true">&rarr;</span>
+                <a class="term-link" href="resume.html">View Resume</a>
+                <span class="term-link-sep" aria-hidden="true">&middot;</span>
+                <a class="term-link" href="https://linkedin.com/in/msaguindang" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+              </div>
             </div>
           </div>
 
@@ -1459,6 +1646,14 @@
             <div class="term-response">
               <span class="term-tag cyan">SCALE</span>
               <p class="term-answer">At NTV360, he architected real-time Socket.IO command channels, local SQLite telemetry batching, staged remote rollouts with automatic rollback, and AWS SQS/Lambda/RDS read-replica offloading powering ~7,000 Raspberry Pi endpoints. Previously at Webforest Digital, he scaled an offline-first retail POS from 4 pilot stores to multi-region branches across Luzon and Visayas and cut heavy database query latency by ~60%.</p>
+              <div class="term-links">
+                <span class="term-links-prefix" aria-hidden="true">&rarr;</span>
+                <a class="term-link" href="#iot-signage">IoT Fleet Case Study</a>
+                <span class="term-link-sep" aria-hidden="true">&middot;</span>
+                <a class="term-link" href="#retail-pos-sync">Offline POS Case Study</a>
+                <span class="term-link-sep" aria-hidden="true">&middot;</span>
+                <a class="term-link" href="https://gist.github.com/msaguindang/ef1329ac87d16d59b54bef38ddacf048" target="_blank" rel="noopener noreferrer">DB Bottleneck Gist &nearr;</a>
+              </div>
             </div>
           </div>
 
@@ -1470,6 +1665,12 @@
             <div class="term-response">
               <span class="term-tag green">STACK</span>
               <p class="term-answer">Core stack: TypeScript &amp; Node.js (NestJS), C#/.NET 8, Angular, Ionic, PostgreSQL, MySQL, SQLite, IBM DB2, Socket.IO, and AWS (Lambda, SQS, RDS, S3, EC2, API Gateway), plus Docker, NGINX, PM2, and Linux CI/CD. Also works with React and leads architecture and code review across Go, C, and Python edge services.</p>
+              <div class="term-links">
+                <span class="term-links-prefix" aria-hidden="true">&rarr;</span>
+                <a class="term-link" href="resume.html">Full Skills on Resume</a>
+                <span class="term-link-sep" aria-hidden="true">&middot;</span>
+                <a class="term-link" href="https://gist.github.com/msaguindang/5e3e035af31bd3edb669e83d51e4e225" target="_blank" rel="noopener noreferrer">Edge Batching Gist &nearr;</a>
+              </div>
             </div>
           </div>
 
@@ -1481,6 +1682,12 @@
             <div class="term-response">
               <span class="term-tag accent">AI SYSTEMS</span>
               <p class="term-answer">Two production tracks: (1) LLM-assisted fault-detection sentries that continuously inspect live IoT screen captures and device logs to catch rendering and playback failures before customers report them; and (2) quality-gated multi-agent workflows across Claude Code, Codex, Antigravity (Agy), and pi.dev that separate planning, implementation, and independent review behind automated checks.</p>
+              <div class="term-links">
+                <span class="term-links-prefix" aria-hidden="true">&rarr;</span>
+                <a class="term-link" href="#ai-workflows-automation">AI Workflows Case Study</a>
+                <span class="term-link-sep" aria-hidden="true">&middot;</span>
+                <a class="term-link" href="https://gist.github.com/msaguindang/cc81856706eac45240961ca931aabfb7" target="_blank" rel="noopener noreferrer">Multi-Agent Harness Gist &nearr;</a>
+              </div>
             </div>
           </div>
 
@@ -1492,6 +1699,12 @@
             <div class="term-response">
               <span class="term-tag green">STATUS</span>
               <p class="term-answer">Yes&mdash;available for hands-on full-stack, AI engineering, or technical leadership roles as well as focused architecture and systems consulting. Experienced collaborating asynchronously across US and UK time zones. Reach out directly at ping@mikoo.dev with your role or project scope.</p>
+              <div class="term-links">
+                <span class="term-links-prefix" aria-hidden="true">&rarr;</span>
+                <a class="term-link" href="mailto:ping@mikoo.dev">Email ping@mikoo.dev</a>
+                <span class="term-link-sep" aria-hidden="true">&middot;</span>
+                <a class="term-link" href="https://linkedin.com/in/msaguindang" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+              </div>
             </div>
           </div>
 
@@ -1503,6 +1716,12 @@
             <div class="term-response">
               <span class="term-tag cyan">PROOF</span>
               <p class="term-answer">Four NDA-safe production case studies with live dashboard screens live above on mikoo.dev/projects.html. Public code includes bank-email-reimbursement-logger on GitHub (github.com/msaguindang) plus five architecture deep-dive gists at gist.github.com/msaguindang.</p>
+              <div class="term-links">
+                <span class="term-links-prefix" aria-hidden="true">&rarr;</span>
+                <a class="term-link" href="https://github.com/msaguindang" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                <span class="term-link-sep" aria-hidden="true">&middot;</span>
+                <a class="term-link" href="https://gist.github.com/msaguindang" target="_blank" rel="noopener noreferrer">5 Tech Gists &nearr;</a>
+              </div>
             </div>
           </div>
         </div>
