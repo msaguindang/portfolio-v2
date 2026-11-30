@@ -2164,7 +2164,7 @@
     };
 
     const AudioFX = {
-      enabled: true, userMuted: false, ctx: null, master: null,
+      enabled: true, userMuted: false, unlocked: false, ctx: null, master: null,
       padFilter: null, padGain: null, padOscs: [], activeScene: "boot", fired: new Set(),
       init() {
         if (!this.ctx) {
@@ -2183,24 +2183,29 @@
         return true;
       },
       unlock() {
+        this.unlocked = true;
         if (!this.init()) return false;
         if (this.ctx.state === "suspended") {
           this.ctx.resume().then(() => {
-            if (this.enabled && !this.userMuted) this.setPad(this.activeScene);
+            if (this.enabled && !this.userMuted && this.ctx && this.ctx.state === "running") {
+              this.setPad(this.activeScene);
+            }
           }).catch(() => {});
+        } else if (this.enabled && !this.userMuted && this.ctx.state === "running" && !this.padOscs.length) {
+          this.setPad(this.activeScene);
         }
         return this.enabled && !this.userMuted && this.ctx.state === "running";
       },
       ensure() {
-        if (!this.enabled || this.userMuted || !this.init()) return false;
+        if (!this.enabled || this.userMuted || !this.unlocked || !this.ctx) return false;
         if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
         return this.ctx.state === "running";
       },
       play(fn) {
-        if (!this.enabled || this.userMuted || !this.init()) return;
+        if (!this.enabled || this.userMuted || !this.unlocked || !this.ctx) return;
         if (this.ctx.state === "running") { fn(); return; }
         this.ctx.resume().then(() => {
-          if (this.enabled && !this.userMuted && this.ctx.state === "running") fn();
+          if (this.enabled && !this.userMuted && this.ctx && this.ctx.state === "running") fn();
         }).catch(() => {});
       },
       noiseBurst(t, dur, vol, freq = 1800, q = 1.2) {
@@ -2345,16 +2350,16 @@
       b.setAttribute("title", on ? "Audio: On [M]" : "Audio: Off [M]");
       b.innerHTML = on ? ICON_VOL_ON : ICON_VOL_OFF;
     };
+    const unlockEvents = ["pointerdown", "touchend", "click", "keydown"];
     const unlockOnce = () => {
       if (AudioFX.enabled && !AudioFX.userMuted) {
         AudioFX.unlock();
-        if (AudioFX.ensure()) AudioFX.setPad(AudioFX.activeScene);
       }
-      window.removeEventListener("pointerdown", unlockOnce);
-      window.removeEventListener("keydown", unlockOnce);
+      if (AudioFX.ctx && AudioFX.ctx.state === "running") {
+        unlockEvents.forEach(ev => window.removeEventListener(ev, unlockOnce));
+      }
     };
-    window.addEventListener("pointerdown", unlockOnce, { passive: true });
-    window.addEventListener("keydown", unlockOnce, { passive: true });
+    unlockEvents.forEach(ev => window.addEventListener(ev, unlockOnce, { passive: true }));
 
     /* ---------------- Clean Ground + Cipher Canvas Primitives (v1 Graphics + v2 Hygiene) ---------------- */
     function bg(tint = "35,55,105") {
@@ -2526,11 +2531,25 @@
       }
     }
 
+    let mobStageW = 1080;
+    function getMobFrame() {
+      const w = mobStageW;
+      const pad = Math.round(w * 0.052);
+      const L = Math.round(CX - w / 2);
+      const R = Math.round(CX + w / 2);
+      const ML = L + pad;
+      const MR = R - pad;
+      const MW = MR - ML;
+      const fs = Math.min(1.24, Math.max(1, w / 1120));
+      return { W: w, L, R, ML, MR, MW, pad, fs };
+    }
+
     function mobHudBrackets() {
+      const { L, R } = getMobFrame();
       ctx.strokeStyle = "rgba(255,255,255,0.22)";
       ctx.lineWidth = 2.6;
-      const L = 456, R = 1464, T = 36, B = 1044;
-      [[L, T, 1, 1], [R, T, -1, 1], [L, B, 1, -1], [R, B, -1, -1]].forEach(([x, y, dx, dy]) => {
+      const xL = L + 28, xR = R - 28, T = 34, B = 1046;
+      [[xL, T, 1, 1], [xR, T, -1, 1], [xL, B, 1, -1], [xR, B, -1, -1]].forEach(([x, y, dx, dy]) => {
         ctx.beginPath();
         ctx.moveTo(x, y + dy * 34);
         ctx.lineTo(x, y);
@@ -2556,8 +2575,8 @@
 
     function renderMobileScene(s, t, ver) {
       const id = s.id;
+      const { ML, MR, MW, fs } = getMobFrame();
       const pk = (a, b, ph, rgb) => glow(lerp(a[0], b[0], ph), lerp(a[1], b[1], ph), 28, rgb, 0.96);
-      const ML = 490, MW = 940;
 
       if (id === "boot") {
         bg("30,45,82");
@@ -2566,7 +2585,7 @@
         if (t >= startAt) {
           const lt = t - startAt;
           const mLines = [
-            ["» ", "initializing portfolio...", 200, "dim"],
+            ["» ", "initializing portfolio...", 195, "dim"],
             ["  ", q => `[${"█".repeat(Math.round(clamp(q / 1.1) * 12)).padEnd(12, "░")}] ${Math.round(clamp(q / 1.1) * 100)}%`, 290, "cyan"],
             ["mikoo > ", "about", 420, "cmd"],
             ["› ", "Mikoo Saguindang", 535, "name"],
@@ -2575,12 +2594,13 @@
             ["› ", "ready · swipe or tap [›]", 885, "green"]
           ];
           ctx.save();
-          ctx.font = `500 38px ${MONO}`;
+          const fontSz = Math.round(38 * fs);
+          ctx.font = `500 ${fontSz}px ${MONO}`;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
           const step = 0.68, typeDur = 0.72;
           const last = mLines.reduce((m, _, k) => lt >= 0.12 + k * step ? k : m, -1);
-          const x0 = 510;
+          const x0 = ML + 26;
           mLines.forEach(([a, b0, y, tone], k) => {
             const b = typeof b0 === "function" ? b0(lt) : b0;
             const lineStart = 0.12 + k * step;
@@ -2604,7 +2624,7 @@
             const bw = ctx.measureText(shownB).width;
             if (k === last && (rawP < 1 || Math.floor(lt * 2) % 2 === 0)) {
               ctx.fillStyle = "#ff6b1a";
-              ctx.fillRect(x0 + w + bw + 12, y - 19, 17, 38);
+              ctx.fillRect(x0 + w + bw + 14, y - fontSz / 2, Math.round(fontSz * 0.45), fontSz);
             }
           });
           ctx.restore();
@@ -2617,10 +2637,9 @@
       if (id === "scale") {
         bg("28,45,92");
         const ys = [205, 540, 875];
-        const nh = 220;
+        const nh = 224;
         const as = [A(t, 0.05, 0.65), A(t, 0.42, 0.5), A(t, 0.82, 0.5)];
 
-        // Vertical glowing packet connectors between tiers
         mobWire([CX, ys[0] + nh / 2], [CX, ys[1] - nh / 2], A(t, 0.32, 0.4), "255,140,66", t > 0.72, t);
         if (t > 0.72) pk([CX, ys[0] + nh / 2], [CX, ys[1] - nh / 2], (t * 0.7) % 1, "255,140,66");
 
@@ -2633,6 +2652,8 @@
           { y: ys[2], a: as[2], k: "03 · CLOUD & ADMIN", title: "API & Management Dashboard", sub: "NestJS · C#/.NET 8 · Angular", col: "#7ae5a8", border: "rgba(122,229,168,0.68)", kind: "dash" }
         ];
 
+        const gw = Math.round(Math.min(270, Math.max(192, MW * 0.21)));
+        const gh = 156;
         tiers.forEach((tr) => {
           if (tr.a <= 0) return;
           const top = tr.y - nh / 2;
@@ -2641,8 +2662,7 @@
           rrect(ML, top, MW, nh, 8); ctx.fill();
           ctx.strokeStyle = tr.border; ctx.lineWidth = 3; ctx.stroke();
 
-          // Left glyph frame
-          const gx = ML + 30, gy = top + 34, gw = 192, gh = 152, gcx = gx + gw / 2, gcy = gy + gh / 2;
+          const gx = ML + 32, gy = top + (nh - gh) / 2, gcx = gx + gw / 2, gcy = gy + gh / 2;
           ctx.fillStyle = "rgba(8,9,10,0.92)";
           rrect(gx, gy, gw, gh, 6); ctx.fill();
           ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2; ctx.stroke();
@@ -2651,17 +2671,18 @@
           rrect(gx + 3, gy + 3, gw - 6, gh - 6, 4); ctx.clip();
           if (tr.kind === "pi") {
             add();
+            const ps = 0.34 * Math.min(1.22, gw / 192);
             BOARD.forEach(([u, v, hue, sz], i) => {
               if (i % 3 !== 0) return;
-              const [px, py] = rot(u * 0.34, v * 0.34, 0, Math.sin(t * 0.5) * 0.25 - 0.3, -0.45);
-              dot(gcx + px, gcy + py, hue, 0.92 * tr.a, sz * 1.45, 74);
+              const [px, py] = rot(u * ps, v * ps, 0, Math.sin(t * 0.5) * 0.25 - 0.3, -0.45);
+              dot(gcx + px, gcy + py, hue, 0.92 * tr.a, sz * 1.5, 74);
             });
             norm();
           } else if (tr.kind === "bus") {
             add();
             for (let i = 0; i < 48; i++) {
               const ang = t * 0.45 + (i / 48) * Math.PI * 2;
-              dot(gcx + Math.cos(ang) * 52, gcy + Math.sin(ang) * 52, i % 3 === 0 ? 24 : 196, 0.85 * tr.a, 3.2, 74);
+              dot(gcx + Math.cos(ang) * 54, gcy + Math.sin(ang) * 54, i % 3 === 0 ? 24 : 196, 0.85 * tr.a, 3.4, 74);
             }
             norm();
             ctx.strokeStyle = "#ff8c42"; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.lineCap = "round";
@@ -2671,19 +2692,19 @@
             ctx.closePath(); ctx.stroke();
           } else {
             add();
+            const ds = 0.68 * Math.min(1.22, gw / 192);
             DASH.forEach(([u, v, hue, sz], i) => {
               if (i % 3 !== 0) return;
-              dot(gcx + u * 0.68, gcy + v * 0.68, hue, 0.92 * tr.a, sz * 1.45, 74);
+              dot(gcx + u * ds, gcy + v * ds, hue, 0.92 * tr.a, sz * 1.5, 74);
             });
             norm();
           }
           ctx.restore();
 
-          // Right text metadata
-          const tx = gx + gw + 34;
-          txt(tr.k, tx, tr.y - 54, 28, tr.col, MONO, "left", 700);
-          txt(tr.title, tx, tr.y + 2, 38, "#ededeb", SANS, "left", 600);
-          txt(tr.sub, tx, tr.y + 54, 26, "#9a9fa8", MONO, "left", 500);
+          const tx = gx + gw + 38;
+          txt(tr.k, tx, tr.y - 56, Math.round(28 * fs), tr.col, MONO, "left", 700);
+          txt(tr.title, tx, tr.y + 2, Math.round(39 * fs), "#ededeb", SANS, "left", 600);
+          txt(tr.sub, tx, tr.y + 56, Math.round(26 * fs), "#9a9fa8", MONO, "left", 500);
           ctx.restore();
         });
 
@@ -2693,12 +2714,13 @@
 
       if (id === "offline") {
         bg("20,38,76");
-        const ys = [205, 540, 875], nh = 220;
+        const ys = [205, 540, 875], nh = 224;
         const as = [A(t, 0.05, 0.55), A(t, 0.4, 0.55), A(t, 0.78, 0.55)];
         const cyc = (t * 0.22) % 1;
         const isOnline = cyc >= 0.38;
+        const gw = Math.round(Math.min(270, Math.max(192, MW * 0.21)));
+        const gh = 156;
 
-        // Vertical sync connectors
         if (isOnline) {
           mobWire([CX, ys[0] + nh / 2], [CX, ys[1] - nh / 2], as[1], "103,211,255", true, t * 1.3);
           pk([CX, ys[0] + nh / 2], [CX, ys[1] - nh / 2], (t * 0.85) % 1, "103,211,255");
@@ -2708,7 +2730,6 @@
         mobWire([CX, ys[1] + nh / 2], [CX, ys[2] - nh / 2], as[2], "122,229,168", t > 0.9, t);
         if (t > 0.9) pk([CX, ys[1] + nh / 2], [CX, ys[2] - nh / 2], (t * 0.7) % 1, "122,229,168");
 
-        // Tier 1: Edge Buffer
         if (as[0] > 0) {
           const top = ys[0] - nh / 2;
           ctx.save(); ctx.globalAlpha = as[0];
@@ -2716,78 +2737,79 @@
           rrect(ML, top, MW, nh, 8); ctx.fill();
           ctx.strokeStyle = isOnline ? "rgba(122,229,168,0.68)" : "rgba(255,140,66,0.75)";
           ctx.lineWidth = 3; ctx.stroke();
-          const gx = ML + 30, gy = top + 34, gw = 192, gh = 152;
+          const gx = ML + 32, gy = top + (nh - gh) / 2;
           ctx.fillStyle = "rgba(8,9,10,0.92)";
           rrect(gx, gy, gw, gh, 6); ctx.fill();
           ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2; ctx.stroke();
+          const cellStepX = Math.round((gw - 64) / 2);
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
               const pulse = 0.5 + 0.5 * Math.sin(t * 4 + r * 1.2 + c);
               ctx.fillStyle = isOnline ? `rgba(122,229,168,${pulse})` : `rgba(255,140,66,${pulse})`;
-              ctx.fillRect(gx + 36 + c * 48, gy + 24 + r * 40, 22, 22);
+              ctx.fillRect(gx + 22 + c * cellStepX, gy + 24 + r * 42, 22, 22);
             }
           }
-          const tx = gx + gw + 34;
-          txt("01 · EDGE BUFFER", tx, ys[0] - 54, 28, isOnline ? "#7ae5a8" : "#ff8c42", MONO, "left", 700);
-          txt("Local SQLite Delta Store", tx, ys[0] + 2, 38, "#ededeb", SANS, "left", 600);
-          txt(isOnline ? "● ONLINE · FLUSHING QUEUE" : "◐ OFFLINE · BUFFERING EVENTS", tx, ys[0] + 54, 25, isOnline ? "#7ae5a8" : "#ff8c42", MONO, "left", 600);
+          const tx = gx + gw + 38;
+          txt("01 · EDGE BUFFER", tx, ys[0] - 56, Math.round(28 * fs), isOnline ? "#7ae5a8" : "#ff8c42", MONO, "left", 700);
+          txt("Local SQLite Delta Store", tx, ys[0] + 2, Math.round(39 * fs), "#ededeb", SANS, "left", 600);
+          txt(isOnline ? "● ONLINE · FLUSHING QUEUE" : "◐ OFFLINE · BUFFERING EVENTS", tx, ys[0] + 56, Math.round(25 * fs), isOnline ? "#7ae5a8" : "#ff8c42", MONO, "left", 600);
           ctx.restore();
         }
 
-        // Tier 2: Delta Queue
         if (as[1] > 0) {
           const top = ys[1] - nh / 2;
           ctx.save(); ctx.globalAlpha = as[1];
           ctx.fillStyle = "rgba(13,15,20,0.9)";
           rrect(ML, top, MW, nh, 8); ctx.fill();
           ctx.strokeStyle = "rgba(103,211,255,0.68)"; ctx.lineWidth = 3; ctx.stroke();
-          const gx = ML + 30, gy = top + 34, gw = 192, gh = 152;
+          const gx = ML + 32, gy = top + (nh - gh) / 2;
           ctx.fillStyle = "rgba(8,9,10,0.92)";
           rrect(gx, gy, gw, gh, 6); ctx.fill();
           ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2; ctx.stroke();
           const fillCount = isOnline ? 4 : Math.min(4, Math.floor((cyc / 0.38) * 4) + 1);
           for (let k = 0; k < 4; k++) {
-            const by = gy + 114 - k * 31;
+            const by = gy + 118 - k * 32;
             const act = k < fillCount;
             ctx.fillStyle = act ? (k === 3 ? "rgba(122,229,168,0.34)" : "rgba(103,211,255,0.28)") : "rgba(255,255,255,0.05)";
             rrect(gx + 22, by, gw - 44, 22, 4); ctx.fill();
             ctx.strokeStyle = act ? (k === 3 ? "#7ae5a8" : "#67d3ff") : "rgba(255,255,255,0.14)";
             ctx.lineWidth = 2; ctx.stroke();
           }
-          const tx = gx + gw + 34;
-          txt("02 · DELTA QUEUE", tx, ys[1] - 54, 28, "#67d3ff", MONO, "left", 700);
-          txt("Compressed Batch Sync", tx, ys[1] + 2, 38, "#ededeb", SANS, "left", 600);
-          txt("Scheduled upload · Low DB write load", tx, ys[1] + 54, 25, "#9a9fa8", MONO, "left", 500);
+          const tx = gx + gw + 38;
+          txt("02 · DELTA QUEUE", tx, ys[1] - 56, Math.round(28 * fs), "#67d3ff", MONO, "left", 700);
+          txt("Compressed Batch Sync", tx, ys[1] + 2, Math.round(39 * fs), "#ededeb", SANS, "left", 600);
+          txt("Scheduled upload · Low DB write load", tx, ys[1] + 56, Math.round(25 * fs), "#9a9fa8", MONO, "left", 500);
           ctx.restore();
         }
 
-        // Tier 3: Fleet Analytics
         if (as[2] > 0) {
           const top = ys[2] - nh / 2;
           ctx.save(); ctx.globalAlpha = as[2];
           ctx.fillStyle = "rgba(13,15,20,0.9)";
           rrect(ML, top, MW, nh, 8); ctx.fill();
           ctx.strokeStyle = "rgba(122,229,168,0.68)"; ctx.lineWidth = 3; ctx.stroke();
-          const gx = ML + 30, gy = top + 34, gw = 192, gh = 152;
+          const gx = ML + 32, gy = top + (nh - gh) / 2;
           ctx.fillStyle = "rgba(8,9,10,0.92)";
           rrect(gx, gy, gw, gh, 6); ctx.fill();
           ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2; ctx.stroke();
           const bars = [0.36, 0.56, 0.48, 0.76, 0.92];
           const pts = [];
+          const bStep = Math.round((gw - 56) / 5);
+          const bW = Math.max(18, Math.round(bStep * 0.58));
           bars.forEach((h, i) => {
             const grow = A(t, 0.85 + i * 0.08, 0.45) * (0.94 + 0.06 * Math.sin(t * 2.2 + i));
-            const bh2 = 96 * h * grow;
-            const bx = gx + 28 + i * 32, by = gy + 128 - bh2;
+            const bh2 = 98 * h * grow;
+            const bx = gx + 28 + i * bStep, by = gy + 130 - bh2;
             ctx.fillStyle = i === 4 ? "#7ae5a8" : (i === 2 ? "#ff8c42" : "#67d3ff");
-            ctx.fillRect(bx, by, 18, bh2);
-            pts.push([bx + 9, by - 10]);
+            ctx.fillRect(bx, by, bW, bh2);
+            pts.push([bx + bW / 2, by - 10]);
           });
           ctx.strokeStyle = "#ededeb"; ctx.lineWidth = 3;
           ctx.beginPath(); pts.forEach((pt, i) => i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1])); ctx.stroke();
-          const tx = gx + gw + 34;
-          txt("03 · FLEET REPORTS", tx, ys[2] - 54, 28, "#7ae5a8", MONO, "left", 700);
-          txt("Automated Cloud Analytics", tx, ys[2] + 2, 38, "#ededeb", SANS, "left", 600);
-          txt("Zero data loss across network drops", tx, ys[2] + 54, 25, "#7ae5a8", MONO, "left", 500);
+          const tx = gx + gw + 38;
+          txt("03 · FLEET REPORTS", tx, ys[2] - 56, Math.round(28 * fs), "#7ae5a8", MONO, "left", 700);
+          txt("Automated Cloud Analytics", tx, ys[2] + 2, Math.round(39 * fs), "#ededeb", SANS, "left", 600);
+          txt("Zero data loss across network drops", tx, ys[2] + 56, Math.round(25 * fs), "#7ae5a8", MONO, "left", 500);
           ctx.restore();
         }
         mobHudBrackets();
@@ -2801,7 +2823,7 @@
           { y: 345, col: "#ff8c42", rgb: "255,140,66", title: "02 · DEVICE LOGS", sub: "Playback & hardware health events" },
           { y: 490, col: "#7ae5a8", rgb: "122,229,168", title: "03 · AI SENTRY ✓", sub: "Root cause flagged before reports" }
         ];
-        const rx = 345, ry = 104;
+        const rx = Math.round(Math.min(460, Math.max(345, MW * 0.34))), ry = 104;
         for (let i = 2; i >= 0; i--) {
           const L = layers[i];
           const ap = A(t, 0.08 + (2 - i) * 0.22, 0.5);
@@ -2833,7 +2855,6 @@
           norm();
           popRing(CX, 490, 62, (t * 0.65) % 1, "122,229,168");
         }
-        // Bottom 3 telemetry strips
         layers.forEach((L, i) => {
           const ap = A(t, 0.25 + i * 0.22, 0.45);
           if (ap <= 0) return;
@@ -2842,9 +2863,9 @@
           ctx.fillStyle = "rgba(13,15,20,0.9)";
           rrect(ML, sy, MW, 92, 6); ctx.fill();
           ctx.strokeStyle = `rgba(${L.rgb},0.62)`; ctx.lineWidth = 2.8; ctx.stroke();
-          ctx.fillStyle = L.col; ctx.fillRect(ML + 26, sy + 36, 20, 20);
-          txt(L.title, ML + 66, sy + 47, 28, L.col, MONO, "left", 700);
-          txt(L.sub, ML + MW - 26, sy + 47, 25, "#c4cad4", SANS, "right", 500);
+          ctx.fillStyle = L.col; ctx.fillRect(ML + 28, sy + 36, 20, 20);
+          txt(L.title, ML + 68, sy + 47, Math.round(28 * fs), L.col, MONO, "left", 700);
+          txt(L.sub, MR - 28, sy + 47, Math.round(26 * fs), "#c4cad4", SANS, "right", 500);
           ctx.restore();
         });
         mobHudBrackets();
@@ -2853,15 +2874,16 @@
 
       if (id === "agents") {
         bg("22,36,74");
+        const span = Math.round(MW * 0.34);
         const nodes = [
-          { x: 620, y: 245, label: "PLANNER", col: "#ff8c42", rgb: "255,140,66", hue: 24 },
-          { x: 960, y: 245, label: "BUILDER", col: "#67d3ff", rgb: "103,211,255", hue: 196 },
-          { x: 1300, y: 245, label: "REVIEWER", col: "#7ae5a8", rgb: "122,229,168", hue: 150 }
+          { x: CX - span, y: 245, label: "PLANNER", col: "#ff8c42", rgb: "255,140,66", hue: 24 },
+          { x: CX, y: 245, label: "BUILDER", col: "#67d3ff", rgb: "103,211,255", hue: 196 },
+          { x: CX + span, y: 245, label: "REVIEWER", col: "#7ae5a8", rgb: "122,229,168", hue: 150 }
         ];
-        mobWire([nodes[0].x + 110, 245], [nodes[1].x - 110, 245], A(t, 0.3, 0.4), "255,140,66", t > 0.7, t);
-        if (t > 0.7) pk([nodes[0].x + 110, 245], [nodes[1].x - 110, 245], (t * 0.65) % 1, "255,140,66");
-        mobWire([nodes[1].x + 110, 245], [nodes[2].x - 110, 245], A(t, 0.65, 0.4), "122,229,168", t > 1.05, t);
-        if (t > 1.05) pk([nodes[1].x + 110, 245], [nodes[2].x - 110, 245], (t * 0.65 + 0.4) % 1, "122,229,168");
+        mobWire([nodes[0].x + 114, 245], [nodes[1].x - 114, 245], A(t, 0.3, 0.4), "255,140,66", t > 0.7, t);
+        if (t > 0.7) pk([nodes[0].x + 114, 245], [nodes[1].x - 114, 245], (t * 0.65) % 1, "255,140,66");
+        mobWire([nodes[1].x + 114, 245], [nodes[2].x - 114, 245], A(t, 0.65, 0.4), "122,229,168", t > 1.05, t);
+        if (t > 1.05) pk([nodes[1].x + 114, 245], [nodes[2].x - 114, 245], (t * 0.65 + 0.4) % 1, "122,229,168");
 
         nodes.forEach((n, i) => {
           const ap = A(t, 0.08 + i * 0.22, 0.48);
@@ -2869,25 +2891,24 @@
           add();
           for (let d = 0; d < 46; d++) {
             const ang = t * (i % 2 ? -0.5 : 0.5) + (d / 46) * Math.PI * 2;
-            const rad = 104 + Math.sin(t * 2 + d * 0.6) * 7;
+            const rad = 108 + Math.sin(t * 2 + d * 0.6) * 7;
             dot(n.x + Math.cos(ang) * rad, n.y + Math.sin(ang) * rad, n.hue, 0.85 * ap, 4.5, 74);
           }
-          glow(n.x, n.y, 102, n.rgb, 0.16 * ap);
+          glow(n.x, n.y, 106, n.rgb, 0.16 * ap);
           norm();
           ctx.save(); ctx.globalAlpha = ap;
           ctx.fillStyle = "rgba(13,15,20,0.9)";
-          ctx.beginPath(); ctx.arc(n.x, n.y, 92, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(n.x, n.y, 96, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = n.col; ctx.lineWidth = 3.2; ctx.stroke();
-          txt(`0${i + 1}`, n.x, n.y - 26, 28, n.col, MONO, "center", 700);
-          txt(n.label, n.x, n.y + 18, 28, "#ededeb", MONO, "center", 700);
+          txt(`0${i + 1}`, n.x, n.y - 26, Math.round(28 * fs), n.col, MONO, "center", 700);
+          txt(n.label, n.x, n.y + 20, Math.round(28 * fs), "#ededeb", MONO, "center", 700);
           ctx.restore();
         });
 
-        // Vertical handoff wire into Quality Gates
         mobWire([CX, 355], [CX, 505], A(t, 0.75, 0.4), "122,229,168", t > 1.15, t);
         if (t > 1.15) pk([CX, 355], [CX, 505], (t * 0.8) % 1, "122,229,168");
 
-        txt("AUTOMATED QUALITY GATES", CX, 550, 30, "#ff8c42", MONO, "center", 700);
+        txt("AUTOMATED QUALITY GATES", CX, 550, Math.round(30 * fs), "#ff8c42", MONO, "center", 700);
         const gates = [
           ["✓  CODE & LINT CHECKS", "Zero syntax or policy drift"],
           ["✓  ISOLATED BUILD & TESTS", "Verified before merge"],
@@ -2901,8 +2922,8 @@
           ctx.fillStyle = "rgba(122,229,168,0.1)";
           rrect(ML, gy, MW, 108, 8); ctx.fill();
           ctx.strokeStyle = "rgba(122,229,168,0.68)"; ctx.lineWidth = 3; ctx.stroke();
-          txt(title, ML + 34, gy + 55, 30, "#7ae5a8", MONO, "left", 700);
-          txt(sub, ML + MW - 30, gy + 55, 25, "#c4cad4", SANS, "right", 500);
+          txt(title, ML + 36, gy + 55, Math.round(30 * fs), "#7ae5a8", MONO, "left", 700);
+          txt(sub, MR - 34, gy + 55, Math.round(26 * fs), "#c4cad4", SANS, "right", 500);
           ctx.restore();
         });
         mobHudBrackets();
@@ -2911,9 +2932,9 @@
 
       if (id === "automation") {
         bg("22,38,76");
-        // Top 4-step pipeline
         const steps = ["✓ BUILD", "✓ BACKUP", "● PILOT", "VERIFY"];
-        const sw = 212, sgap = 30;
+        const sgap = Math.round(Math.min(44, MW * 0.032));
+        const sw = Math.floor((MW - sgap * 3) / 4);
         steps.forEach((st, i) => {
           const sx = ML + i * (sw + sgap);
           const sa = A(t, 0.05 + i * 0.16, 0.4);
@@ -2922,12 +2943,13 @@
           ctx.fillStyle = i === 2 ? "rgba(255,107,26,0.18)" : "rgba(13,15,20,0.9)";
           rrect(sx, 94, sw, 92, 6); ctx.fill();
           ctx.strokeStyle = i === 2 ? "#ff6b1a" : "rgba(103,211,255,0.62)"; ctx.lineWidth = 3; ctx.stroke();
-          txt(st, sx + sw / 2, 141, 28, i === 2 ? "#ff8c42" : "#ededeb", MONO, "center", 700);
+          txt(st, sx + sw / 2, 141, Math.round(28 * fs), i === 2 ? "#ff8c42" : "#ededeb", MONO, "center", 700);
           ctx.restore();
         });
 
-        // Middle: Pilot Wave -> Health Probe
-        const pBox = [ML, 285, 420, 260], hCenter = [ML + MW - 210, 415];
+        const pW = Math.round(MW * 0.47);
+        const pBox = [ML, 285, pW, 260];
+        const hCenter = [MR - Math.round(MW * 0.22), 415];
         mobWire([pBox[0] + pBox[2], 415], [hCenter[0] - 118, 415], A(t, 0.4, 0.4), "103,211,255", t > 0.8, t);
         if (t > 0.8) pk([pBox[0] + pBox[2], 415], [hCenter[0] - 118, 415], (t * 0.65) % 1, "103,211,255");
 
@@ -2935,12 +2957,14 @@
         ctx.fillStyle = "rgba(13,15,20,0.9)";
         rrect(pBox[0], pBox[1], pBox[2], pBox[3], 8); ctx.fill();
         ctx.strokeStyle = "rgba(103,211,255,0.62)"; ctx.lineWidth = 3; ctx.stroke();
-        txt("PILOT CLUSTER", pBox[0] + pBox[2] / 2, pBox[1] + 46, 28, "#67d3ff", MONO, "center", 700);
+        txt("PILOT CLUSTER", pBox[0] + pBox[2] / 2, pBox[1] + 46, Math.round(28 * fs), "#67d3ff", MONO, "center", 700);
+        const gridW = pBox[2] - 120;
+        const cStep = Math.round(gridW / 3);
         for (let r = 0; r < 3; r++) {
           for (let c = 0; c < 4; c++) {
             const p = 0.45 + 0.55 * Math.sin(t * 3.5 + r + c);
             ctx.fillStyle = `rgba(122,229,168,${p})`;
-            ctx.fillRect(pBox[0] + 74 + c * 74, pBox[1] + 88 + r * 52, 28, 28);
+            ctx.fillRect(pBox[0] + 46 + c * cStep, pBox[1] + 88 + r * 52, 28, 28);
           }
         }
         ctx.restore();
@@ -2949,13 +2973,14 @@
         hexPath(112, t * 0.22);
         ctx.fillStyle = "rgba(103,211,255,0.12)"; ctx.fill();
         ctx.strokeStyle = "#67d3ff"; ctx.lineWidth = 4; ctx.stroke();
-        txt("HEALTH", 0, -18, 30, "#ededeb", MONO, "center", 700);
-        txt("PROBE", 0, 22, 30, "#67d3ff", MONO, "center", 700);
+        txt("HEALTH", 0, -18, Math.round(29 * fs), "#ededeb", MONO, "center", 700);
+        txt("PROBE", 0, 22, Math.round(29 * fs), "#67d3ff", MONO, "center", 700);
         ctx.restore();
         popRing(hCenter[0], hCenter[1], 114, (t * 0.55) % 1, "103,211,255");
 
-        // Branching down to Healthy vs Fault
-        const cLeft = [ML + 225, 835], cRight = [ML + MW - 225, 835];
+        const bGap = 36;
+        const cardW = Math.floor((MW - bGap) / 2);
+        const cLeft = [ML + cardW / 2, 835], cRight = [MR - cardW / 2, 835];
         mobWire([hCenter[0] - 40, hCenter[1] + 106], [cLeft[0], 715], A(t, 0.85, 0.4), "122,229,168", t > 1.25, t);
         if (t > 1.25) pk([hCenter[0] - 40, hCenter[1] + 106], [cLeft[0], 715], (t * 0.65) % 1, "122,229,168");
         mobWire([hCenter[0] + 40, hCenter[1] + 106], [cRight[0], 715], A(t, 0.95, 0.4), "255,140,66", t > 1.35, t);
@@ -2963,20 +2988,20 @@
 
         ctx.save(); ctx.globalAlpha = A(t, 0.95, 0.45);
         ctx.fillStyle = "rgba(122,229,168,0.12)";
-        rrect(ML, 715, 450, 240, 8); ctx.fill();
+        rrect(ML, 715, cardW, 240, 8); ctx.fill();
         ctx.strokeStyle = "#7ae5a8"; ctx.lineWidth = 3.5; ctx.stroke();
-        txt("✓ HEALTHY", cLeft[0], 780, 32, "#7ae5a8", MONO, "center", 700);
-        txt("Expand Fleet-Wide", cLeft[0], 842, 36, "#ededeb", SANS, "center", 600);
-        txt("Staged wave rollout", cLeft[0], 898, 25, "#9a9fa8", MONO, "center", 500);
+        txt("✓ HEALTHY", cLeft[0], 780, Math.round(31 * fs), "#7ae5a8", MONO, "center", 700);
+        txt("Expand Fleet-Wide", cLeft[0], 842, Math.round(36 * fs), "#ededeb", SANS, "center", 600);
+        txt("Staged wave rollout", cLeft[0], 900, Math.round(25 * fs), "#9a9fa8", MONO, "center", 500);
         ctx.restore();
 
         ctx.save(); ctx.globalAlpha = A(t, 1.08, 0.45);
         ctx.fillStyle = "rgba(255,140,66,0.12)";
-        rrect(ML + MW - 450, 715, 450, 240, 8); ctx.fill();
+        rrect(MR - cardW, 715, cardW, 240, 8); ctx.fill();
         ctx.strokeStyle = "#ff8c42"; ctx.lineWidth = 3.5; ctx.stroke();
-        txt("↺ FAULT DETECTED", cRight[0], 780, 30, "#ff8c42", MONO, "center", 700);
-        txt("Auto-Rollback", cRight[0], 842, 36, "#ededeb", SANS, "center", 600);
-        txt("Instant snapshot restore", cRight[0], 898, 25, "#9a9fa8", MONO, "center", 500);
+        txt("↺ FAULT DETECTED", cRight[0], 780, Math.round(30 * fs), "#ff8c42", MONO, "center", 700);
+        txt("Auto-Rollback", cRight[0], 842, Math.round(36 * fs), "#ededeb", SANS, "center", 600);
+        txt("Instant snapshot restore", cRight[0], 900, Math.round(25 * fs), "#9a9fa8", MONO, "center", 500);
         ctx.restore();
 
         mobHudBrackets();
@@ -2990,7 +3015,7 @@
           { y: 540, era: "2020 · UK AUTO", name: "Click Dealer Ltd.", role: "Frontend Developer", desc: "Dealership DMS & real-time APIs", kind: "cd", col: "#ff8c42", rgb: "255,140,66" },
           { y: 875, era: "2021 – NOW · US FLEET", name: "NTV360", role: "IoT Tech Lead · 4-Dev Team", desc: "Cloud APIs, AI ops & ~7,000 screens", kind: "ntv", col: "#7ae5a8", rgb: "122,229,168" }
         ];
-        const railX = 524, nh = 224;
+        const railX = ML + 30, nh = 224;
         mobWire([railX, cos[0].y], [railX, cos[2].y], A(t, 0.12, 0.7), "103,211,255", t > 0.85, t);
         if (t > 0.85) pk([railX, cos[0].y], [railX, cos[2].y], (t * 0.4) % 1, "122,229,168");
 
@@ -2998,7 +3023,7 @@
           const ap = A(t, 0.1 + i * 0.28, 0.5);
           if (ap <= 0) return;
           if (t >= 0.25 + i * 0.28) AudioFX.cueOnce("s7-co-" + i, () => AudioFX.chime([523.25, 659.25, 880][i]));
-          const left = railX + 46, cw = 1430 - left, top = c.y - nh / 2;
+          const left = railX + 46, cw = MR - left, top = c.y - nh / 2;
           ctx.save(); ctx.globalAlpha = ap;
           ctx.fillStyle = c.col; ctx.beginPath(); ctx.arc(railX, c.y, 13, 0, Math.PI * 2); ctx.fill();
           line([railX + 14, c.y], [left, c.y], `rgba(${c.rgb},0.6)`, 3);
@@ -3008,16 +3033,16 @@
           ctx.strokeStyle = `rgba(${c.rgb},0.68)`; ctx.lineWidth = 3; ctx.stroke();
 
           ctx.save();
-          ctx.translate(left + 94, c.y);
-          ctx.scale(1.55, 1.55);
+          ctx.translate(left + 102, c.y);
+          ctx.scale(1.6, 1.6);
           drawSharedCompanyLogo(c.kind);
           ctx.restore();
 
-          const tx = left + 188;
-          txt(c.era, tx, c.y - 62, 25, c.col, MONO, "left", 700);
-          txt(c.name, tx, c.y - 12, 40, "#ededeb", SANS, "left", 600);
-          txt(c.role, tx, c.y + 34, 26, c.col, MONO, "left", 600);
-          txt(c.desc, tx, c.y + 72, 24, "#9a9fa8", SANS, "left", 400);
+          const tx = left + 204;
+          txt(c.era, tx, c.y - 62, Math.round(25 * fs), c.col, MONO, "left", 700);
+          txt(c.name, tx, c.y - 12, Math.round(40 * fs), "#ededeb", SANS, "left", 600);
+          txt(c.role, tx, c.y + 34, Math.round(26 * fs), c.col, MONO, "left", 600);
+          txt(c.desc, tx, c.y + 72, Math.round(24 * fs), "#9a9fa8", SANS, "left", 400);
           ctx.restore();
         });
         mobHudBrackets();
@@ -3043,7 +3068,7 @@
         bg("20,30,68");
         const beamOpen = A(t, 0.04, 0.5);
         add();
-        const g = ctx.createLinearGradient(ML, yBeam, ML + MW, yBeam);
+        const g = ctx.createLinearGradient(ML, yBeam, MR, yBeam);
         g.addColorStop(0, "rgba(103,211,255,0)");
         g.addColorStop(0.5, `rgba(103,211,255,${0.22 * beamOpen})`);
         g.addColorStop(1, "rgba(103,211,255,0)");
@@ -3064,26 +3089,27 @@
         norm();
 
         ctx.save(); ctx.globalAlpha = A(t, 0.05, 0.35);
-        txt("10 YRS  ·  3 TEAMS  ·  ~7,000 SCREENS", CX, 200, 32, "#67d3ff", MONO, "center", 700);
+        txt("10 YRS  ·  3 TEAMS  ·  ~7,000 SCREENS", CX, 195, Math.round(32 * fs), "#67d3ff", MONO, "center", 700);
         const pills = [
           ["BUILD & SCALE", "#ff6b1a"],
           ["OFFLINE-READY", "#67d3ff"],
           ["PRACTICAL AI", "#67d3ff"],
           ["SAFE ROLLOUTS", "#7ae5a8"]
         ];
+        const pGap = 32;
+        const pw = Math.floor((MW - pGap) / 2), ph = 100;
         pills.forEach(([lbl, col], idx) => {
-          const pw = 450, ph = 98;
-          const px = idx % 2 === 0 ? CX - pw / 2 - 18 : CX + pw / 2 + 18;
-          const py = idx < 2 ? 345 : 468;
+          const px = idx % 2 === 0 ? ML + pw / 2 : MR - pw / 2;
+          const py = idx < 2 ? 345 : 472;
           ctx.fillStyle = "rgba(13,15,20,0.92)";
           rrect(px - pw / 2, py - ph / 2, pw, ph, 6); ctx.fill();
           ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
-          txt(lbl, px, py + 2, 32, "#ededeb", MONO, "center", 700);
+          txt(lbl, px, py + 2, Math.round(33 * fs), "#ededeb", MONO, "center", 700);
         });
-        txt("Built end-to-end.", CX, 665, 58, "#ededeb", SANS, "center", 600);
-        txt("Ready to scale.", CX, 738, 58, "#ededeb", SANS, "center", 600);
+        txt("Built end-to-end.", CX, 665, Math.round(58 * fs), "#ededeb", SANS, "center", 600);
+        txt("Ready to scale.", CX, 742, Math.round(58 * fs), "#ededeb", SANS, "center", 600);
         const blink = Math.floor(t * 2) % 2 === 0;
-        txt("› tap screen or Power Off TV" + (blink ? " ▌" : "  "), CX, 870, 32, "#7ae5a8", MONO, "center", 600);
+        txt("› tap screen or Power Off TV" + (blink ? " ▌" : "  "), CX, 875, Math.round(32 * fs), "#7ae5a8", MONO, "center", 600);
         ctx.restore();
 
         if (t >= 0.15) AudioFX.cueOnce("s7-open", () => { AudioFX.chime(440); setTimeout(() => AudioFX.chime(659.25), 110); });
@@ -5377,7 +5403,8 @@
         const slotEl = $("stage-slot") || $("layer-main");
         const lw = (slotEl && slotEl.clientWidth) ? slotEl.clientWidth : vw;
         const lh = (slotEl && slotEl.clientHeight > 60) ? slotEl.clientHeight : Math.max(240, vh * 0.44);
-        const scale = Math.max(0.18, Math.min(lw / 1080, lh / 1080));
+        mobStageW = Math.min(1860, Math.max(1040, Math.round(1080 * (lw / lh))));
+        const scale = Math.max(0.18, Math.min(lw / mobStageW, lh / 1080));
         transform = `scale(${scale.toFixed(4)})`;
       } else if (isSplit) {
         const slotEl = $("stage-slot") || $("layer-main");
