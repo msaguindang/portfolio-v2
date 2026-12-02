@@ -567,17 +567,17 @@
         frameIdx++;
         if (phase === "matrix") renderMatrixGlyphs(glyphBar, frameIdx);
         else renderGlitchGlyphs(glyphBar);
-      }, 70);
+      }, 95);
       timers.push(glyphTimer);
 
       const quoteTimer = setInterval(() => {
         if (done) return;
         if (msgIdx < activeQuote.length) {
-          msgIdx = Math.min(activeQuote.length, msgIdx + 2);
+          msgIdx = Math.min(activeQuote.length, msgIdx + 1);
           const cur = msgIdx % 2 === 0 ? "█" : "░";
           statusMsg.textContent = activeQuote.slice(0, msgIdx) + (msgIdx < activeQuote.length ? cur : "");
         }
-      }, 36);
+      }, 52);
       timers.push(quoteTimer);
 
       // Phase 2: Switch to Tokyo Night Glitch + Action Quote
@@ -588,7 +588,7 @@
         msgIdx = 0;
         renderGlitchGlyphs(glyphBar);
         statusMsg.textContent = activeQuote.slice(0, 1) + "█";
-      }, 620);
+      }, 1150);
       timers.push(glitchTimeout);
 
       // Phase 3: Stream response with typewriter effect
@@ -600,7 +600,7 @@
 
         let pos = 0;
         let tick = 0;
-        const step = bodyText.length > 260 ? 3 : 2;
+        const step = bodyText.length > 260 ? 2 : 1;
 
         const typeTimer = setInterval(() => {
           if (done) return;
@@ -612,9 +612,9 @@
           if (pos >= bodyText.length) {
             revealComplete();
           }
-        }, 16);
+        }, 26);
         timers.push(typeTimer);
-      }, 1080);
+      }, 1950);
       timers.push(typeStartTimeout);
     }
 
